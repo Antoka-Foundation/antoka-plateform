@@ -10,8 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths: { path: string; priority: number }[] = [
     { path: "/", priority: 1 },
     { path: "/evidence-operator", priority: 0.9 },
+    { path: "/evidence-operator/dossier-exemple", priority: 0.7 },
     { path: "/signe", priority: 0.9 },
     { path: "/signe/verifier", priority: 0.7 },
+    { path: "/verifier", priority: 0.7 },
     { path: "/confiance", priority: 0.7 },
     { path: "/a-propos", priority: 0.6 },
     { path: "/faq", priority: 0.6 },
