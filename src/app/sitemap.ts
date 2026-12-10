@@ -12,6 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/evidence-operator", priority: 0.9 },
     { path: "/signe", priority: 0.9 },
     { path: "/signe/verifier", priority: 0.7 },
+    { path: "/confiance", priority: 0.7 },
+    { path: "/a-propos", priority: 0.6 },
+    { path: "/faq", priority: 0.6 },
+    { path: "/contact", priority: 0.8 },
+    { path: "/mentions-legales", priority: 0.3 },
+    { path: "/confidentialite", priority: 0.3 },
+    { path: "/cgu", priority: 0.3 },
   ];
   return paths.map(({ path, priority }) => ({
     url: new URL(path, site.url).toString(),
