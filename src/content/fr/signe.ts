@@ -105,7 +105,29 @@ export const gPricing = {
   title: "Des prix *en ariary*, sans surprise.",
   fallback:
     "Offre fondateurs — Les membres de l'accès anticipé bénéficient de conditions préférentielles la première année. Les tarifs publics seront annoncés à l'ouverture.",
+  summary: [
+    { name: "Découverte", price: "Gratuit", desc: "Quelques envois pour tester, 1 utilisateur." },
+    { name: "Essentiel", price: "35 000 MGA", suffix: "/ utilisateur / mois", desc: "Indépendants et petites équipes." },
+    { name: "Pro", price: "69 000 MGA", suffix: "/ utilisateur / mois", desc: "Cabinets, ONG, PME.", highlight: true },
+    { name: "Organisation", price: "Dès 3 000 000 MGA", suffix: "/ an", desc: "Structures avec de nombreux utilisateurs." },
+  ],
+  link: { label: "Voir le détail des tarifs", href: "/signe/tarifs" },
   cta: { label: "Rejoindre l'accès anticipé", href: "/contact?intent=acces-signe" },
+};
+
+export const signeTarifs = {
+  title: "Tarifs Antoka Signe",
+  intro:
+    "Montants en ariary (MGA). Les tarifs publics sont présentés à titre indicatif ; les membres de l'accès anticipé bénéficient de conditions pilotes.",
+  rows: [
+    { name: "Découverte", price: "Gratuit", target: "Essayer", content: "Quelques envois pour tester, 1 utilisateur." },
+    { name: "À l'unité", price: "5 000 MGA par envoi", target: "Besoins ponctuels", content: "Paiement à l'envoi, sans abonnement." },
+    { name: "Essentiel", price: "35 000 MGA / utilisateur / mois", target: "Indépendants, petites équipes", content: "Signer + Sceller, modèles de documents." },
+    { name: "Pro", price: "69 000 MGA / utilisateur / mois", target: "Cabinets, ONG, PME", content: "Essentiel + ordre de signature, signataires multiples, historique complet.", highlight: true },
+    { name: "Organisation", price: "Dès 3 000 000 MGA / an", target: "Structures avec de nombreux utilisateurs", content: "Pro + accompagnement, intégration." },
+    { name: "Vérifier", price: "1 500 000 à 4 000 000 MGA / an", target: "Établissements émetteurs", content: "Émission de documents à QR code, portail de vérification." },
+    { name: "Sceller seul", price: "2 000 MGA par document", target: "Scellement ponctuel", content: "Reçu d'existence et d'intégrité." },
+  ],
 };
 
 export const gFaq = {
@@ -158,6 +180,8 @@ export const vSections = {
     ],
   },
   pricing: "Abonnement annuel selon le nombre de documents émis. Conditions pilotes pour les premiers établissements.",
+  pricingWithDetails:
+    "Abonnement annuel selon le volume, de 1,5 à 4 millions MGA par an.",
   cta: {
     title: "Faites de vos diplômes les plus faciles à vérifier du pays.",
     label: "Devenir établissement pilote",

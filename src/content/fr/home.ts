@@ -178,9 +178,9 @@ export const founders = {
     "« À Madagascar, on nous demande trop souvent de croire sur parole. Nous voulons que chacun puisse montrer ce qu'il avance — et vérifier ce qu'on lui montre. »",
   quoteAuthor: "Les fondateurs d'Antoka",
   people: [
-    { name: "Tomefy Andry", role: "Président-directeur général", initials: "TA" },
-    { name: "Fahasoavana Zo Anjara", role: "Directeur technique et responsable de la sécurité", initials: "FA" },
-    { name: "Rafidimanatsoa Finoana", role: "Communication, marketing et partenariats", initials: "RF" },
+    { name: "Andry Tsiresy Andriambonihaja Tomefy Ny Soa", role: "Fondateur & CEO", initials: "AT" },
+    { name: "Fahasoavana Zo Anjara", role: "Co-fondateur & CTO", initials: "FA" },
+    { name: "Rafidimanatsoa Finoana", role: "Co-fondateur & CBO", initials: "RF" },
   ],
   link: { label: "Notre histoire", href: "/a-propos" },
 };

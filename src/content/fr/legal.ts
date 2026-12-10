@@ -17,14 +17,14 @@ export const mentionsLegales: LegalDoc = {
     {
       heading: "Éditeur",
       paragraphs: [
-        "Antoka — en cours de constitution. Responsable de la publication : Tomefy Andry.",
+        "Antoka — en cours de constitution. Responsable de la publication : Andry Tsiresy Andriambonihaja Tomefy Ny Soa.",
         "Contact : contact@antoka.mg. Localisation : Antananarivo, Madagascar.",
       ],
     },
     {
       heading: "Hébergement",
       paragraphs: [
-        "L'hébergeur du site sera précisé ici dès la mise en production (nom, adresse).",
+        "Le site est hébergé par Vercel Inc. ; le code source est géré sur GitHub.",
       ],
     },
     {

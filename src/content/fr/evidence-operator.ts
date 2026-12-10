@@ -107,9 +107,9 @@ export const eCompare = {
 export const eOffers = {
   title: "Une formule pour chaque *niveau de complexité*.",
   cards: [
-    { name: "Dossier simple", for: "Une entité à structure claire, un besoin de confirmation rapide", content: "Familles essentielles : existence, identité, représentants, criblage" },
-    { name: "Dossier standard", for: "La plupart des vérifications de contreparties", content: "Les 9 familles, 21 attributs, revue complète", highlight: true },
-    { name: "Dossier complexe", for: "Groupes, structures à plusieurs niveaux, contradictions attendues", content: "Les 9 familles + analyse approfondie des bénéficiaires et des contradictions" },
+    { name: "Dossier simple", for: "Une entité à structure claire, un besoin de confirmation rapide", content: "Familles essentielles : existence, identité, représentants, criblage", price: "À partir de 60 000 MGA HT" },
+    { name: "Dossier standard", for: "La plupart des vérifications de contreparties", content: "Les 9 familles, 21 attributs, revue complète", price: "145 000 MGA HT", highlight: true },
+    { name: "Dossier complexe", for: "Groupes, structures à plusieurs niveaux, contradictions attendues", content: "Les 9 familles + analyse approfondie des bénéficiaires et des contradictions", price: "320 000 MGA HT" },
   ],
   priceFallback: "Tarif communiqué sur demande — conditions pilotes disponibles",
   banner: "Offre cabinets — Des conditions dédiées aux cabinets d'audit qui vérifient les tiers de plusieurs clients.",

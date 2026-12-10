@@ -19,6 +19,7 @@ import { DossierCoverMock } from "@/components/sections/evidence/DossierCoverMoc
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { serviceLd } from "@/lib/jsonld";
+import { claims } from "@/config/claims";
 import {
   evidenceMeta,
   eHero,
@@ -290,7 +291,7 @@ export default function EvidenceOperatorPage() {
               <p className="mt-1 text-sm text-ink-600">{card.for}</p>
               <p className="mt-3 flex-1 text-sm text-ink-900">{card.content}</p>
               <p className="mt-4 border-t border-ivory-200 pt-3 font-mono text-[11px] text-ink-600">
-                {eOffers.priceFallback}
+                {claims.showEvidencePrices ? card.price : eOffers.priceFallback}
               </p>
             </div>
           ))}

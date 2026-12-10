@@ -5,6 +5,7 @@ import { RichTitle } from "@/components/ui/RichTitle";
 import { LinkButton } from "@/components/ui/Button";
 import { VerificationPreview } from "@/components/sections/signe/VerificationPreview";
 import { buildMetadata } from "@/lib/seo";
+import { claims } from "@/config/claims";
 import { vHero, vSections, vDemo } from "@/content/fr/signe";
 
 export function generateMetadata(): Metadata {
@@ -114,7 +115,9 @@ export default function SigneVerifierPage() {
           ))}
         </ul>
         <p className="mt-8 max-w-[64ch] text-sm text-ink-600">
-          {vSections.pricing}
+          {claims.showSignePrices
+            ? vSections.pricingWithDetails
+            : vSections.pricing}
         </p>
       </Section>
 

@@ -29,9 +29,9 @@ export const manner = {
 export const team = {
   title: "L'équipe",
   people: [
-    { name: "Tomefy Andry", role: "Président-directeur général", initials: "TA" },
-    { name: "Fahasoavana Zo Anjara", role: "Directeur technique, responsable de la sécurité", initials: "FA" },
-    { name: "Rafidimanatsoa Finoana", role: "Communication, marketing et partenariats", initials: "RF" },
+    { name: "Andry Tsiresy Andriambonihaja Tomefy Ny Soa", role: "Fondateur & CEO", initials: "AT", email: "tomefy@antoka.mg" },
+    { name: "Fahasoavana Zo Anjara", role: "Co-fondateur & CTO", initials: "FA", email: "fahasoavana@antoka.mg" },
+    { name: "Rafidimanatsoa Finoana", role: "Co-fondateur & CBO", initials: "RF", email: "finoana@antoka.mg" },
   ],
 };
 
