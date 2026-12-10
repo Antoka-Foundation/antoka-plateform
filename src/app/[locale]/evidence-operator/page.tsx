@@ -17,6 +17,8 @@ import { StatusPill, type EvidenceStatus } from "@/components/ui/StatusPill";
 import { FaqList } from "@/components/ui/FaqList";
 import { DossierCoverMock } from "@/components/sections/evidence/DossierCoverMock";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceLd } from "@/lib/jsonld";
 import {
   evidenceMeta,
   eHero,
@@ -46,6 +48,7 @@ const confIcons = [Lock, Database, Eye, ShieldCheck];
 export default function EvidenceOperatorPage() {
   return (
     <>
+      <JsonLd data={serviceLd} />
       {/* E1 — Hero */}
       <section className="relative overflow-hidden bg-navy-900 pb-20 pt-16 lg:pb-28 lg:pt-24">
         <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:px-12">

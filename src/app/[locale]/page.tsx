@@ -11,6 +11,8 @@ import { Founders } from "@/components/sections/home/Founders";
 import { FaqShort } from "@/components/sections/home/FaqShort";
 import { CtaFinal } from "@/components/sections/home/CtaFinal";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationLd, websiteLd } from "@/lib/jsonld";
 import { homeMeta } from "@/content/fr/home";
 
 export function generateMetadata(): Metadata {
@@ -24,6 +26,8 @@ export function generateMetadata(): Metadata {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={organizationLd} />
+      <JsonLd data={websiteLd} />
       <Hero />
       <Problem />
       <Products />

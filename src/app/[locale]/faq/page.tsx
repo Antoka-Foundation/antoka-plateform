@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
 import { FaqList } from "@/components/ui/FaqList";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqLd } from "@/lib/jsonld";
 import { faqMeta, faqHero, faqGroups } from "@/content/fr/faq";
 
 export function generateMetadata(): Metadata {
@@ -15,6 +17,7 @@ export function generateMetadata(): Metadata {
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqLd(faqGroups)} />
       <Section tone="night">
         <h1 className="text-[length:var(--text-display-lg)] font-medium font-display leading-[1.05] text-mist-100">
           {faqHero.title}
