@@ -3,17 +3,20 @@ import { site } from "@/config/site";
 
 /**
  * Sitemap : ne lister que les pages réellement publiées et indexables.
- * S'enrichit au fil des sprints (produits, confiance, à-propos, FAQ…).
  * Exclus : /styleguide (interne), /v/*, /signe/tarifs si masquée.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return [
-    {
-      url: new URL("/", site.url).toString(),
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+  const paths: { path: string; priority: number }[] = [
+    { path: "/", priority: 1 },
+    { path: "/evidence-operator", priority: 0.9 },
+    { path: "/signe", priority: 0.9 },
+    { path: "/signe/verifier", priority: 0.7 },
   ];
+  return paths.map(({ path, priority }) => ({
+    url: new URL(path, site.url).toString(),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority,
+  }));
 }
