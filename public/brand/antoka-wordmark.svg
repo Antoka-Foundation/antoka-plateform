@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" role="img" aria-label="ΛNTOKΛ">
+  <g fill="none" stroke="#E4B351" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Λ -->
+    <path d="M4 60 22 8 40 60" />
+    <!-- N -->
+    <path d="M54 60 V8 L88 60 V8" />
+    <!-- T -->
+    <path d="M102 8 H136" />
+    <path d="M119 8 V60" />
+    <!-- O -->
+    <rect x="150" y="8" width="42" height="52" rx="16" />
+    <!-- K -->
+    <path d="M208 8 V60" />
+    <path d="M242 8 208 36" />
+    <path d="M216 30 242 60" />
+    <!-- Λ -->
+    <path d="M256 60 274 8 292 60" />
+  </g>
+</svg>

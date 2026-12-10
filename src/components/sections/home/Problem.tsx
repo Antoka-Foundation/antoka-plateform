@@ -1,0 +1,50 @@
+import { Building2, FileSearch, Archive } from "lucide-react";
+import { Section } from "@/components/ui/Section";
+import { RichTitle } from "@/components/ui/RichTitle";
+import { problem } from "@/content/fr/home";
+
+const icons = [Building2, FileSearch, Archive];
+
+export function Problem() {
+  return (
+    <Section tone="night-deep" className="py-20 lg:py-32">
+      <div className="max-w-[64ch]">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
+          {problem.eyebrow}
+        </p>
+        <RichTitle
+          as="h2"
+          text={problem.title}
+          className="mt-5 text-[length:var(--text-display-md)] font-medium font-display leading-[1.1] text-mist-100"
+        />
+        <p className="mt-5 text-lg leading-relaxed text-mist-300">
+          {problem.lead}
+        </p>
+      </div>
+
+      <div className="mt-14 grid gap-4 md:grid-cols-3">
+        {problem.items.map((item, i) => {
+          const Icon = icons[i];
+          return (
+            <div
+              key={item.title}
+              className="rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-6 shadow-[var(--shadow-card)]"
+            >
+              <Icon aria-hidden className="size-6 text-gold-500" />
+              <h3 className="mt-4 font-sans text-lg font-semibold text-mist-100">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-mist-400">
+                {item.body}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+
+      <p className="mx-auto mt-14 max-w-[60ch] text-center font-display text-xl italic text-mist-100/90">
+        {problem.transition}
+      </p>
+    </Section>
+  );
+}

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Antoka — Design tokens « Sceau & Registre »
+   Source : base/antoka-site-refonte/03_DESIGN_SYSTEM.md §9
+   ========================================================================== */
+
+@theme {
+  /* Couleurs de marque — nuit */
+  --color-navy-950: #050b18;
+  --color-navy-900: #0a1428;
+  --color-navy-850: #0e1a33;
+  --color-navy-800: #111e38;
+  --color-navy-700: #1a2a4a;
+  --color-navy-600: #2a3b5e;
+
+  /* Couleurs de marque — or */
+  --color-gold-300: #f8d99a;
+  --color-gold-400: #f2cf7a;
+  --color-gold-500: #e4b351;
+  --color-gold-600: #d19a35;
+  --color-gold-700: #8a6414;
+  --color-gold-800: #6b4c0e;
+
+  /* Neutres — papier & encre */
+  --color-ivory-50: #fbf8f2;
+  --color-ivory-100: #f6f1e7;
+  --color-ivory-200: #ece4d3;
+  --color-ink-900: #0a1428;
+  --color-ink-600: #5b6780;
+  --color-mist-100: #e7ecf4;
+  --color-mist-300: #c9d1de;
+  --color-mist-400: #a8b3c7;
+  --color-mist-500: #94a0b8;
+
+  /* Statuts de preuve */
+  --color-verified-dark: #4fbf87;
+  --color-verified-light: #1f7a4d;
+  --color-partial-dark: #e8a33d;
+  --color-partial-light: #8f5a0b;
+  --color-unverifiable-dark: #94a0b8;
+  --color-unverifiable-light: #5b6780;
+  --color-contradictory-dark: #e26d5a;
+  --color-contradictory-light: #b3402e;
+
+  /* Typographie (variables injectées par next/font) */
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Échelle fluide */
+  --text-display-xl: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+  --text-display-lg: clamp(2.375rem, 1.6rem + 3vw, 4rem);
+  --text-display-md: clamp(1.875rem, 1.4rem + 1.9vw, 2.875rem);
+  --text-display-sm: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-body-lg: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+
+  /* Rayons */
+  --radius-paper: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Ombres */
+  --shadow-paper:
+    0 1px 0 rgb(10 20 40 / 0.04), 0 12px 32px -12px rgb(5 11 24 / 0.45),
+    0 40px 80px -40px rgb(5 11 24 / 0.6);
+  --shadow-card:
+    inset 0 1px 0 rgb(255 255 255 / 0.03), 0 20px 40px -24px rgb(0 0 0 / 0.6);
+  --shadow-seal:
+    0 0 0 1px rgb(228 179 81 / 0.35), 0 0 32px rgb(228 179 81 / 0.18);
+
+  /* Mouvement */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-seal: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Pont couleurs sémantiques shadcn / Base UI (génère bg-background, border-border…) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Pont shadcn / Base UI → palette Antoka (thème sombre par défaut) */
+:root {
+  color-scheme: dark;
+
+  --background: var(--color-navy-900);
+  --foreground: var(--color-mist-300);
+  --card: var(--color-navy-850);
+  --card-foreground: var(--color-mist-100);
+  --popover: var(--color-navy-850);
+  --popover-foreground: var(--color-mist-100);
+  --primary: var(--color-gold-500);
+  --primary-foreground: var(--color-navy-900);
+  --secondary: var(--color-navy-700);
+  --secondary-foreground: var(--color-mist-100);
+  --muted: var(--color-navy-800);
+  --muted-foreground: var(--color-mist-400);
+  --accent: var(--color-navy-700);
+  --accent-foreground: var(--color-gold-400);
+  --destructive: var(--color-contradictory-light);
+  --destructive-foreground: var(--color-ivory-50);
+  --border: var(--color-navy-700);
+  --input: var(--color-navy-700);
+  --ring: var(--color-gold-400);
+  --radius: 0.625rem;
+}
+
+html {
+  background: var(--color-navy-900);
+  color: var(--color-mist-300);
+}
+
+::selection {
+  background: rgb(228 179 81 / 0.3);
+  color: var(--color-ivory-50);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
