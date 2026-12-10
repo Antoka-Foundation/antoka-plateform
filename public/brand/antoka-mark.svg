@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" role="img" aria-label="Antoka">
+  <g fill="none" stroke="#E4B351" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bouclier -->
+    <path d="M60 10 102 26 V62 C102 90 82 108 60 116 38 108 18 90 18 62 V26 Z" stroke-width="4" />
+    <!-- Monogramme : chevron Λ -->
+    <path d="M45 62 60 37 75 62" stroke-width="9" />
+    <!-- Coche prolongée en flèche montante -->
+    <path d="M43 92 59 108 93 66" stroke-width="9" />
+    <!-- Pointe de flèche (vers le haut-droite) -->
+    <path d="M93 66 78 66" stroke-width="9" />
+    <path d="M93 66 93 81" stroke-width="9" />
+  </g>
+</svg>
