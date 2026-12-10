@@ -10,7 +10,7 @@ export function Hero() {
     <section className="ant-aura relative overflow-hidden bg-navy-900">
       <GuillocheBg className="opacity-60 [mask-image:radial-gradient(120%_90%_at_75%_10%,#000,transparent_70%)]" />
 
-      <div className="relative mx-auto grid min-h-[80svh] w-full max-w-[1240px] grid-cols-1 items-center gap-12 px-5 py-14 md:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-20">
+      <div className="relative mx-auto grid min-h-[70svh] w-full max-w-[1240px] grid-cols-1 items-center gap-12 px-5 py-14 md:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-20">
         <div className="ant-in lg:col-span-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-navy-700 bg-navy-850/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-mist-400">
             <span className="size-1.5 rounded-full bg-gold-500" />

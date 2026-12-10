@@ -22,7 +22,7 @@ test("accueil : la FAQ s'ouvre", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Pourquoi ne donnez-vous pas de score ?").click();
   await expect(
-    page.getByText(/Parce qu'un chiffre cache ses raisons/),
+    page.getByText(/Un chiffre cache ses raisons/),
   ).toBeVisible();
 });
 
@@ -33,7 +33,6 @@ test("accueil : les onglets publics changent de panneau", async (
   test.skip(testInfo.project.name !== "desktop", "onglets bureau");
   await page.goto("/");
   await page.getByRole("tab", { name: "Avocats et fonds" }).click();
-  await expect(page.getByRole("tabpanel")).toContainText(
-    "sachez qui détient",
+  await expect(page.getByRole("tabpanel")).toContainText(/sachez qui détient/i,
   );
 });

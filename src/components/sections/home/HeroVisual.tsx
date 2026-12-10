@@ -97,7 +97,7 @@ export function HeroVisual() {
             <p className="mt-1 text-xs text-ink-600">
               Société à responsabilité limitée · Antananarivo
             </p>
-            <ul className="mt-5 flex flex-col gap-2.5">
+            <ul className="ant-rows mt-5 flex flex-col gap-2.5">
               {rows.map((row) => (
                 <li
                   key={row.label}
@@ -118,22 +118,13 @@ export function HeroVisual() {
           className="absolute -right-10 -top-16 z-20 h-32 w-32 md:h-36 md:w-36"
           style={{ y: sealY }}
         >
-          <div
-            aria-hidden
-            className="absolute inset-[-30%] rounded-full bg-[radial-gradient(circle,rgb(228,179,81,0.35),transparent_68%)] blur-xl"
-          />
           <AntokaSeal
             id="hero-seal"
             float
-            className="drop-shadow-[0_18px_44px_rgba(228,179,81,0.28)]"
+            className="drop-shadow-[0_16px_36px_rgba(0,0,0,0.45)]"
           />
         </motion.div>
 
-        {/* Puce flottante (verre) */}
-        <div className="ant-glass absolute -bottom-5 left-4 z-20 flex items-center gap-2 rounded-full border border-gold-500/25 px-3 py-1.5 font-mono text-[11px] text-mist-100">
-          <span className="size-1.5 rounded-full bg-verified-dark" />
-          Revu par R-02
-        </div>
       </div>
 
       <p className="sr-only">

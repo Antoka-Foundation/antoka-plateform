@@ -171,3 +171,22 @@ Le brief veut « tech & moderne » ; on garde la discipline « Sceau & Registre 
 - Mobile `/evidence-operator` 12,5 (léger dépassement de 0,5 écran).
 - D5 partiel : rationner eyebrows mono / flèches → / libellés mono (cohérence anti-« générique »).
 - Polish fin des pages secondaires et du dossier/vérif sur mobile.
+
+## 8. Passe 2 — moins de texte, UI plus moderne, plus d'animations (10.12.2026)
+
+**Retours CEO pris en compte**
+- **Moins de texte** : copy de l'accueil condensée (hero, constat, produits, anatomie, principes, publics, faits locaux, roadmap, FAQ, CTA) — mêmes faits/revendications, phrases plus courtes.
+- **Composants plus petits** : échelle de titres encore réduite (H1 ≤ 52 px, H2 ≤ 34 px) ; `Section` `py-10/16` ; cartes `p-4/5` ; hero `min-h` 70svh ; marges resserrées.
+- **UI plus moderne** : **bandeau de preuves animé** (`ProofMarquee`, marquee CSS pur), sceau 2.5D nettoyé (halo retiré → plus de « couture » rectangulaire), header en verre, pastilles de statut.
+- **Plus d'animations** : marquee (scroll infini, pause au survol), entrée en cascade des lignes du dossier, flottement + rotation lente du guilloché, survol cartes (lift + légère rotation), sheen des boutons, transition des onglets, barre de progression.
+
+**Résultats mesurés (Chromium, après passe 2)**
+| Page | Desktop (écrans) | Mobile (écrans) |
+|---|---|---|
+| `/` | **7,5** | **10,8** |
+| `/evidence-operator` | 7,2 | 12,4 |
+| `/signe` | 5,4 | 10,2 |
+
+**Reste**
+- `/evidence-operator` mobile 12,4 (léger dépassement) + condensation des textes des pages produits/secondaires.
+- D5 (rationner eyebrows/flèches/mono) et tests lecteur d'écran.
