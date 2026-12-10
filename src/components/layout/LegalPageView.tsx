@@ -1,4 +1,5 @@
 import { LEGAL_BANNER, type LegalDoc } from "@/content/fr/legal";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 
 function slug(heading: string) {
   return heading
@@ -36,6 +37,7 @@ export function LegalPageView({ doc }: { doc: LegalDoc }) {
           </aside>
 
           <article className="max-w-[68ch]">
+            <Breadcrumbs items={[{ label: "Accueil", href: "/" }, { label: doc.title }]} />
             <h1 className="text-[length:var(--text-display-md)] font-medium font-display text-mist-100">
               {doc.title}
             </h1>

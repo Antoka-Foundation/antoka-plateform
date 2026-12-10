@@ -4,6 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { RichTitle } from "@/components/ui/RichTitle";
 import { LinkButton } from "@/components/ui/Button";
 import { buildMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { claims } from "@/config/claims";
 import { signeTarifs, gCta } from "@/content/fr/signe";
 
@@ -23,6 +24,13 @@ export default function SigneTarifsPage() {
 
   return (
     <Section tone="night">
+      <Breadcrumbs
+        items={[
+          { label: "Accueil", href: "/" },
+          { label: "Antoka Signe", href: "/signe" },
+          { label: "Tarifs" },
+        ]}
+      />
       <RichTitle
         as="h1"
         text="Des prix *en ariary*, sans surprise."

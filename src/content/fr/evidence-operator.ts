@@ -13,7 +13,7 @@ export const evidenceMeta = {
 export const eHero = {
   eyebrow: "ANTOKA EVIDENCE OPERATOR",
   title: "Sachez *qui est derrière* une entreprise malgache.",
-  lead: "Existence, activité, représentants, pouvoirs, bénéficiaires effectifs, criblage : Antoka Evidence Operator établit chaque information, la source, et la fait valider par un second regard. Vous recevez un dossier de preuve que vous pouvez expliquer — à votre client, à votre comité, à un auditeur.",
+  lead: "Nous établissons l'existence, les représentants, les bénéficiaires et le criblage. Un réviseur valide chaque élément : chaque ligne a un statut et sa source.",
   primary: {
     label: "Demander un dossier pilote",
     href: "/contact?intent=pilote-evidence",
@@ -52,7 +52,7 @@ export const eProblem = {
 export const eFamilies = {
   eyebrow: "LE LIVRABLE",
   title: "Neuf familles d'information, chacune *sourcée*.",
-  lead: "Chaque dossier couvre les mêmes familles, dans le même ordre, avec la même rigueur. Vous comparez facilement deux dossiers ; votre réviseur s'y retrouve immédiatement.",
+  lead: "Chaque dossier couvre les mêmes familles, dans le même ordre. Vous comparez deux dossiers ; votre réviseur s'y retrouve.",
   // 9ᵉ famille = décision ouverte D2 (non fournie) → grille rendue à 8 tuiles.
   items: [
     { n: "01", title: "Existence juridique", question: "L'entreprise a-t-elle été légalement constituée ?" },
@@ -70,10 +70,10 @@ export const eFamilies = {
 export const eStatuses = {
   title: "Un statut dit *ce qui est établi*. Un score le cache.",
   items: [
-    { status: "verified", label: "Vérifié", definition: "L'information est établie par au moins une source fiable, sans contradiction.", example: "Le siège social figure à la même adresse dans les statuts et dans l'extrait de registre." },
-    { status: "partial", label: "Partiel", definition: "Une partie seulement est établie, ou la source disponible ne suffit pas à tout confirmer.", example: "Les associés sont connus, mais l'extrait du registre n'a pas encore été obtenu." },
-    { status: "unverifiable", label: "Non vérifiable", definition: "Aucune source accessible ne permet de l'établir à ce jour. Nous le disons, et nous disons pourquoi.", example: "Aucun document ne permet d'identifier le bénéficiaire effectif ultime." },
-    { status: "contradictory", label: "Contradictoire", definition: "Deux sources disent des choses différentes. Nous montrons les deux.", example: "Le gérant déclaré diffère entre les statuts et le dernier procès-verbal." },
+        { status: "verified", label: "Vérifié", definition: "Établie par au moins une source fiable, sans contradiction.", example: "Le siège figure à la même adresse dans les statuts et le registre." },
+        { status: "partial", label: "Partiel", definition: "Une partie seulement est établie, ou la source ne suffit pas à confirmer.", example: "Les associés sont connus ; l'extrait de registre manque." },
+        { status: "unverifiable", label: "Non vérifiable", definition: "Aucune source accessible ne permet de l'établir. Nous le disons, et pourquoi.", example: "Aucun document n'identifie le bénéficiaire effectif ultime." },
+        { status: "contradictory", label: "Contradictoire", definition: "Deux sources se contredisent. Nous montrons les deux.", example: "Le gérant diffère entre les statuts et le dernier PV." },
   ],
   note: "Chaque statut est accompagné d'un motif, choisi dans une liste fermée de 18 motifs. Ainsi, deux analystes décrivent la même situation avec les mêmes mots.",
 };
@@ -88,7 +88,7 @@ export const eMethod = {
     { title: "Un réviseur valide.", body: "Une seconde personne contrôle chaque ligne. Rien ne sort sans ce second regard." },
     { title: "Vous recevez le dossier.", body: "Un document clair, avec ses annexes, que vous pouvez joindre à vos travaux et expliquer à quiconque vous le demande." },
   ],
-  ai: "Nous utilisons des outils, y compris d'intelligence artificielle, pour lire et classer des documents plus vite. Ils proposent ; un analyste vérifie ; un réviseur valide. Aucune information n'entre dans un dossier sur la seule décision d'une machine.",
+  ai: "Des outils (dont l'IA) accélèrent la lecture. L'IA propose ; un analyste vérifie ; un réviseur valide. Aucune information n'entre sur la seule décision d'une machine.",
 };
 
 export const eCompare = {
@@ -139,9 +139,9 @@ export const eConfidentiality = {
 
 export const eFaq = {
   items: [
-    { q: "Combien de temps faut-il pour obtenir un dossier ?", a: "Le délai dépend de la formule et des pièces à obtenir ; nous vous donnons un délai indicatif avant de commencer. Lorsqu'une pièce doit être commandée auprès d'un greffe, cela peut ajouter plusieurs jours." },
+        { q: "Combien de temps pour un dossier ?", a: "Cela dépend de la formule et des pièces. Un délai indicatif est donné avant de commencer ; un greffe peut ajouter quelques jours." },
     { q: "Que se passe-t-il si une information est introuvable ?", a: "Elle reçoit le statut « Non vérifiable », avec le motif. Un dossier honnête vaut mieux qu'un dossier complet en apparence." },
-    { q: "Pouvez-vous vérifier des personnes physiques ?", a: "Evidence Operator porte sur les personnes morales. Les dirigeants et bénéficiaires sont identifiés dans leur rôle au sein de l'entreprise, dans le respect de la loi 2014-038." },
+        { q: "Et les personnes physiques ?", a: "Evidence porte sur les personnes morales. Dirigeants et bénéficiaires sont identifiés dans leur rôle, selon la loi 2014-038." },
     { q: "Puis-je utiliser le dossier dans mes papiers de travail d'audit ?", a: "Oui, c'est l'usage prévu : chaque information est sourcée et datée pour être citée." },
     { q: "Travaillez-vous pour des clients hors de Madagascar ?", a: "Oui, pour vérifier des entreprises malgaches. Un parcours en anglais est prévu." },
     { q: "Utilisez-vous de vraies données dans vos démonstrations ?", a: "Non. Toutes nos démonstrations utilisent des entités fictives (« EXEMPLE SARL »)." },

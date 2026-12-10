@@ -9,12 +9,12 @@ export const aboutMeta = {
 export const aboutHero = {
   eyebrow: "À PROPOS",
   title: "*Antoka* : la certitude, en malgache.",
-  lead: "En malgache, antoka signifie la certitude, la garantie. Nous avons choisi ce nom parce qu'il dit ce que nous voulons apporter : pas une promesse, mais une preuve.",
+  lead: "Antoka signifie la certitude, la garantie. Un nom pour dire ce que nous apportons : pas une promesse, une preuve.",
 };
 
 export const history = {
   title: "Notre histoire",
-  body: "Antoka est née à Antananarivo d'un constat simple : dans les échanges économiques à Madagascar, on demande trop souvent de croire sur parole. Vérifier une entreprise, un document ou un diplôme prend du temps, coûte cher, et laisse rarement une trace que l'on peut montrer. Nous avons commencé par étudier ce problème en profondeur — les registres, les guichets, les usages, la loi — avant de construire. Deux produits en sont sortis : Antoka Evidence Operator, pour prouver qui est derrière une entreprise, et Antoka Signe, pour signer et faire vérifier des documents.",
+  body: "Antoka est née à Antananarivo d'un constat simple : on demande trop souvent de croire sur parole. Vérifier une entreprise, un document ou un diplôme laisse rarement une trace à montrer. Deux produits en sont nés : Evidence Operator et Antoka Signe.",
 };
 
 export const manner = {

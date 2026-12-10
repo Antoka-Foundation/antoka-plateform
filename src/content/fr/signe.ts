@@ -13,7 +13,7 @@ export const signeMeta = {
 export const gHero = {
   eyebrow: "ANTOKA SIGNE · ACCÈS ANTICIPÉ",
   title: "La signature malgache que tout le monde peut *vérifier*.",
-  lead: "Faites signer vos contrats sur téléphone en quelques minutes. Scellez vos documents pour prouver qu'ils n'ont pas été modifiés. Émettez des attestations qu'un QR code suffit à contrôler. En français et en malgache, payé en ariary.",
+  lead: "Signez sur téléphone, scellez vos PDF, émettez des diplômes vérifiables par QR code. En malgache et en français, payable en ariary.",
   primary: { label: "Rejoindre l'accès anticipé", href: "/contact?intent=acces-signe" },
   secondary: { label: "Vérifier un document", href: "/verifier" },
   proof: ["Sur téléphone", "Code SMS lié au document", "Vérifiable sans compte", "Mobile Money"],
@@ -36,21 +36,21 @@ export const gTriptych = {
       key: "signer",
       title: "Signer",
       promise: "Faites signer n'importe qui, depuis son téléphone.",
-      body: "Vous envoyez le document ; le signataire le lit, l'accepte et confirme avec un code reçu par SMS, lié à ce document précis. Antoka constitue automatiquement le dossier de preuve de la signature : qui, quoi, quand, comment.",
+      body: "Vous envoyez le document ; le signataire le lit, l'accepte et confirme par un code SMS lié à ce document. Antoka constitue le dossier de preuve de la signature.",
       points: ["Fonctionne sur un téléphone d'entrée de gamme", "En français et en malgache", "Plusieurs signataires, dans l'ordre que vous choisissez"],
     },
     {
       key: "sceller",
       title: "Sceller",
       promise: "Prouvez qu'un document existait, et qu'il n'a pas changé.",
-      body: "Déposez un PDF : Antoka Signe le scelle et vous remet un reçu d'existence et d'intégrité. Si une seule virgule change ensuite, la vérification le montrera.",
+      body: "Déposez un PDF : Antoka le scelle et vous remet un reçu d'existence et d'intégrité. Si une virgule change ensuite, la vérification le montre.",
       points: ["Idéal pour procès-verbaux, rapports, devis, factures", "Le document scellé reste un PDF ordinaire, lisible partout"],
     },
     {
       key: "verifier",
       title: "Vérifier",
       promise: "Émettez des documents que tout le monde peut contrôler.",
-      body: "Diplômes, attestations, certificats : chaque document porte un QR code. Celui qui le reçoit le scanne et voit immédiatement s'il est authentique, sans créer de compte.",
+      body: "Diplômes, attestations : chaque document porte un QR code. Celui qui le reçoit voit s'il est authentique, sans compte.",
       points: ["Pour les établissements d'enseignement et les organismes qui délivrent des attestations", "Révocation possible en cas d'erreur"],
       link: { label: "Antoka Signe pour les établissements", href: "/signe/verifier" },
     },
@@ -70,7 +70,7 @@ export const gSteps = {
 export const gLegal = {
   eyebrow: "CADRE LÉGAL",
   title: "Pensé pour le droit *malgache*.",
-  body: "À Madagascar, la loi n° 2014-025 reconnaît la signature électronique. Elle n'impose pas de certificat ; elle prévoit qu'une signature est présumée fiable lorsqu'elle remplit les conditions de son article 6.3, et elle permet aux parties de convenir entre elles des règles de preuve (article 5). Antoka Signe est conçu à partir de ce cadre : lien entre le signataire et sa signature, contrôle par le signataire, intégrité du document, dossier de preuve conservé.",
+  body: "La loi 2014-025 reconnaît la signature électronique et n'impose pas de certificat. Antoka Signe est conçu à partir de ce cadre : lien signataire-signature, contrôle, intégrité, dossier de preuve conservé.",
   disclaimer:
     "Ces informations sont générales et ne constituent pas un avis juridique. Pour un usage particulier, consultez votre conseil.",
   perspective:
@@ -134,7 +134,7 @@ export const gFaq = {
   items: [
     { q: "Mes signataires doivent-ils créer un compte ?", a: "Non. Ils reçoivent un lien, lisent et confirment avec un code SMS." },
     { q: "Faut-il un smartphone récent ?", a: "Non. Antoka Signe est pensé pour les téléphones d'entrée de gamme et les connexions lentes." },
-    { q: "Une signature Antoka Signe est-elle valable juridiquement ?", a: "La loi 2014-025 reconnaît la signature électronique et n'impose pas de certificat. Pour un usage sensible, consultez votre conseil." },
+        { q: "Valeur juridique ?", a: "La loi 2014-025 reconnaît la signature électronique sans imposer de certificat. Pour un usage sensible, consultez votre conseil." },
     { q: "Que se passe-t-il si quelqu'un modifie un document après signature ?", a: "La vérification le détecte : le document n'est plus intègre et la page de vérification l'indique." },
     { q: "Comment payer ?", a: "En ariary, par Mobile Money. D'autres moyens de paiement pourront être proposés aux organisations." },
     { q: "Quand pourrai-je l'utiliser ?", a: "La bêta s'ouvre progressivement aux membres de l'accès anticipé. Inscrivez-vous pour être prévenu." },
@@ -153,7 +153,7 @@ export const gCta = {
 export const vHero = {
   eyebrow: "ANTOKA SIGNE · VÉRIFIER",
   title: "Des diplômes que l'on vérifie en *un scan*.",
-  lead: "Chaque diplôme, relevé ou attestation que vous émettez porte un QR code. Un recruteur, une administration ou une université étrangère le scanne et sait, en quelques secondes, s'il a bien été délivré par votre établissement.",
+  lead: "Chaque diplôme porte un QR code. Un recruteur le scanne et sait, en quelques secondes, s'il a bien été délivré par votre établissement.",
   primary: { label: "Devenir établissement pilote", href: "/contact?intent=etablissement" },
   secondary: { label: "Voir une vérification", href: "#demo" },
 };
@@ -161,7 +161,7 @@ export const vHero = {
 export const vSections = {
   cost: {
     title: "Le coût des faux diplômes",
-    body: "Les faux abîment la réputation de votre établissement et la valeur des vrais diplômes de vos anciens élèves. Répondre aux demandes de vérification par courrier ou par téléphone mobilise vos équipes.",
+    body: "Les faux abîment la réputation de l'établissement et la valeur des vrais diplômes. Répondre aux vérifications mobilise vos équipes.",
   },
   how: {
     title: "Comment ça marche",

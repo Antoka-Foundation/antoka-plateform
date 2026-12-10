@@ -5,6 +5,7 @@ import { RichTitle } from "@/components/ui/RichTitle";
 import { LinkButton } from "@/components/ui/Button";
 import { VerificationPreview } from "@/components/sections/signe/VerificationPreview";
 import { buildMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { claims } from "@/config/claims";
 import { vHero, vSections, vDemo } from "@/content/fr/signe";
 
@@ -23,6 +24,13 @@ export default function SigneVerifierPage() {
       {/* Hero */}
       <section className="bg-navy-900 pb-16 pt-16 lg:pb-20 lg:pt-24">
         <div className="mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12">
+          <Breadcrumbs
+            items={[
+              { label: "Accueil", href: "/" },
+              { label: "Antoka Signe", href: "/signe" },
+              { label: "Pour les établissements" },
+            ]}
+          />
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
             {vHero.eyebrow}
           </p>

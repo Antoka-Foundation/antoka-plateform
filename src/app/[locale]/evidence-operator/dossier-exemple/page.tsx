@@ -3,6 +3,7 @@ import { AlertTriangle } from "lucide-react";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { SampleDossierExplorer } from "@/components/sections/evidence/SampleDossierExplorer";
 import { buildMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import {
   sampleDossier,
   sampleCounts,
@@ -39,6 +40,13 @@ export default async function SampleDossierPage({
   return (
     <section className="bg-navy-900 pb-20 pt-10 lg:pt-14">
       <div className="mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12">
+        <Breadcrumbs
+          items={[
+            { label: "Accueil", href: "/" },
+            { label: "Evidence Operator", href: "/evidence-operator" },
+            { label: "Dossier exemple" },
+          ]}
+        />
         {/* Bandeau permanent — données fictives */}
         <div className="flex items-start gap-3 rounded-[var(--radius-md)] border border-partial-dark/40 bg-partial-dark/10 p-3 text-sm text-partial-dark">
           <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
