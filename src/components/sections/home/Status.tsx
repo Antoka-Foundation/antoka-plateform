@@ -7,7 +7,7 @@ import { status } from "@/content/fr/home";
 export function Status() {
   return (
     <Section tone="paper">
-      <div className="max-w-[64ch]">
+      <div className="ant-reveal max-w-[64ch]">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-700">
           {status.eyebrow}
         </p>
@@ -22,7 +22,7 @@ export function Status() {
         </p>
       </div>
 
-      <ol className="mt-14 grid gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+      <ol className="ant-stagger mt-14 grid gap-y-8 lg:grid-cols-4 lg:gap-x-6">
         {status.roadmap.map((step, i) => (
           <li
             key={step.title}
@@ -49,7 +49,7 @@ export function Status() {
         ))}
       </ol>
 
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
+      <div className="ant-stagger mt-16 grid gap-6 md:grid-cols-2">
         {status.cards.map((card) => (
           <div
             key={card.title}

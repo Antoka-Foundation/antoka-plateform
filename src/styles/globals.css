@@ -11,6 +11,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -18,6 +19,7 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01" 1;
     min-height: 100svh;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -28,5 +30,206 @@
   :focus-visible {
     outline: 2px solid var(--color-gold-400);
     outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Surface « verre » premium pour les couches flottantes (nav, panneaux). */
+  .ant-glass {
+    background: rgb(10 20 40 / 0.72);
+    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+  }
+
+  /* Liseré lumineux haut : la matière reçoit la lumière. */
+  .ant-glass-edge::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(228 179 81 / 0.5),
+      transparent
+    );
+  }
+
+  /* Halo or radiaux derrière les scènes. */
+  .ant-aura {
+    position: relative;
+    isolation: isolate;
+  }
+  .ant-aura::before {
+    content: "";
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 120%;
+    z-index: -1;
+    background: radial-gradient(
+      60% 60% at 68% 12%,
+      rgb(228 179 81 / 0.2),
+      transparent 68%
+    );
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  /* Bouton primaire : brillance au survol + enfoncement au clic (réponse). */
+  .ant-btn-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .ant-btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    translate: -120% 0;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.45) 50%,
+      transparent 80%
+    );
+    transition: translate 620ms var(--ease-out-quart);
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ant-btn-sheen:hover::after {
+      translate: 120% 0;
+    }
+  }
+}
+
+@layer utilities {
+  /* Barre de progression de lecture (dérive du scroll, zéro JS). */
+  .ant-progress {
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  /* Révélation au défilement + rotation lente du guillochis :
+     activées uniquement si l'USAGER le permet et si le navigateur suit.
+     Sinon : contenu pleinement visible (aucune dépendance JS). */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ant-reveal {
+        animation: ant-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 2% entry 42%;
+      }
+      .ant-reveal-2 {
+        animation-range: entry 12% entry 52%;
+      }
+      .ant-reveal-3 {
+        animation-range: entry 22% entry 62%;
+      }
+      .ant-stagger > * {
+        animation: ant-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 4% entry 46%;
+      }
+      .ant-stagger > :nth-child(2) {
+        animation-range: entry 12% entry 54%;
+      }
+      .ant-stagger > :nth-child(3) {
+        animation-range: entry 20% entry 62%;
+      }
+      .ant-stagger > :nth-child(4) {
+        animation-range: entry 28% entry 70%;
+      }
+      .ant-stagger > :nth-child(5) {
+        animation-range: entry 36% entry 78%;
+      }
+      .ant-stagger > :nth-child(6) {
+        animation-range: entry 44% entry 86%;
+      }
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .ant-progress {
+        animation: ant-grow linear both;
+        animation-timeline: scroll(root block);
+      }
+      .ant-guilloche-spin {
+        animation: ant-spin 120s linear infinite;
+      }
+    }
+  }
+
+  .ant-perspective {
+    perspective: 1400px;
+  }
+  .ant-preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .ant-backface {
+    backface-visibility: hidden;
+  }
+
+  /* Entrée du texte du hero : rapide (<= 300 ms) pour ne retarder la lecture. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ant-in {
+      animation: ant-in 260ms var(--ease-out-quart) both;
+    }
+  }
+}
+
+@keyframes ant-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ant-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ant-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ant-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mouvement réduit : tout redevient un fondu bref ou un état final. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ant-progress {
+    display: none;
+  }
+}
+
+/* Transparence réduite : les surfaces en verre redeviennent pleines. */
+@media (prefers-reduced-transparency: reduce) {
+  .ant-glass {
+    background: var(--color-navy-900);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }

@@ -9,7 +9,7 @@ const roman = ["I", "II", "III", "IV", "V"];
 export function Principles() {
   return (
     <Section tone="paper">
-      <div className="max-w-[64ch]">
+      <div className="ant-reveal max-w-[64ch]">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-700">
           {principles.eyebrow}
         </p>
@@ -21,7 +21,7 @@ export function Principles() {
         />
       </div>
 
-      <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <ol className="ant-stagger mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {principles.items.map((item, i) => (
           <li
             key={item.title}

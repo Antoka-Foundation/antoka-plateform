@@ -13,7 +13,7 @@ export function Founders() {
         {founders.title}
       </h2>
 
-      <blockquote className="mx-auto mt-10 max-w-[46ch] font-display text-2xl leading-snug text-mist-100/90">
+      <blockquote className="ant-reveal mx-auto mt-10 max-w-[46ch] font-display text-2xl leading-snug text-mist-100/90">
         {founders.quote}
         <footer className="mt-4 font-sans text-sm not-italic text-mist-500">
           — {founders.quoteAuthor}

@@ -10,7 +10,7 @@ export function Anatomy() {
   const e = anatomy.example;
   return (
     <Section tone="paper">
-      <div className="max-w-[64ch]">
+      <div className="ant-reveal max-w-[64ch]">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-700">
           {anatomy.eyebrow}
         </p>

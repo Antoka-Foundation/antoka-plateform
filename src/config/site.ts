@@ -7,7 +7,7 @@ export const site = {
   name: "Antoka",
   locale: "fr_MG",
   contactEmail: "contact@antoka.mg",
-  securityEmail: null as string | null, // securite@antoka.mg à créer (D8)
+  securityEmail: "security@antoka.mg",
   emails: {
     contact: "contact@antoka.mg",
     tomefy: "tomefy@antoka.mg",

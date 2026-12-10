@@ -8,7 +8,7 @@ const icons = [Scale, Database, Languages, Wallet];
 export function LocalFacts() {
   return (
     <Section tone="night-deep">
-      <div className="max-w-[64ch]">
+      <div className="ant-reveal max-w-[64ch]">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
           {local.eyebrow}
         </p>
@@ -19,7 +19,7 @@ export function LocalFacts() {
         />
       </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="ant-stagger mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {local.facts.map((fact, i) => {
           const Icon = icons[i];
           return (

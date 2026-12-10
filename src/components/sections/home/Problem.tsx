@@ -8,7 +8,7 @@ const icons = [Building2, FileSearch, Archive];
 export function Problem() {
   return (
     <Section tone="night-deep" className="py-20 lg:py-32">
-      <div className="max-w-[64ch]">
+      <div className="ant-reveal max-w-[64ch]">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
           {problem.eyebrow}
         </p>
@@ -22,7 +22,7 @@ export function Problem() {
         </p>
       </div>
 
-      <div className="mt-14 grid gap-4 md:grid-cols-3">
+      <div className="ant-stagger mt-14 grid gap-4 md:grid-cols-3">
         {problem.items.map((item, i) => {
           const Icon = icons[i];
           return (

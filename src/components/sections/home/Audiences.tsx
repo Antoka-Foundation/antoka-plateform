@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { RichTitle } from "@/components/ui/RichTitle";
@@ -30,7 +31,7 @@ export function Audiences() {
 
   return (
     <Section tone="night">
-      <div className="max-w-[64ch]">
+      <div className="ant-reveal max-w-[64ch]">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
           {audiences.eyebrow}
         </p>
@@ -73,26 +74,37 @@ export function Audiences() {
           ))}
         </div>
 
-        <div
-          role="tabpanel"
-          id={`audience-panel-${active}`}
-          aria-labelledby={`audience-tab-${active}`}
-          tabIndex={0}
-          className="rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-        >
-          <p className="text-lg leading-relaxed text-mist-100">{current.text}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <span className="rounded-full border border-gold-500/40 px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-gold-400">
-              {current.product}
-            </span>
-            <Link
-              href={current.cta.href}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-300"
+        <div className="min-h-[210px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              role="tabpanel"
+              id={`audience-panel-${active}`}
+              aria-labelledby={`audience-tab-${active}`}
+              tabIndex={0}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: [0.65, 0, 0.35, 1] }}
+              className="rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
             >
-              {current.cta.label}
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
+              <p className="text-lg leading-relaxed text-mist-100">
+                {current.text}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <span className="rounded-full border border-gold-500/40 px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-gold-400">
+                  {current.product}
+                </span>
+                <Link
+                  href={current.cta.href}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-300"
+                >
+                  {current.cta.label}
+                  <ArrowRight aria-hidden className="size-4" />
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </Section>

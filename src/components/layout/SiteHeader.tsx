@@ -60,7 +60,7 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 w-full transition-colors duration-[280ms] ease-[var(--ease-out-quart)]",
         solid
-          ? "border-b border-gold-500/15 bg-navy-900/85 backdrop-blur-[12px]"
+          ? "ant-glass border-b border-gold-500/15 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.7)]"
           : "border-b border-transparent bg-transparent",
       )}
     >

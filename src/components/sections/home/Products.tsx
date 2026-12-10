@@ -21,7 +21,11 @@ function ProductCard({
   badge?: string;
 }) {
   return (
-    <div className="group relative flex h-full flex-col rounded-[var(--radius-xl)] border border-navy-700 bg-navy-850 p-7 transition-colors duration-280 hover:border-gold-500/40 hover:shadow-[var(--shadow-card)]">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-navy-700 bg-navy-850 p-7 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-quart)] will-change-transform hover:-translate-y-1.5 hover:border-gold-500/40 hover:shadow-[var(--shadow-card)]">
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px translate-x-[-120%] bg-gradient-to-r from-transparent via-gold-400/60 to-transparent transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:translate-x-[120%]"
+      />
       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mist-500">
         {data.eyebrow}
       </p>
@@ -71,7 +75,7 @@ function ProductCard({
 export function Products() {
   return (
     <Section id="produits" tone="night">
-      <div className="max-w-[64ch]">
+      <div className="ant-reveal max-w-[64ch]">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
           {products.eyebrow}
         </p>
@@ -82,7 +86,7 @@ export function Products() {
         />
       </div>
 
-      <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
+      <div className="ant-stagger mt-12 grid items-stretch gap-6 lg:grid-cols-2">
         <ProductCard data={products.evidence} />
         <ProductCard data={products.signe} badge={products.signe.badge} />
       </div>

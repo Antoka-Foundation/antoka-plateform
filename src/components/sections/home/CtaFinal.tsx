@@ -1,32 +1,37 @@
 import { RichTitle } from "@/components/ui/RichTitle";
 import { LinkButton } from "@/components/ui/Button";
 import { Seal } from "@/components/ui/Seal";
+import { GuillocheBg } from "@/components/patterns/GuillocheBg";
 import { ctaFinal } from "@/content/fr/home";
 
 export function CtaFinal() {
   return (
-    <section className="relative overflow-hidden bg-navy-950 py-24 lg:py-36">
+    <section className="relative overflow-hidden bg-navy-950 py-24 lg:py-40">
+      <GuillocheBg
+        className="opacity-50 [mask-image:radial-gradient(70%_70%_at_50%_50%,#000,transparent_72%)]"
+      />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.06]"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
       >
-        <Seal size={520} />
+        <Seal size={560} />
       </div>
 
-      <div className="relative mx-auto flex max-w-[820px] flex-col items-center px-5 text-center md:px-8">
+      <div className="relative z-10 mx-auto flex max-w-[860px] flex-col items-center px-5 text-center md:px-8">
         <RichTitle
           as="h2"
           text={ctaFinal.title}
-          className="text-[length:var(--text-display-lg)] font-medium font-display leading-[1.05] text-mist-100"
+          className="ant-reveal text-[length:var(--text-display-lg)] font-medium font-display leading-[1.05] text-mist-100"
         />
-        <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-mist-300">
+        <p className="ant-reveal mt-6 max-w-[52ch] text-lg leading-relaxed text-mist-300">
           {ctaFinal.text}
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <LinkButton
             href={ctaFinal.primary.href}
             variant="primary"
             size="lg"
+            className="ant-btn-sheen"
           >
             {ctaFinal.primary.label}
           </LinkButton>
