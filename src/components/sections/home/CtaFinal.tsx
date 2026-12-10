@@ -1,20 +1,20 @@
 import { RichTitle } from "@/components/ui/RichTitle";
 import { LinkButton } from "@/components/ui/Button";
-import { Seal } from "@/components/ui/Seal";
+import { AntokaSeal } from "@/components/brand/AntokaSeal";
 import { GuillocheBg } from "@/components/patterns/GuillocheBg";
 import { ctaFinal } from "@/content/fr/home";
 
 export function CtaFinal() {
   return (
-    <section className="relative overflow-hidden bg-navy-950 py-24 lg:py-40">
+    <section className="relative overflow-hidden bg-navy-950 py-16 lg:py-24">
       <GuillocheBg
         className="opacity-50 [mask-image:radial-gradient(70%_70%_at_50%_50%,#000,transparent_72%)]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
       >
-        <Seal size={560} />
+        <AntokaSeal id="cta-seal" spin={false} />
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-[860px] flex-col items-center px-5 text-center md:px-8">

@@ -11,7 +11,7 @@ import {
 } from "motion/react";
 import { StatusPill, type EvidenceStatus } from "@/components/ui/StatusPill";
 import { PaperCard } from "@/components/ui/PaperCard";
-import { Scene3D } from "@/components/three/Scene3D";
+import { AntokaSeal } from "@/components/brand/AntokaSeal";
 
 const rows: { label: string; status: EvidenceStatus; meta: string }[] = [
   {
@@ -122,7 +122,11 @@ export function HeroVisual() {
             aria-hidden
             className="absolute inset-[-30%] rounded-full bg-[radial-gradient(circle,rgb(228,179,81,0.35),transparent_68%)] blur-xl"
           />
-          <Scene3D className="drop-shadow-[0_18px_44px_rgba(228,179,81,0.28)]" />
+          <AntokaSeal
+            id="hero-seal"
+            float
+            className="drop-shadow-[0_18px_44px_rgba(228,179,81,0.28)]"
+          />
         </motion.div>
 
         {/* Puce flottante (verre) */}

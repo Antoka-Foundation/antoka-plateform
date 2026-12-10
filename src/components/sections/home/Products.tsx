@@ -21,7 +21,7 @@ function ProductCard({
   badge?: string;
 }) {
   return (
-    <div className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-navy-700 bg-navy-850 p-7 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-quart)] will-change-transform hover:-translate-y-1.5 hover:border-gold-500/40 hover:shadow-[var(--shadow-card)]">
+    <div className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-xl)] border border-navy-700 bg-navy-850 p-5 transition-[transform,border-color,box-shadow] duration-300 ease-[var(--ease-out-quart)] will-change-transform hover:-translate-y-1.5 hover:border-gold-500/40 hover:shadow-[var(--shadow-card)]">
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px translate-x-[-120%] bg-gradient-to-r from-transparent via-gold-400/60 to-transparent transition-transform duration-700 ease-[var(--ease-out-quart)] group-hover:translate-x-[120%]"
@@ -39,21 +39,21 @@ function ProductCard({
           </span>
         )}
       </div>
-      <p className="mt-3 font-display text-2xl leading-snug text-mist-100">
+      <p className="mt-3 font-display text-xl leading-snug text-mist-100 lg:text-2xl">
         {data.promise}
       </p>
-      <p className="mt-4 text-sm leading-relaxed text-mist-400">{data.body}</p>
+      <p className="mt-3 text-[13px] leading-relaxed text-mist-400 sm:mt-4 sm:text-sm">{data.body}</p>
 
-      <ul className="mt-6 flex flex-col gap-3">
+      <ul className="mt-4 flex flex-col gap-2">
         {data.points.map((point) => (
-          <li key={point} className="flex items-start gap-2.5 text-sm text-mist-300">
+          <li key={point} className="flex items-start gap-2 text-[13px] text-mist-300 sm:gap-2.5 sm:text-sm">
             <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-gold-500" />
             <span>{point}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-navy-700 pt-5">
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-navy-700 pt-4">
         <Link
           href={data.primary.href}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-300"
@@ -86,12 +86,12 @@ export function Products() {
         />
       </div>
 
-      <div className="ant-stagger mt-12 grid items-stretch gap-6 lg:grid-cols-2">
+      <div className="ant-stagger mt-8 grid items-stretch gap-5 lg:grid-cols-2">
         <ProductCard data={products.evidence} />
         <ProductCard data={products.signe} badge={products.signe.badge} />
       </div>
 
-      <div className="mt-10 flex flex-wrap items-center gap-3">
+      <div className="mt-8 hidden flex-wrap items-center gap-3 sm:flex">
         <span className="font-mono text-[11px] uppercase tracking-wide text-mist-500">
           Forme d&apos;une ligne de dossier
         </span>

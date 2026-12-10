@@ -53,7 +53,7 @@ export function Section({
       id={id}
       className={cn(
         t.bg,
-        "py-24 lg:py-40",
+        "py-10 lg:py-20",
         "[&_a]:transition-colors",
         className,
       )}
@@ -62,7 +62,7 @@ export function Section({
         {(eyebrow || title || lead) && (
           <div
             className={cn(
-              "mb-16 flex flex-col gap-5",
+              "mb-6 flex flex-col gap-4 lg:mb-12",
               align === "center" && "items-center text-center",
             )}
           >

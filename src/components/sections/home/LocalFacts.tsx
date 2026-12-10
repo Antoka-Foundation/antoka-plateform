@@ -19,7 +19,7 @@ export function LocalFacts() {
         />
       </div>
 
-      <div className="ant-stagger mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="ant-stagger mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {local.facts.map((fact, i) => {
           const Icon = icons[i];
           return (

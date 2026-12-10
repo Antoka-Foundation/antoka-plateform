@@ -175,6 +175,14 @@
     .ant-in {
       animation: ant-in 260ms var(--ease-out-quart) both;
     }
+    .ant-seal-float {
+      animation: ant-seal-float 8s ease-in-out infinite;
+    }
+    .ant-seal-spin {
+      animation: ant-seal-spin 140s linear infinite;
+      transform-origin: center;
+      transform-box: fill-box;
+    }
   }
 }
 
@@ -189,13 +197,27 @@
   }
 }
 
+@keyframes ant-seal-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ant-seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes ant-reveal {
   from {
-    opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(14px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

@@ -25,9 +25,9 @@ export function Anatomy() {
         </p>
       </div>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-12">
+      <div className="mt-8 grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <PaperCard ledger reference="LIGNE · 02" className="p-6">
+          <PaperCard ledger reference="LIGNE · 02" className="p-5">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-lg font-semibold text-ink-900">
                 {e.attribute}
@@ -65,7 +65,7 @@ export function Anatomy() {
           </p>
         </div>
 
-        <ol className="flex flex-col gap-4 lg:col-span-5">
+        <ol className="grid grid-cols-2 gap-3 md:grid-cols-1 lg:col-span-5">
           {anatomy.annotations.map((a, i) => (
             <li key={a.label} className="flex gap-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-gold-700/40 font-mono text-xs text-gold-700">
@@ -75,7 +75,7 @@ export function Anatomy() {
                 <p className="font-sans text-sm font-semibold text-ink-900">
                   {a.label}
                 </p>
-                <p className="text-sm text-ink-600">{a.text}</p>
+                <p className="text-[12px] leading-snug text-ink-600 sm:text-sm">{a.text}</p>
               </div>
             </li>
           ))}
