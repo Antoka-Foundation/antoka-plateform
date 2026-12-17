@@ -3,10 +3,10 @@ import type { NavItem, Cta } from "@/content/schema";
 /** Navigation principale (base/02 §2.1). */
 export const primaryNav: NavItem[] = [
   {
-    label: "Evidence Operator",
+    label: "Vérifier une entreprise",
     items: [
       {
-        label: "Présentation",
+        label: "Vérifier une entreprise",
         href: "/evidence-operator",
         description: "Le dossier de preuve sur les entreprises",
       },
@@ -29,10 +29,10 @@ export const primaryNav: NavItem[] = [
     },
   },
   {
-    label: "Signe",
+    label: "Signer un document",
     items: [
       {
-        label: "Présentation",
+        label: "Signer un document",
         href: "/signe",
         description: "Signer, sceller, vérifier",
       },
@@ -59,15 +59,19 @@ export const primaryNav: NavItem[] = [
       variant: "primary",
     },
   },
-  { label: "Vérifier un document", href: "/verifier" },
-  { label: "Confiance", href: "/confiance" },
-  { label: "À propos", href: "/a-propos" },
+  { label: "Notre méthode", href: "/confiance" },
 ];
 
 /** CTA principal par défaut de l'en-tête. */
 export const headerCta: Cta = {
-  label: "Demander une démo",
-  href: "/contact?intent=autre",
-  intent: "autre",
+  label: "Vérifier un document",
+  href: "/verifier",
   variant: "primary",
+};
+
+export const navCopy = {
+  demo: "Démo",
+  short: "Vérifier",
+  locale: "FR",
+  prompt: "Contacter l’équipe",
 };

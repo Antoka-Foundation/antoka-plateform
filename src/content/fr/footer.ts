@@ -17,14 +17,14 @@ export const footerColumns: FooterColumn[] = [
       { label: "Nos principes", href: "/confiance" },
       { label: "Données et sécurité", href: "/confiance#donnees" },
       { label: "Cadre légal", href: "/confiance#cadre-legal" },
-      { label: "Vérifier un document", href: "/verifier" },
+      { label: "Vérifier un document · Démo", href: "/verifier" },
     ],
   },
   {
     title: "Entreprise",
     links: [
       { label: "À propos", href: "/a-propos" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contacter l’équipe", href: "/contact?intent=autre" },
       { label: "FAQ", href: "/faq" },
     ],
   },

@@ -66,15 +66,19 @@ export default function EvidenceOperatorPage() {
               {eHero.lead}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <LinkButton href={eHero.primary.href} variant="primary" size="lg">
-                {eHero.primary.label}
-              </LinkButton>
               <LinkButton
                 href={eHero.secondary.href}
-                variant="secondary"
+                variant="primary"
                 size="lg"
               >
                 {eHero.secondary.label}
+              </LinkButton>
+              <LinkButton
+                href={eHero.primary.href}
+                variant="secondary"
+                size="lg"
+              >
+                {eHero.primary.label}
               </LinkButton>
             </div>
             <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-mist-500">
@@ -87,7 +91,7 @@ export default function EvidenceOperatorPage() {
             </p>
           </div>
           <div className="lg:col-span-6">
-            <div className="mx-auto max-w-[440px]">
+            <div className="mx-auto max-w-[500px]">
               <DossierCoverMock />
             </div>
           </div>
@@ -172,10 +176,7 @@ export default function EvidenceOperatorPage() {
               key={item.label}
               className="rounded-[var(--radius-lg)] border border-ivory-200 bg-ivory-50 p-6"
             >
-              <StatusPill
-                status={item.status as EvidenceStatus}
-                tone="paper"
-              />
+              <StatusPill status={item.status as EvidenceStatus} tone="paper" />
               <p className="mt-3 text-sm leading-relaxed text-ink-900">
                 {item.definition}
               </p>
@@ -185,7 +186,9 @@ export default function EvidenceOperatorPage() {
             </div>
           ))}
         </div>
-        <p className="mt-8 max-w-[70ch] text-sm text-ink-600">{eStatuses.note}</p>
+        <p className="mt-8 max-w-[70ch] text-sm text-ink-600">
+          {eStatuses.note}
+        </p>
       </Section>
 
       {/* E5 — Méthode */}
@@ -214,9 +217,7 @@ export default function EvidenceOperatorPage() {
           ))}
         </ol>
         <div className="mt-10 max-w-[72ch] rounded-[var(--radius-lg)] border border-gold-500/30 bg-navy-850 p-6">
-          <p className="text-sm leading-relaxed text-mist-200">
-            {eMethod.ai}
-          </p>
+          <p className="text-sm leading-relaxed text-mist-200">{eMethod.ai}</p>
         </div>
       </Section>
 
@@ -227,8 +228,26 @@ export default function EvidenceOperatorPage() {
           text={eCompare.title}
           className="text-[length:var(--text-display-md)] font-medium font-display leading-[1.1] text-mist-100"
         />
-        <div className="mt-10 overflow-x-auto">
-          <table className="w-full min-w-[720px] border-collapse text-left">
+        <div className="mt-10 grid gap-6 md:hidden">
+          {eCompare.rows.map(([criterion, ...values]) => (
+            <div key={criterion}>
+              <h3 className="font-semibold text-mist-100">{criterion}</h3>
+              <dl>
+                {eCompare.columns.map((label, i) => (
+                  <div
+                    key={label}
+                    className="mt-2 border-t border-navy-700 pt-2"
+                  >
+                    <dt className="text-sm text-mist-400">{label}</dt>
+                    <dd>{values[i]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 hidden md:block">
+          <table className="w-full table-fixed border-collapse text-left">
             <thead>
               <tr className="border-b border-navy-700">
                 <th className="py-3 pr-4 font-mono text-xs uppercase tracking-wide text-mist-500">
@@ -250,10 +269,7 @@ export default function EvidenceOperatorPage() {
             </thead>
             <tbody>
               {eCompare.rows.map((row) => (
-                <tr
-                  key={row[0]}
-                  className="border-b border-navy-800 align-top"
-                >
+                <tr key={row[0]} className="border-b border-navy-800 align-top">
                   <td className="py-3 pr-4 text-sm text-mist-400">{row[0]}</td>
                   <td className="px-4 py-3 text-sm text-mist-400">{row[1]}</td>
                   <td className="px-4 py-3 text-sm text-mist-400">{row[2]}</td>
@@ -299,7 +315,12 @@ export default function EvidenceOperatorPage() {
         <p className="mt-8 text-sm text-ink-600">{eOffers.banner}</p>
         <p className="mt-2 text-sm text-ink-600">{eOffers.soon}</p>
         <div className="mt-6">
-          <LinkButton href={eOffers.cta.href} variant="primary" size="md" tone="paper">
+          <LinkButton
+            href={eOffers.cta.href}
+            variant="primary"
+            size="md"
+            tone="paper"
+          >
             {eOffers.cta.label}
           </LinkButton>
         </div>

@@ -10,10 +10,12 @@ test("contact : le formulaire s'envoie et affiche la confirmation", async ({
   await page.getByLabel("Fonction *").fill("Associé");
   await page.getByLabel("E-mail professionnel *").fill("exemple@test.mg");
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Envoyer ma demande" }).click();
+  await page.getByRole("button", { name: "Envoyer mon message" }).click();
 
   await expect(
-    page.getByRole("heading", { name: "Merci, c'est bien reçu." }),
+    page.getByRole("heading", {
+      name: "Merci, votre demande a bien été reçue.",
+    }),
   ).toBeVisible();
 });
 
@@ -41,4 +43,17 @@ test("pages légales : bandeau « version provisoire »", async ({ page }) => {
       page.getByText("Version provisoire — en cours de validation juridique."),
     ).toBeVisible();
   }
+});
+
+test("contact conserve la saisie après erreur serveur", async ({ page }) => {
+  await page.goto("/contact?intent=inconnu");
+  await expect(page.locator("h1")).toHaveText("Contacter Antoka");
+  await page.getByLabel("Nom et prénom *").fill("X");
+  await page.getByLabel("Fonction *").fill("Associé");
+  await page.getByLabel("E-mail professionnel *").fill("exemple@test.mg");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Envoyer mon message" }).click();
+  await expect(page.getByText("Indiquez votre nom.")).toBeVisible();
+  await expect(page.getByLabel("Fonction *")).toHaveValue("Associé");
+  await expect(page.getByRole("checkbox")).toBeChecked();
 });

@@ -6,6 +6,8 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { buildMetadata } from "@/lib/seo";
 import {
   contactMeta,
+  intentCopy,
+  privacy,
   contactCopy,
   intents,
   type IntentValue,
@@ -41,19 +43,15 @@ export default async function ContactPage({
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
           CONTACT
         </p>
-        <RichTitle
-          as="h1"
-          text={contactCopy.h1}
-          className="mt-5 text-[length:var(--text-display-lg)] font-medium font-display leading-[1.05] text-mist-100"
-        />
-        <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-mist-300">
-          {contactCopy.lead}
-        </p>
-
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="rounded-[var(--radius-xl)] border border-navy-700 bg-navy-850 p-6 md:p-8">
             {sent ? (
               <div className="flex flex-col items-start gap-3">
+                <RichTitle
+                  as="h1"
+                  text={intentCopy[defaultIntent].title}
+                  className="text-3xl text-mist-100"
+                />
                 <CheckCircle2
                   aria-hidden
                   className="size-10 text-verified-dark"
@@ -62,7 +60,8 @@ export default async function ContactPage({
                   {contactCopy.success.title}
                 </h2>
                 <p className="max-w-[52ch] text-mist-300">
-                  {contactCopy.success.body}
+                  {contactCopy.success.body}{" "}
+                  {defaultIntent === "acces-signe" && privacy.access}
                 </p>
                 <Link
                   href="/evidence-operator/dossier-exemple"
@@ -72,7 +71,7 @@ export default async function ContactPage({
                 </Link>
               </div>
             ) : (
-              <ContactForm defaultIntent={defaultIntent} />
+              <ContactForm key={defaultIntent} defaultIntent={defaultIntent} />
             )}
           </div>
 

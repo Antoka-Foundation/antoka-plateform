@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import {
   sampleDossier,
   sampleCounts,
+  sampleCopy,
   type SampleStatus,
 } from "@/content/fr/sample-dossier";
 
@@ -33,7 +34,9 @@ export default async function SampleDossierPage({
   searchParams: Promise<{ attr?: string; statut?: string }>;
 }) {
   const sp = await searchParams;
-  const initialStatus = validStatuses.includes(sp.statut as SampleStatus | "all")
+  const initialStatus = validStatuses.includes(
+    sp.statut as SampleStatus | "all",
+  )
     ? (sp.statut as SampleStatus | "all")
     : "all";
 
@@ -51,9 +54,9 @@ export default async function SampleDossierPage({
         <div className="flex items-start gap-3 rounded-[var(--radius-md)] border border-partial-dark/40 bg-partial-dark/10 p-3 text-sm text-partial-dark">
           <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
           <p>
-            <strong>Données fictives.</strong>{" "}
-            Cette entreprise n&apos;existe pas. Ce dossier illustre la forme et
-            la méthode d&apos;un dossier de preuve Antoka.
+            <strong>{sampleCopy.fiction}</strong> Cette entreprise n&apos;existe
+            pas. Ce dossier illustre la forme et la méthode d&apos;un dossier de
+            preuve Antoka.
           </p>
         </div>
 
@@ -65,8 +68,9 @@ export default async function SampleDossierPage({
               Standard
             </p>
             <h1 className="mt-2 font-display text-3xl text-mist-100">
-              {sampleDossier.entity.name}
+              {sampleCopy.title}
             </h1>
+            <p className="text-xl mt-2">{sampleDossier.entity.name}</p>
             <p className="mt-1 text-sm text-mist-400">
               {sampleDossier.entity.form} · {sampleDossier.entity.city}
             </p>

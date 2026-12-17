@@ -1,3 +1,4 @@
+import { verification } from "@/content/fr/signe";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VerificationResult } from "@/components/sections/signe/VerificationResult";
@@ -5,18 +6,10 @@ import { mockResolveCode, normalizeCode } from "@/lib/verify";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ code: string }>;
-}): Promise<Metadata> {
-  const { code } = await params;
-  return {
-    title: `Vérification ${normalizeCode(code)} — Antoka Signe`,
-    robots: { index: false, follow: false },
-  };
-}
-
+export const metadata: Metadata = {
+  title: verification.result,
+  robots: { index: false, follow: false },
+};
 export default async function VerificationResultPage({
   params,
 }: {
@@ -28,9 +21,12 @@ export default async function VerificationResultPage({
   return (
     <section className="bg-navy-900 pb-20 pt-12">
       <div className="mx-auto w-full max-w-[720px] px-5 md:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
-          Vérification · {normalizeCode(code)}
-        </p>
+        <h1 className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
+          {verification.title} · {normalizeCode(code)}
+        </h1>
+        <Link className="inline-block mt-3 underline" href="/verifier">
+          {verification.retry}
+        </Link>
         <div className="mt-4">
           <VerificationResult result={result} />
         </div>

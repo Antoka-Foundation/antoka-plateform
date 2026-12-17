@@ -1,31 +1,22 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { markPath, wordPath } from "./paths";
 
 export function Logo({
   variant = "lockup",
   className,
-  title = "Antoka",
 }: {
-  variant?: "lockup" | "mark" | "wordmark";
+  variant?: "lockup" | "mark" | "marine";
   className?: string;
-  title?: string;
 }) {
-  const lockup = variant === "lockup";
+  const mark = variant === "mark";
   return (
-    <svg
-      viewBox={
-        lockup ? "0 0 206 40" : variant === "mark" ? "0 0 40 40" : "0 0 154 26"
-      }
-      role="img"
-      aria-label={title}
-      className={cn("h-8 w-auto", className)}
-      fill="currentColor"
-      fillRule="evenodd"
-    >
-      {variant !== "wordmark" && <path d={markPath} />}
-      {variant !== "mark" && (
-        <path d={wordPath} transform={lockup ? "translate(52 7)" : undefined} />
-      )}
-    </svg>
+    <Image
+      src={`/brand/antoka-${variant === "lockup" ? "lockup-horizontal" : variant}.svg`}
+      alt="Antoka"
+      width={mark ? 160 : 840}
+      height={mark ? 147 : 120}
+      unoptimized
+      className={cn("w-auto", className)}
+    />
   );
 }

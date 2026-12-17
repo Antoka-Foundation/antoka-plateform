@@ -1,3 +1,4 @@
+import { verification } from "@/content/fr/signe";
 import { CheckCircle2, XCircle, ShieldX, SearchX, Clock } from "lucide-react";
 import type { VerifyResponse } from "@/lib/verify";
 import { cn } from "@/lib/utils";
@@ -52,6 +53,7 @@ export function VerificationResult({ result }: { result: VerifyResponse }) {
         config.tone,
       )}
     >
+      <p className="mb-3 text-sm font-semibold">{verification.demo}</p>
       <div className="flex items-center gap-3">
         <span
           className={cn(
@@ -114,24 +116,25 @@ export function VerificationResult({ result }: { result: VerifyResponse }) {
         </dl>
       )}
 
+      {result.state === "authentic" && (
+        <p className="mt-4">{verification.compare}</p>
+      )}
+      {result.state === "revoked" && (
+        <p className="mt-4">{verification.revoked}</p>
+      )}
       {result.state === "mismatch" && (
         <p className="mt-3 text-sm text-mist-300">
-          Le document a pu être modifié après sa signature. Demandez l&apos;original
-          à son émetteur.
+          Le document a pu être modifié après sa signature. Demandez
+          l&apos;original à son émetteur.
         </p>
       )}
 
       {result.state === "not_found" && (
-        <p className="mt-3 text-sm text-mist-300">
-          Vérifiez la saisie. Si le code a été scanné, le document n&apos;a
-          peut-être pas été émis par Antoka.
-        </p>
+        <p className="mt-3 text-sm text-mist-300">{verification.unknown}</p>
       )}
 
       {result.state === "unavailable" && (
-        <p className="mt-3 text-sm text-mist-300">
-          Réessayez dans quelques minutes.
-        </p>
+        <p className="mt-3 text-sm text-mist-300">{verification.failure}</p>
       )}
     </div>
   );

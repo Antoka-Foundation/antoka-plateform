@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Smartphone, ShieldCheck, Lock, Wallet } from "lucide-react";
+import {
+  ArrowRight,
+  Smartphone,
+  ShieldCheck,
+  Lock,
+  Wallet,
+} from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { RichTitle } from "@/components/ui/RichTitle";
 import { LinkButton } from "@/components/ui/Button";
 import { FaqList } from "@/components/ui/FaqList";
-import { SignePhoneDemo } from "@/components/sections/signe/SignePhoneDemo";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { softwareAppLd } from "@/lib/jsonld";
@@ -32,7 +37,14 @@ export function generateMetadata(): Metadata {
   });
 }
 
-const whyIcons = [ShieldCheck, Lock, Smartphone, Wallet, Smartphone, ShieldCheck];
+const whyIcons = [
+  ShieldCheck,
+  Lock,
+  Smartphone,
+  Wallet,
+  Smartphone,
+  ShieldCheck,
+];
 
 export default function SignePage() {
   return (
@@ -65,17 +77,16 @@ export default function SignePage() {
                 {gHero.secondary.label}
               </LinkButton>
             </div>
-            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-mist-500">
-              {gHero.proof.map((item, i) => (
-                <span key={item} className="inline-flex items-center gap-3">
-                  {i > 0 && <span className="text-gold-500/60">Λ</span>}
-                  {item}
-                </span>
-              ))}
-            </p>
           </div>
           <div className="lg:col-span-5">
-            <SignePhoneDemo />
+            <dl className="bg-ivory-50 text-navy-900 p-7 rounded-lg divide-y divide-navy-900/20">
+              {gHero.roles.map(([role, text]) => (
+                <div key={role} className="py-5">
+                  <dt className="font-semibold text-xl">{role}</dt>
+                  <dd className="mt-1">{text}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
