@@ -15,11 +15,11 @@ export const trustHero = {
 export const engagements = {
   title: "Nos cinq engagements",
   items: [
-    { title: "Chaque information a une source.", body: "Une information sans source n'entre pas dans un dossier. Pour chaque ligne, nous indiquons la pièce consultée, l'endroit où elle a été obtenue, la date et la règle appliquée. Si vous nous demandez « comment le savez-vous ? », la réponse est déjà écrite." },
-    { title: "Une personne prouve, une autre valide.", body: "Chaque dossier est établi par un analyste et contrôlé par un réviseur. Nos outils, y compris d'intelligence artificielle, accélèrent la lecture des documents. Ils ne décident jamais d'un statut." },
-    { title: "Des statuts, jamais de score.", body: "Un score donne une illusion de précision et cache les raisons. Nous préférons quatre statuts explicites et un motif. Vous voyez ce qui est établi, ce qui manque et ce qui se contredit." },
-    { title: "Vérifiable sans nous croire sur parole.", body: "Un document scellé par Antoka Signe peut être vérifié par n'importe qui, sans compte et sans nous faire confiance a priori : l'intégrité se constate." },
-    { title: "La décision vous appartient.", body: "Antoka est un prestataire de preuve. Nous ne nous substituons pas à votre jugement, ni à vos obligations réglementaires." },
+        { title: "Chaque information a une source.", body: "Pièce, source et date pour chaque ligne. À « comment le savez-vous ? », la réponse est écrite." },
+        { title: "Une personne prouve, une autre valide.", body: "Un analyste établit, un réviseur contrôle. L'IA accélère la lecture ; elle ne décide jamais." },
+        { title: "Des statuts, jamais de score.", body: "Quatre statuts explicites et un motif : ce qui est établi, ce qui manque, ce qui se contredit." },
+        { title: "Vérifiable sans nous croire.", body: "Un document scellé se vérifie par n'importe qui, sans compte." },
+        { title: "La décision vous appartient.", body: "Nous fournissons la preuve ; le jugement reste le vôtre." },
   ],
 };
 

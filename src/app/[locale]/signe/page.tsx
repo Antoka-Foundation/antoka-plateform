@@ -9,6 +9,7 @@ import { SignePhoneDemo } from "@/components/sections/signe/SignePhoneDemo";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { softwareAppLd } from "@/lib/jsonld";
+import { claims } from "@/config/claims";
 import {
   signeMeta,
   gHero,
@@ -242,26 +243,68 @@ export default function SignePage() {
         </div>
       </Section>
 
-      {/* G8 — Tarifs (masqués) */}
+      {/* G8 — Tarifs */}
       <Section tone="night">
         <RichTitle
           as="h2"
           text={gPricing.title}
           className="text-[length:var(--text-display-md)] font-medium font-display leading-[1.1] text-mist-100"
         />
-        <div className="mt-8 max-w-[72ch] rounded-[var(--radius-lg)] border border-gold-500/30 bg-navy-850 p-6">
-          <p className="text-sm leading-relaxed text-mist-200">
-            {gPricing.fallback}
-          </p>
-          <LinkButton
-            href={gPricing.cta.href}
-            variant="primary"
-            size="md"
-            className="mt-4"
-          >
-            {gPricing.cta.label}
-          </LinkButton>
-        </div>
+        {claims.showSignePrices ? (
+          <>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {gPricing.summary.map((plan) => (
+                <div
+                  key={plan.name}
+                  className={
+                    plan.highlight
+                      ? "rounded-[var(--radius-lg)] border-2 border-gold-500/40 bg-navy-850 p-5"
+                      : "rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-5"
+                  }
+                >
+                  <h3 className="font-sans text-base font-semibold text-mist-100">
+                    {plan.name}
+                  </h3>
+                  <p className="mt-3 font-display text-xl text-gold-400">
+                    {plan.price}
+                  </p>
+                  {plan.suffix && (
+                    <p className="font-mono text-[11px] text-mist-500">
+                      {plan.suffix}
+                    </p>
+                  )}
+                  <p className="mt-2 text-xs text-mist-400">{plan.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <LinkButton href={gPricing.cta.href} variant="primary" size="md">
+                {gPricing.cta.label}
+              </LinkButton>
+              <Link
+                href={gPricing.link.href}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-300"
+              >
+                {gPricing.link.label}
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+          </>
+        ) : (
+          <div className="mt-8 max-w-[72ch] rounded-[var(--radius-lg)] border border-gold-500/30 bg-navy-850 p-6">
+            <p className="text-sm leading-relaxed text-mist-200">
+              {gPricing.fallback}
+            </p>
+            <LinkButton
+              href={gPricing.cta.href}
+              variant="primary"
+              size="md"
+              className="mt-4"
+            >
+              {gPricing.cta.label}
+            </LinkButton>
+          </div>
+        )}
       </Section>
 
       {/* G9 — FAQ */}

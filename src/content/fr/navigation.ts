@@ -42,6 +42,11 @@ export const primaryNav: NavItem[] = [
         description: "Diplômes et attestations à QR code",
       },
       {
+        label: "Tarifs",
+        href: "/signe/tarifs",
+        description: "Grille tarifaire en ariary",
+      },
+      {
         label: "Accès anticipé",
         href: "/contact?intent=acces-signe",
         description: "Rejoindre les premiers membres",

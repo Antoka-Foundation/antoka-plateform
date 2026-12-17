@@ -1,104 +1,74 @@
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowDown,
+  Files,
+  Users,
+  ListChecks,
+  MapPin,
+} from "lucide-react";
 import { RichTitle } from "@/components/ui/RichTitle";
 import { LinkButton } from "@/components/ui/Button";
-import { StatusPill, type EvidenceStatus } from "@/components/ui/StatusPill";
-import { PaperCard } from "@/components/ui/PaperCard";
-import { Scene3D } from "@/components/three/Scene3D";
+import { HeroVisual } from "./HeroVisual";
 import { hero } from "@/content/fr/home";
+import styles from "./Hero.module.css";
 
-const rows: { label: string; status: EvidenceStatus; meta: string }[] = [
-  {
-    label: "Existence juridique",
-    status: "verified",
-    meta: "Source : statuts + registre · 14.11.2026",
-  },
-  {
-    label: "Bénéficiaire effectif",
-    status: "partial",
-    meta: "Pièce officielle en attente",
-  },
-  {
-    label: "Gérant",
-    status: "contradictory",
-    meta: "2 sources divergentes",
-  },
-];
+const proofIcons = [Files, Users, ListChecks, MapPin];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-navy-900 pb-20 pt-16 lg:pb-28 lg:pt-24">
-      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
-        <div className="lg:col-span-6">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
-            {hero.eyebrow}
-          </p>
-          <RichTitle
-            as="h1"
-            text={hero.title}
-            className="mt-6 text-[length:var(--text-display-xl)] font-medium font-display leading-[1.02] tracking-[-0.02em] text-mist-100"
-          />
-          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-mist-300">
-            {hero.lead}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <LinkButton href={hero.primaryCta.href} variant="primary" size="lg">
-              {hero.primaryCta.label}
-            </LinkButton>
-            <LinkButton
-              href={hero.secondaryCta.href}
-              variant="secondary"
-              size="lg"
-            >
-              {hero.secondaryCta.label}
-              <ArrowRight aria-hidden className="size-4" />
-            </LinkButton>
-          </div>
-          <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-mist-500">
-            {hero.proof.map((item, i) => (
-              <span key={item} className="inline-flex items-center gap-3">
-                {i > 0 && <span className="text-gold-500/60">Λ</span>}
-                {item}
-              </span>
-            ))}
-          </p>
-        </div>
-
-        <div className="lg:col-span-6">
-          <div className="relative mx-auto max-w-[520px]">
-            <PaperCard reference="DOS-EX-0001" watermark="EXEMPLE" className="p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-600">
-                Dossier de preuve
-              </p>
-              <p className="mt-1 font-display text-xl text-ink-900">
-                EXEMPLE SARL
-              </p>
-              <ul className="mt-5 divide-y divide-ivory-200">
-                {rows.map((row) => (
-                  <li
-                    key={row.label}
-                    className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <span className="text-sm font-medium text-ink-900">
-                      {row.label}
-                    </span>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <StatusPill status={row.status} tone="paper" />
-                      <span className="font-mono text-[11px] text-ink-600">
-                        {row.meta}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </PaperCard>
-            <div className="absolute -bottom-10 -left-8 hidden w-40 lg:block">
-              <Scene3D />
+    <section className={styles.hero}>
+      <div className="relative mx-auto max-w-[1240px] px-5 md:px-8 lg:px-12">
+        <div className={styles.layout}>
+          <div className="ant-in relative z-10 max-w-[560px]">
+            <p className={styles.eyebrow}>{hero.eyebrow}</p>
+            <RichTitle
+              as="h1"
+              text={hero.title}
+              className="mt-5 font-display text-[clamp(2.25rem,5vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-white sm:mt-7"
+            />
+            <p className="mt-5 max-w-[47ch] text-base leading-[1.7] text-mist-300 lg:mt-6 lg:text-lg">
+              {hero.lead}
+            </p>
+            <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-4 lg:max-[1140px]:flex-col lg:mt-9">
+              <LinkButton
+                href={hero.primaryCta.href}
+                size="lg"
+                className="ant-btn-sheen gap-4 bg-gold-400 text-sm"
+              >
+                {hero.primaryCta.label}
+                <ArrowRight aria-hidden className="size-4" />
+              </LinkButton>
+              <LinkButton
+                href={hero.secondaryCta.href}
+                variant="secondary"
+                size="lg"
+                className="group border-white/20 px-4 text-sm text-mist-100 hover:bg-white/5"
+              >
+                {hero.secondaryCta.label}
+                <ArrowDown
+                  aria-hidden
+                  className="size-4 text-gold-400 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5"
+                />
+              </LinkButton>
             </div>
           </div>
-          <p className="mt-6 text-center font-mono text-[11px] text-mist-500 lg:text-left">
-            {hero.visualCaption}
-          </p>
+          <HeroVisual />
         </div>
+        <ul className={styles.proof}>
+          {hero.proof.map((item, i) => {
+            const Icon = proofIcons[i];
+            return (
+              <li key={item}>
+                <Icon
+                  aria-hidden
+                  className="size-5 shrink-0 text-gold-400 sm:size-6"
+                  strokeWidth={1.5}
+                />
+                {item}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

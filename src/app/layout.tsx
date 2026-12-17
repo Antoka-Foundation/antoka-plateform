@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
-import { Fraunces } from "next/font/google";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import { Bricolage_Grotesque, Sora, IBM_Plex_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import { site } from "@/config/site";
 
-const fraunces = Fraunces({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
   axes: ["opsz"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  style: ["normal"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const sora = Sora({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sora",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -32,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${fraunces.variable} ${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${bricolage.variable} ${sora.variable} ${plexMono.variable}`}
     >
       <body>{children}</body>
     </html>

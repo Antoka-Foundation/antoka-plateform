@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { RichTitle } from "@/components/ui/RichTitle";
 import { VerifyPortal } from "@/components/sections/signe/VerifyPortal";
 import { buildMetadata } from "@/lib/seo";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 
 export function generateMetadata(): Metadata {
   return buildMetadata({
@@ -16,6 +17,12 @@ export default function VerifierPage() {
   return (
     <section className="bg-navy-900 pb-24 pt-16 lg:pt-24">
       <div className="mx-auto w-full max-w-[820px] px-5 md:px-8">
+        <Breadcrumbs
+          items={[
+            { label: "Accueil", href: "/" },
+            { label: "Vérifier un document" },
+          ]}
+        />
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
           ANTOKA SIGNE · VÉRIFIER
         </p>

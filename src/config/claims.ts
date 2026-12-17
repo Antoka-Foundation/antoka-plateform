@@ -13,9 +13,9 @@ export const claims = {
   dataHostedInMadagascar: false, // Hébergement effectif à Madagascar en production
   signeBeta: false, // Bêta Antoka Signe ouverte (R1, 26.02.2027 visé)
   signePublic: false, // Ouverture publique (porte G-S2)
-  showSignePrices: false, // Grille SG-D3 validée
-  showEvidencePrices: false, // Grille AU-07 validée
-  founderOffer: false, // Offre fondateurs -30 % confirmée
+  showSignePrices: true, // Grille SG-D3 : prix des docs validés par le CEO
+  showEvidencePrices: true, // Grille AU-07 : prix des docs validés par le CEO
+  founderOffer: false, // Offre fondateurs -30 % non activée (à valider séparément)
   demoVideo: false, // Vidéo de démonstration disponible (31.01.2027 visé)
   sampleDossierPdf: false, // PDF du dossier exemple disponible dans /public/samples
   responseTimeDays: null as number | null, // Délai de réponse engagé (null = formulation neutre)

@@ -28,6 +28,10 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
+      <div
+        aria-hidden
+        className="ant-progress fixed inset-x-0 top-0 z-[70] h-[3px] bg-gradient-to-r from-gold-500 to-gold-300"
+      />
       <SkipLink />
       <SiteHeader />
       <main id="main-content">{children}</main>

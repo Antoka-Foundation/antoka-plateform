@@ -83,6 +83,14 @@ export default function AboutPage() {
                 {person.name}
               </p>
               <p className="mt-1 text-sm text-mist-400">{person.role}</p>
+              {person.email && (
+                <a
+                  href={`mailto:${person.email}`}
+                  className="mt-2 text-xs text-gold-400 hover:underline"
+                >
+                  {person.email}
+                </a>
+              )}
             </li>
           ))}
         </ul>

@@ -7,7 +7,14 @@ export const site = {
   name: "Antoka",
   locale: "fr_MG",
   contactEmail: "contact@antoka.mg",
-  securityEmail: null as string | null, // securite@antoka.mg à créer (D8)
+  securityEmail: "security@antoka.mg",
+  emails: {
+    contact: "contact@antoka.mg",
+    tomefy: "tomefy@antoka.mg",
+    fahasoavana: "fahasoavana@antoka.mg",
+    finoana: "finoana@antoka.mg",
+  },
+  hosting: "Vercel Inc. · code source sur GitHub",
   socials: {
     linkedin: null as string | null,
     facebook: null as string | null,
