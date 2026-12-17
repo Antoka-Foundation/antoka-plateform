@@ -28,6 +28,9 @@ export function SiteHeader() {
     if (!open && !mobileOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        navRef.current
+          ?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')
+          ?.focus();
         setOpen(null);
         setMobileOpen(false);
       }
@@ -46,8 +49,13 @@ export function SiteHeader() {
   }, [open, mobileOpen]);
 
   React.useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+    const desktop = window.matchMedia("(min-width: 72.5rem)");
+    const closeMenu = () => setMobileOpen(false);
+    desktop.addEventListener("change", closeMenu);
+    document.body.style.overflow = "hidden";
     return () => {
+      desktop.removeEventListener("change", closeMenu);
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
@@ -61,20 +69,23 @@ export function SiteHeader() {
         "sticky top-0 z-50 w-full transition-colors duration-[280ms] ease-[var(--ease-out-quart)]",
         solid
           ? "ant-glass border-b border-gold-500/15 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.7)]"
-          : "border-b border-transparent bg-transparent",
+          : "border-b border-white/10 bg-navy-900",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between px-5 md:px-8 lg:h-[72px] lg:px-12">
+      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between px-5 md:px-8 min-[72.5rem]:h-[72px] min-[72.5rem]:px-12">
         <Link
           href="/"
           aria-label="Antoka — accueil"
-          className="text-gold-500 transition-opacity hover:opacity-80"
+          className="text-gold-400 transition-opacity hover:opacity-80"
         >
-          <Logo variant="lockup" className="h-7 lg:h-8" />
+          <Logo variant="lockup" className="h-7 min-[72.5rem]:h-8" />
         </Link>
 
         {/* Navigation bureau */}
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav
+          aria-label="Navigation principale"
+          className="hidden min-[72.5rem]:block"
+        >
           <ul className="flex items-center gap-1">
             {primaryNav.map((item) =>
               isNavGroup(item) ? (
@@ -82,7 +93,9 @@ export function SiteHeader() {
                   key={item.label}
                   className="relative"
                   onMouseEnter={() => setOpen(item.label)}
-                  onMouseLeave={() => setOpen((o) => (o === item.label ? null : o))}
+                  onMouseLeave={() =>
+                    setOpen((o) => (o === item.label ? null : o))
+                  }
                 >
                   <button
                     type="button"
@@ -169,7 +182,7 @@ export function SiteHeader() {
             href={headerCta.href}
             className={cn(
               buttonStyles({ variant: "primary", size: "md", tone: "night" }),
-              "hidden lg:inline-flex",
+              "hidden border border-gold-400/50 bg-transparent text-gold-300 hover:bg-gold-400/10 min-[72.5rem]:inline-flex",
             )}
           >
             {headerCta.label}
@@ -180,7 +193,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] text-mist-100 hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-[var(--radius-sm)] text-mist-100 hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 min-[72.5rem]:hidden"
           >
             {mobileOpen ? (
               <X aria-hidden className="size-6" />
@@ -195,7 +208,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 top-16 z-40 flex flex-col overflow-y-auto bg-navy-950 lg:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-65px)] z-40 flex flex-col overflow-y-auto bg-navy-950 min-[72.5rem]:hidden"
         >
           <nav aria-label="Navigation mobile" className="flex-1 px-5 py-6">
             <ul className="flex flex-col gap-1">

@@ -49,19 +49,23 @@ export function FoundationPreview() {
         tone="night-deep"
         eyebrow="LOGO — CANDIDAT"
         title={<RichTitle text="Le bouclier et le *mot-symbole*." as="h2" />}
-        lead="Vectorisation candidate (D1) à valider : mark (bouclier + monogramme), wordmark ΛNTOKΛ, et lockup. Couleur unique or #E4B351, sans le badge rond."
+        lead="Monogramme, nom et signature horizontale Antoka."
       >
         <div className="grid items-center gap-8 md:grid-cols-3">
           <div className="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/antoka-mark.svg" alt="Mark Antoka" className="h-28" />
+            <img
+              src="/brand/antoka-mark.svg"
+              alt="Mark Antoka"
+              className="h-28"
+            />
             <span className="font-mono text-xs text-mist-500">mark</span>
           </div>
           <div className="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/antoka-wordmark.svg"
-              alt="Wordmark ΛNTOKΛ"
+              alt="Wordmark ANTOKA"
               className="h-10"
             />
             <span className="font-mono text-xs text-mist-500">wordmark</span>
@@ -80,7 +84,8 @@ export function FoundationPreview() {
 
       <Section
         id="tokens"
-        tone="paper"        eyebrow="TOKENS"
+        tone="paper"
+        eyebrow="TOKENS"
         title={<RichTitle text="Couleurs & *surfaces*." as="h2" tone="paper" />}
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
@@ -98,14 +103,21 @@ export function FoundationPreview() {
       <Section
         tone="paper"
         eyebrow="TYPOGRAPHIE"
-        title={<RichTitle text="Fraunces, Geist, Geist *Mono*." as="h2" tone="paper" />}
+        title={
+          <RichTitle
+            text="Fraunces, Geist, Geist *Mono*."
+            as="h2"
+            tone="paper"
+          />
+        }
       >
         <div className="space-y-6">
           <p className="font-display text-display-lg text-ink-900">
             Titre display — un serif éditorial
           </p>
           <p className="font-sans text-lg text-ink-900">
-            Texte courant en Geist Sans, net et contemporain, lisible sur mobile.
+            Texte courant en Geist Sans, net et contemporain, lisible sur
+            mobile.
           </p>
           <p className="font-mono text-sm text-ink-600">
             Réf. DOS-EX-0001 · Vérifié le 14.11.2026 · Règle R-REP-02

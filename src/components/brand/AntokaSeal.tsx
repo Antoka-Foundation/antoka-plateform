@@ -1,7 +1,8 @@
+import { markPath } from "./paths";
 import { cn } from "@/lib/utils";
 
 /**
- * Sceau Antoka « 2.5D » : anneau guilloché, texte circulaire, bouclier + Λ coche,
+ * Sceau Antoka « 2.5D » : anneau guilloché, graduations, monogramme,
  * rendu par dégradés et ombres (profondeur), sans WebGL. Flottement et rotation
  * du guilloché très lents, désactivés si mouvement réduit (voir globals.css).
  */
@@ -48,23 +49,17 @@ export function AntokaSeal({
           <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.03" />
           <stop offset="1" stopColor="#000000" stopOpacity="0.18" />
         </radialGradient>
-        <filter id={`${id}-emboss`} x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow
-            dx="0"
-            dy="1.4"
-            stdDeviation="1.6"
-            floodColor="#000000"
-            floodOpacity="0.45"
-          />
-        </filter>
-        <path
-          id={`${id}-text`}
-          d="M100,100 m-87,0 a87,87 0 1,1 174,0 a87,87 0 1,1 -174,0"
-        />
       </defs>
 
       {/* Anneau extérieur */}
-      <circle cx="100" cy="100" r="96" fill="none" stroke={gold} strokeWidth="3" />
+      <circle
+        cx="100"
+        cy="100"
+        r="96"
+        fill={disc}
+        stroke={gold}
+        strokeWidth="3"
+      />
       <circle
         cx="100"
         cy="100"
@@ -96,51 +91,27 @@ export function AntokaSeal({
         ))}
       </g>
 
-      {/* Texte circulaire */}
-      <text
-        fontFamily="var(--font-ibm-plex-mono), monospace"
-        fontSize="6.4"
-        letterSpacing="2.2"
-        fill={gold}
-        opacity="0.9"
-      >
-        <textPath href={`#${id}-text`} startOffset="0">
-          ANTOKA · SCELLÉ · PREUVE · ANTOKA · SCELLÉ · PREUVE ·
-        </textPath>
-      </text>
-
+      <circle
+        cx="100"
+        cy="100"
+        r="82"
+        fill="none"
+        stroke={gold}
+        strokeWidth="7"
+        strokeDasharray="0.85 3.44"
+      />
       {/* Disque central */}
-      <circle cx="100" cy="100" r="70" fill={disc} stroke={goldSoft} strokeWidth="0.9" />
+      <circle
+        cx="100"
+        cy="100"
+        r="70"
+        fill={disc}
+        stroke={goldSoft}
+        strokeWidth="0.9"
+      />
       <circle cx="100" cy="100" r="70" fill={`url(#${id}-sheen)`} />
 
-      {/* Bouclier + Λ coche (emblème) */}
-      <g filter={`url(#${id}-emboss)`}>
-        <path
-          d="M100,58 L136,72 V104 C136,130 120,146 100,154 C80,146 64,130 64,104 V72 Z"
-          fill={gold}
-          stroke="#8A6414"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
-        />
-        {/* Λ */}
-        <path
-          d="M91,104 L100,86 L109,104"
-          fill="none"
-          stroke="#0A1428"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {/* Coche / flèche montante */}
-        <path
-          d="M86,116 L99,129 L122,100"
-          fill="none"
-          stroke="#0A1428"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </g>
+      <path d={markPath} transform="translate(50 50) scale(2.5)" fill={gold} />
     </svg>
   );
 }

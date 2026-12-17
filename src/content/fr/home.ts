@@ -24,6 +24,16 @@ export const hero = {
     "Aucun score",
     "Ancré à Madagascar",
   ],
+  preview: {
+    title: "Dossier de preuve",
+    company: "EXEMPLE SARL",
+    location: "Antananarivo",
+    rows: [
+      { label: "Existence juridique", status: "verified" },
+      { label: "Bénéficiaire effectif", status: "partial" },
+      { label: "Gérant", status: "contradictory" },
+    ] as const,
+  },
   visualCaption: "Données fictives — démonstration",
 };
 

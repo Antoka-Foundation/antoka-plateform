@@ -9,7 +9,7 @@ export function LocalFacts() {
   return (
     <Section tone="night-deep">
       <div className="ant-reveal max-w-[64ch]">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-400">
           {local.eyebrow}
         </p>
         <RichTitle

@@ -8,6 +8,7 @@ export function CtaFinal() {
   return (
     <section className="relative overflow-hidden bg-navy-950 py-16 lg:py-24">
       <GuillocheBg
+        spin={false}
         className="opacity-50 [mask-image:radial-gradient(70%_70%_at_50%_50%,#000,transparent_72%)]"
       />
       <div

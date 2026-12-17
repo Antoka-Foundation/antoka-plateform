@@ -4,8 +4,6 @@ import { Section } from "@/components/ui/Section";
 import { RichTitle } from "@/components/ui/RichTitle";
 import { principles } from "@/content/fr/home";
 
-const roman = ["I", "II", "III", "IV", "V"];
-
 export function Principles() {
   return (
     <Section tone="paper">
@@ -21,19 +19,16 @@ export function Principles() {
         />
       </div>
 
-      <ol className="ant-stagger mt-8 grid grid-cols-2 gap-2 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+      <ol className="ant-stagger mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {principles.items.map((item, i) => (
-          <li
-            key={item.title}
-            className="rounded-[var(--radius-lg)] border border-ivory-200 bg-ivory-50 p-4"
-          >
-            <span className="font-display text-xl text-gold-700 md:text-2xl">
-              {roman[i]}
+          <li key={item.title} className="border-t border-gold-700/35 pt-4">
+            <span className="font-mono text-sm text-gold-700">
+              {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-2 font-sans text-sm font-semibold text-ink-900 md:mt-3 md:text-base">
               {item.title}
             </h3>
-            <p className="mt-1 text-[12px] leading-snug text-ink-600 md:mt-2 md:text-sm md:leading-relaxed">
+            <p className="mt-1 text-sm leading-relaxed text-ink-600 md:mt-2 md:text-sm md:leading-relaxed">
               {item.body}
             </p>
           </li>

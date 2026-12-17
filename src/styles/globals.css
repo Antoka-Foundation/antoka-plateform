@@ -160,19 +160,8 @@
     }
   }
 
-  .ant-perspective {
-    perspective: 1400px;
-  }
-  .ant-preserve-3d {
-    transform-style: preserve-3d;
-  }
   .ant-backface {
     backface-visibility: hidden;
-  }
-
-  .ant-marquee-track {
-    display: flex;
-    width: max-content;
   }
 
   /* Entrée du texte du hero : rapide (<= 300 ms) pour ne retarder la lecture. */
@@ -187,12 +176,6 @@
       animation: ant-seal-spin 140s linear infinite;
       transform-origin: center;
       transform-box: fill-box;
-    }
-    .ant-marquee-track {
-      animation: ant-marquee 42s linear infinite;
-    }
-    .ant-marquee:hover .ant-marquee-track {
-      animation-play-state: paused;
     }
     .ant-rows > * {
       animation: ant-row-in 500ms var(--ease-out-quart) both;
@@ -230,12 +213,6 @@
 @keyframes ant-seal-spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes ant-marquee {
-  to {
-    transform: translateX(-50%);
   }
 }
 

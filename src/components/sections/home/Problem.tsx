@@ -8,8 +8,8 @@ const icons = [Building2, FileSearch, Archive];
 export function Problem() {
   return (
     <Section tone="night-deep">
-      <div className="ant-reveal max-w-[64ch]">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
+      <div className="ant-reveal grid gap-x-12 lg:grid-cols-2 lg:items-end">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-400 lg:col-span-2">
           {problem.eyebrow}
         </p>
         <RichTitle
@@ -17,9 +17,7 @@ export function Problem() {
           text={problem.title}
           className="mt-5 text-[length:var(--text-display-md)] font-medium font-display leading-[1.1] text-mist-100"
         />
-        <p className="mt-5 text-lg leading-relaxed text-mist-300">
-          {problem.lead}
-        </p>
+        <p className="mt-4 leading-relaxed text-mist-400">{problem.lead}</p>
       </div>
 
       <div className="ant-stagger mt-8 grid gap-3 md:gap-4 md:grid-cols-3">
@@ -28,7 +26,7 @@ export function Problem() {
           return (
             <div
               key={item.title}
-              className="rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-5 shadow-[var(--shadow-card)]"
+              className="border-t border-white/15 py-4 sm:py-6"
             >
               <Icon aria-hidden className="size-6 text-gold-500" />
               <h3 className="mt-3 font-sans text-base font-semibold text-mist-100 sm:mt-4 sm:text-lg">
@@ -42,7 +40,7 @@ export function Problem() {
         })}
       </div>
 
-      <p className="mx-auto mt-10 max-w-[60ch] text-center font-display text-xl italic text-mist-100/90">
+      <p className="mx-auto mt-6 max-w-[60ch] text-center font-display text-xl text-mist-100/90">
         {problem.transition}
       </p>
     </Section>

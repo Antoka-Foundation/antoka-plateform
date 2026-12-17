@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/home/Hero";
-import { ProofMarquee } from "@/components/sections/home/ProofMarquee";
 import { Problem } from "@/components/sections/home/Problem";
 import { Products } from "@/components/sections/home/Products";
 import { Anatomy } from "@/components/sections/home/Anatomy";
@@ -30,7 +29,6 @@ export default function HomePage() {
       <JsonLd data={organizationLd} />
       <JsonLd data={websiteLd} />
       <Hero />
-      <ProofMarquee />
       <Problem />
       <Products />
       <Anatomy />

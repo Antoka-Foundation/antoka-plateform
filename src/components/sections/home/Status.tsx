@@ -32,7 +32,7 @@ export function Status() {
               aria-hidden
               className={
                 i === 0
-                  ? "absolute -left-[7px] top-0 size-3 rounded-full bg-gold-500 shadow-[var(--shadow-seal)] lg:-top-[7px] lg:left-0 motion-safe:animate-pulse"
+                  ? "absolute -left-[7px] top-0 size-3 rounded-full bg-gold-500 shadow-[var(--shadow-seal)] lg:-top-[7px] lg:left-0"
                   : "absolute -left-[5px] top-1.5 size-2 rounded-full bg-ink-600/40 lg:-top-[5px] lg:left-1"
               }
             />

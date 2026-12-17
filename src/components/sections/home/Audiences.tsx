@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { RichTitle } from "@/components/ui/RichTitle";
@@ -16,8 +15,9 @@ export function Audiences() {
 
   const onKeyDown = (event: React.KeyboardEvent, index: number) => {
     let next = index;
-    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-    else if (event.key === "ArrowLeft")
+    if (event.key === "ArrowRight" || event.key === "ArrowDown")
+      next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
       next = (index - 1 + tabs.length) % tabs.length;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = tabs.length - 1;
@@ -32,7 +32,7 @@ export function Audiences() {
   return (
     <Section tone="night">
       <div className="ant-reveal max-w-[64ch]">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-gold-400">
           {audiences.eyebrow}
         </p>
         <RichTitle
@@ -42,7 +42,7 @@ export function Audiences() {
         />
       </div>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[280px_1fr]">
+      <div className="mt-10 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
         <div
           role="tablist"
           aria-label="Publics"
@@ -75,36 +75,30 @@ export function Audiences() {
         </div>
 
         <div className="min-h-[210px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              role="tabpanel"
-              id={`audience-panel-${active}`}
-              aria-labelledby={`audience-tab-${active}`}
-              tabIndex={0}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28, ease: [0.65, 0, 0.35, 1] }}
-              className="rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-            >
-              <p className="text-lg leading-relaxed text-mist-100">
-                {current.text}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <span className="rounded-full border border-gold-500/40 px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-gold-400">
-                  {current.product}
-                </span>
-                <Link
-                  href={current.cta.href}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-300"
-                >
-                  {current.cta.label}
-                  <ArrowRight aria-hidden className="size-4" />
-                </Link>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+          <div
+            key={active}
+            role="tabpanel"
+            id={`audience-panel-${active}`}
+            aria-labelledby={`audience-tab-${active}`}
+            tabIndex={0}
+            className="ant-in rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+          >
+            <p className="text-lg leading-relaxed text-mist-100">
+              {current.text}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <span className="rounded-full border border-gold-500/40 px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-gold-400">
+                {current.product}
+              </span>
+              <Link
+                href={current.cta.href}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-300"
+              >
+                {current.cta.label}
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </Section>
