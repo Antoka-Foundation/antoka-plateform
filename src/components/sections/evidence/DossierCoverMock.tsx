@@ -1,50 +1,42 @@
-import { PaperCard } from "@/components/ui/PaperCard";
-import { StatusPill, type EvidenceStatus } from "@/components/ui/StatusPill";
-import { eFamilies } from "@/content/fr/evidence-operator";
+import { ChevronDown, FileText } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
+import { StatusPill } from "@/components/ui/StatusPill";
+import {
+  sampleDossier as dossier,
+  excerptRows as rows,
+} from "@/content/fr/sample-dossier";
+import { home as copy } from "@/content/fr/home";
+import styles from "./Excerpt.module.css";
 
-const statuses: EvidenceStatus[] = [
-  "verified",
-  "verified",
-  "verified",
-  "verified",
-  "partial",
-  "partial",
-  "verified",
-  "contradictory",
-];
-
-/** Couverture de dossier de preuve (aperçu du livrable). Voir base/05 E1. */
 export function DossierCoverMock() {
   return (
-    <PaperCard reference="DOS-EX-0001" watermark="EXEMPLE" className="p-5">
-      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-600">
-        Dossier de preuve · Formule Standard
-      </p>
-      <p className="mt-1 font-display text-2xl text-ink-900">EXEMPLE SARL</p>
-      <p className="mt-1 text-xs text-ink-600">
-        Société à responsabilité limitée · Antananarivo
-      </p>
-
-      <ul className="mt-5 divide-y divide-ivory-200">
-        {eFamilies.items.map((family, i) => (
-          <li
-            key={family.n}
-            className="flex items-center justify-between gap-3 py-2.5"
-          >
-            <span className="flex items-center gap-2.5 text-sm text-ink-900">
-              <span className="font-mono text-[11px] text-ink-600">
-                {family.n}
-              </span>
-              {family.title}
-            </span>
-            <StatusPill status={statuses[i]} tone="paper" />
-          </li>
-        ))}
-      </ul>
-
-      <p className="mt-4 border-t border-ivory-200 pt-3 font-mono text-[11px] text-ink-600">
-        Établi par A-07 · Revu par R-02 · Données fictives
-      </p>
-    </PaperCard>
+    <article className={styles.sheet}>
+      <div className={styles.caption}>
+        <FileText aria-hidden size={18} />
+        {copy.extract}
+      </div>
+      <p className={styles.name}>{dossier.entity.name}</p>
+      <p className={styles.place}>{dossier.entity.city}</p>
+      {rows.map((row, i) => (
+        <details key={row.id} open={i === 0}>
+          <summary>
+            <strong>{row.label}</strong>
+            <StatusPill status={row.status} tone="paper" />
+            <ChevronDown aria-hidden size={17} />
+          </summary>
+          <p>{row.reason}.</p>
+          <small>
+            {row.piece} ·{" "}
+            <time dateTime={row.date}>
+              {row.date.split("-").reverse().join("/")}
+            </time>
+          </small>
+        </details>
+      ))}
+      <div className={styles.foot}>
+        <Logo variant="marine" className="h-6" />
+        <span>{dossier.reference}</span>
+      </div>
+    </article>
   );
 }

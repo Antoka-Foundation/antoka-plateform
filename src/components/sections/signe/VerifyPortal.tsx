@@ -1,5 +1,6 @@
 "use client";
 
+import { verification } from "@/content/fr/signe";
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { UploadCloud } from "lucide-react";
@@ -56,7 +57,11 @@ export function VerifyPortal() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Méthode de vérification" className="flex gap-2">
+      <div
+        role="tablist"
+        aria-label="Méthode de vérification"
+        className="flex gap-2"
+      >
         <button
           role="tab"
           type="button"
@@ -117,7 +122,10 @@ export function VerifyPortal() {
               </button>
             </div>
             {codeError && (
-              <p id="verify-code-error" className="text-xs text-contradictory-dark">
+              <p
+                id="verify-code-error"
+                className="text-xs text-contradictory-dark"
+              >
                 Le code doit ressembler à AB12-CD34.
               </p>
             )}
@@ -131,7 +139,7 @@ export function VerifyPortal() {
           <div className="flex flex-col gap-3">
             <label
               htmlFor="verify-file"
-              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-dashed border-navy-600 bg-navy-850 p-8 text-center hover:border-gold-500/40"
+              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-dashed focus-within:outline-2 focus-within:outline-gold-400 border-navy-600 bg-navy-850 p-8 text-center hover:border-gold-500/40"
             >
               <UploadCloud aria-hidden className="size-8 text-mist-400" />
               <span className="text-sm font-medium text-mist-200">
@@ -150,11 +158,13 @@ export function VerifyPortal() {
               />
             </label>
             {hashing && (
-              <p className="text-sm text-mist-400">Calcul de l&apos;empreinte…</p>
+              <p className="text-sm text-mist-400">
+                Calcul de l&apos;empreinte…
+              </p>
             )}
             {hashError && (
               <p className="text-sm text-contradictory-dark">
-                La vérification n&apos;a pas abouti. Réessayez.
+                {verification.failure}
               </p>
             )}
             {result && <VerificationResult result={result} />}

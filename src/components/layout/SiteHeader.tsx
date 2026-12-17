@@ -3,9 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, ScanLine, Globe2, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { primaryNav, headerCta } from "@/content/fr/navigation";
+import { primaryNav, headerCta, navCopy } from "@/content/fr/navigation";
 import { isNavGroup } from "@/content/schema";
 import { buttonStyles } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -40,9 +40,15 @@ export function SiteHeader() {
         setOpen(null);
       }
     };
+    const close = () => {
+      setMobileOpen(false);
+      setOpen(null);
+    };
+    window.addEventListener("popstate", close);
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
     return () => {
+      window.removeEventListener("popstate", close);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
     };
@@ -65,20 +71,36 @@ export function SiteHeader() {
   return (
     <header
       ref={navRef}
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("a")) {
+          setMobileOpen(false);
+          setOpen(null);
+        }
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) {
+          setMobileOpen(false);
+          setOpen(null);
+        }
+      }}
       className={cn(
-        "sticky top-0 z-50 w-full transition-colors duration-[280ms] ease-[var(--ease-out-quart)]",
+        "sticky top-0 z-50 w-full transition-colors duration-150 ease-[var(--ease-out-quart)]",
         solid
-          ? "ant-glass border-b border-gold-500/15 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.7)]"
+          ? "bg-navy-900 border-b border-gold-500/15 shadow-[0_10px_30px_-16px_rgba(0,0,0,0.7)]"
           : "border-b border-white/10 bg-navy-900",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between px-5 md:px-8 min-[72.5rem]:h-[72px] min-[72.5rem]:px-12">
+      <div className="mx-auto flex h-16 w-full max-w-[1312px] items-center justify-between px-5 md:px-8 min-[72.5rem]:h-[72px] min-[72.5rem]:px-12">
         <Link
           href="/"
           aria-label="Antoka — accueil"
           className="text-gold-400 transition-opacity hover:opacity-80"
         >
-          <Logo variant="lockup" className="h-7 min-[72.5rem]:h-8" />
+          <Logo variant="mark" className="h-8 min-[390px]:hidden" />
+          <Logo
+            variant="lockup"
+            className="hidden h-6 min-[390px]:block sm:h-7"
+          />
         </Link>
 
         {/* Navigation bureau */}
@@ -100,7 +122,7 @@ export function SiteHeader() {
                   <button
                     type="button"
                     aria-expanded={open === item.label}
-                    aria-haspopup="true"
+
                     onClick={() => setOpen(item.label)}
                     className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-medium text-mist-300 hover:text-mist-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
                   >
@@ -139,7 +161,7 @@ export function SiteHeader() {
                         {item.cta && (
                           <div className="flex flex-col justify-between gap-3 rounded-[var(--radius-md)] border border-gold-500/20 bg-navy-900 p-4">
                             <p className="text-xs text-mist-400">
-                              Passez à la preuve, concrètement.
+                              {navCopy.prompt}
                             </p>
                             <Link
                               href={item.cta.href}
@@ -178,14 +200,21 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <span className="hidden sm:flex items-center gap-2 mr-4 text-sm">
+            <Globe2 aria-hidden size={16} />
+            {navCopy.locale}
+          </span>
           <Link
+            aria-label={headerCta.label}
             href={headerCta.href}
             className={cn(
-              buttonStyles({ variant: "primary", size: "md", tone: "night" }),
-              "hidden border border-gold-400/50 bg-transparent text-gold-300 hover:bg-gold-400/10 min-[72.5rem]:inline-flex",
+              "inline-flex items-center gap-1.5 min-h-11 rounded-lg border border-gold-500/60 px-2 sm:px-3 text-sm font-medium text-gold-400 hover:bg-gold-500/10",
             )}
           >
-            {headerCta.label}
+            <ScanLine size={18} aria-hidden />
+            <span className="hidden sm:inline">{headerCta.label}</span>
+            <span className="sm:hidden">{navCopy.short}</span>
+            <span className="text-[10px] text-mist-300">{navCopy.demo}</span>
           </Link>
           <button
             type="button"

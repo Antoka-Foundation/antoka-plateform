@@ -5,10 +5,10 @@ test("dossier exemple : bandeau, filtre et lien partageable", async ({
 }) => {
   await page.goto("/evidence-operator/dossier-exemple");
   await expect(
-    page.getByText("Données fictives.", { exact: true }),
+    page.getByText("Entreprise fictive", { exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "EXEMPLE SARL",
+    "Exemple de dossier de preuve",
   );
 
   await page.getByRole("button", { name: /Contradictoire \(1\)/ }).click();
@@ -56,6 +56,19 @@ test("vérifier : dépôt de fichier → état « modifié »", async ({ page })
     buffer: Buffer.from("%PDF-1.4 exemple de test fictif"),
   });
   await expect(
-    page.getByRole("heading", { name: /ne correspond pas à l'original scellé/ }),
+    page.getByRole("heading", {
+      name: /ne correspond pas à l'original scellé/,
+    }),
   ).toBeVisible({ timeout: 15_000 });
+});
+test("indisponibilité de la démonstration et confidentialité", async ({
+  page,
+}) => {
+  await page.goto("/v/TEST-9999");
+  await expect(page.getByText(/Le contrôle n’a pas pu aboutir/)).toBeVisible();
+  await expect(page).not.toHaveTitle(/TEST-9999/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
 });

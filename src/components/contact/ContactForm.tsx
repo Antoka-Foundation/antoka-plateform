@@ -1,10 +1,18 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { recordRequest } from "@/components/analytics/Analytics";
+import Link from "next/link";
 import * as React from "react";
 import { useActionState } from "react";
-import { submitContact, type ContactState } from "@/app/[locale]/contact/actions";
+import {
+  submitContact,
+  type ContactState,
+} from "@/app/[locale]/contact/actions";
 import {
   contactCopy,
+  intentCopy,
+  privacy,
   intents,
   intentTypeOptions,
   type IntentValue,
@@ -26,16 +34,41 @@ function FieldError({ message }: { message?: string }) {
 }
 
 export function ContactForm({ defaultIntent }: { defaultIntent: IntentValue }) {
+  const router = useRouter();
   const [state, formAction, isPending] = useActionState(
     submitContact,
     initialState,
   );
+  const confirmed = React.useRef(false);
+  React.useEffect(() => {
+    if (state.status !== "success" || !state.intent || confirmed.current)
+      return;
+    confirmed.current = true;
+    recordRequest(state.intent);
+    router.replace(
+      "/contact?envoye=1&intent=" + encodeURIComponent(state.intent),
+    );
+  }, [state, router]);
   const [intent, setIntent] = React.useState<IntentValue>(defaultIntent);
 
+  const copy = intentCopy[intent];
   const errors = state.errors ?? {};
 
   return (
-    <form action={formAction} className="flex flex-col gap-6">
+    <form
+      action={formAction}
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (isPending || state.status === "success") return;
+        const data = new FormData(event.currentTarget);
+        data.set("enhanced", "1");
+        React.startTransition(() => formAction(data));
+      }}
+      className="flex flex-col gap-6"
+    >
+      <h1 className="text-3xl font-semibold text-mist-100" aria-live="polite">
+        {copy.title}
+      </h1>
       {/* Sélecteur d'intention */}
       <fieldset>
         <legend className="mb-3 font-sans text-sm font-semibold text-mist-100">
@@ -56,7 +89,7 @@ export function ContactForm({ defaultIntent }: { defaultIntent: IntentValue }) {
                 type="radio"
                 name="intent"
                 value={item.value}
-                defaultChecked={item.value === defaultIntent}
+                checked={item.value === intent}
                 onChange={() => setIntent(item.value)}
                 className="mt-0.5 accent-gold-500"
               />
@@ -259,15 +292,29 @@ export function ContactForm({ defaultIntent }: { defaultIntent: IntentValue }) {
           id="message"
           name="message"
           rows={4}
-          placeholder={contactCopy.messagePlaceholder}
+          placeholder={copy.help}
+          maxLength={4000}
+          aria-describedby="message-help"
           className="w-full rounded-[var(--radius-sm)] border border-navy-700 bg-navy-850 p-3 text-sm text-mist-100 placeholder:text-mist-500 focus-visible:border-gold-400 focus-visible:outline-none"
         />
       </div>
 
+      <p id="message-help" className="text-sm text-mist-300">
+        {copy.help} {privacy.hint}{" "}
+        <Link className="underline" href="/confidentialite">
+          {privacy.link}
+        </Link>
+      </p>
       {/* Champ piège (anti-robot) — masqué aux humains */}
       <div aria-hidden className="hidden">
         <label htmlFor="website">Ne pas remplir</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
       <label className="flex items-start gap-3 text-sm text-mist-300">
@@ -282,17 +329,20 @@ export function ContactForm({ defaultIntent }: { defaultIntent: IntentValue }) {
       <FieldError message={errors.consent} />
 
       {state.status === "error" && state.message && (
-        <p className="rounded-[var(--radius-sm)] border border-contradictory-dark/40 bg-contradictory-dark/10 p-3 text-sm text-contradictory-dark" role="alert">
+        <p
+          className="rounded-[var(--radius-sm)] border border-contradictory-dark/40 bg-contradictory-dark/10 p-3 text-sm text-contradictory-dark"
+          role="alert"
+        >
           {state.message}
         </p>
       )}
 
       <button
         type="submit"
-        disabled={isPending}
+        disabled={isPending || state.status === "success"}
         className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] bg-gold-500 px-6 font-semibold text-navy-900 transition-colors hover:bg-gold-600 disabled:opacity-60"
       >
-        {isPending ? "Envoi…" : contactCopy.labels.submit}
+        {isPending ? "Envoi…" : copy.button}
       </button>
     </form>
   );

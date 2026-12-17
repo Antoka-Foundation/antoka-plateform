@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { eHero } from "@/content/fr/evidence-operator";
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
@@ -7,11 +9,12 @@ import { StatusPill, type EvidenceStatus } from "@/components/ui/StatusPill";
 import { sampleDossier, type SampleStatus } from "@/content/fr/sample-dossier";
 import { cn } from "@/lib/utils";
 
-type FlatAttribute = (typeof sampleDossier.families)[number]["attributes"][number] & {
-  familyId: string;
-  familyIndex: number;
-  familyLabel: string;
-};
+type FlatAttribute =
+  (typeof sampleDossier.families)[number]["attributes"][number] & {
+    familyId: string;
+    familyIndex: number;
+    familyLabel: string;
+  };
 
 const all: FlatAttribute[] = sampleDossier.families.flatMap((f) =>
   f.attributes.map((a) => ({
@@ -92,18 +95,13 @@ export function SampleDossierExplorer({
 
   function changeFilter(next: SampleStatus | "all") {
     setFilter(next);
-    const first = all.find(
-      (a) => (next === "all" || a.status === next),
-    );
+    const first = all.find((a) => next === "all" || a.status === next);
     const nextId = first?.id ?? selectedId;
     setSelectedId(nextId);
     syncUrl(nextId, next);
   }
 
-  function onRowKeyDown(
-    event: React.KeyboardEvent,
-    index: number,
-  ) {
+  function onRowKeyDown(event: React.KeyboardEvent, index: number) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
       const next = filtered[Math.min(index + 1, filtered.length - 1)];
@@ -180,7 +178,11 @@ export function SampleDossierExplorer({
             />
           </div>
 
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrer par statut">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filtrer par statut"
+          >
             <button
               type="button"
               onClick={() => changeFilter("all")}
@@ -213,7 +215,10 @@ export function SampleDossierExplorer({
           </div>
         </div>
 
-        <ul className="mt-5 divide-y divide-navy-700 border-y border-navy-700" role="list">
+        <ul
+          className="mt-5 divide-y divide-navy-700 border-y border-navy-700"
+          role="list"
+        >
           {filtered.map((attr, index) => (
             <li key={attr.id}>
               <button
@@ -259,9 +264,9 @@ export function SampleDossierExplorer({
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mist-500">
             {selected.familyLabel}
           </p>
-          <h3 className="mt-1 font-sans text-lg font-semibold text-mist-100">
+          <h2 className="mt-1 font-sans text-lg font-semibold text-mist-100">
             {selected.label}
-          </h3>
+          </h2>
           <div className="mt-2">
             <StatusPill status={selected.status as EvidenceStatus} />
           </div>
@@ -304,6 +309,12 @@ export function SampleDossierExplorer({
             fictives.
           </p>
         </div>
+        <Link
+          className="inline-block mt-4 text-gold-400 underline"
+          href={eHero.primary.href}
+        >
+          {eHero.primary.label}
+        </Link>
       </aside>
     </div>
   );

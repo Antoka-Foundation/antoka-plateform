@@ -62,7 +62,10 @@ export function mockResolveHash(hash: string): VerifyResponse {
 
 /** Normalise un code : majuscules, sans espaces, tiret après 4 caractères. */
 export function normalizeCode(input: string): string {
-  const raw = input.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  const raw = input
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 8);
   if (raw.length <= 4) return raw;
   return `${raw.slice(0, 4)}-${raw.slice(4)}`;
 }
@@ -84,6 +87,7 @@ export async function verifyByCode(code: string): Promise<VerifyResponse> {
   const res = await fetch(`/api/verify?code=${encodeURIComponent(code)}`, {
     cache: "no-store",
   });
+  if (!res.ok) return { state: "unavailable" };
   return (await res.json()) as VerifyResponse;
 }
 
@@ -91,5 +95,6 @@ export async function verifyByHash(hash: string): Promise<VerifyResponse> {
   const res = await fetch(`/api/verify?hash=${encodeURIComponent(hash)}`, {
     cache: "no-store",
   });
+  if (!res.ok) return { state: "unavailable" };
   return (await res.json()) as VerifyResponse;
 }

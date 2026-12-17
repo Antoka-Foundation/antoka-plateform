@@ -92,7 +92,7 @@ export default function SigneVerifierPage() {
       <Section id="demo" tone="night">
         <RichTitle
           as="h2"
-          text="Voyez la vérification en *direct*."
+          text={vDemo.title}
           className="text-[length:var(--text-display-md)] font-medium font-display text-mist-100"
         />
         <p className="mt-4 max-w-[64ch] text-mist-300">

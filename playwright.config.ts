@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3000;
+const PORT = 3297;
 const baseURL = `http://localhost:${PORT}`;
 
 export default defineConfig({
@@ -25,9 +25,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run start -- --port ${PORT}`,
+    command: `CONTACT_TEST_MODE=1 npm run start -- --hostname localhost --port ${PORT}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

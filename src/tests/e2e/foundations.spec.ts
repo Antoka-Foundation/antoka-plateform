@@ -5,11 +5,13 @@ test("l'accueil affiche le titre et les statuts", async ({ page }) => {
 
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toBeVisible();
-  await expect(h1).toContainText("La preuve");
+  await expect(h1).toContainText("Vérifiez une entreprise");
 
-  // Les quatre statuts de preuve sont présents (jamais la couleur seule).
+  // Les statuts de preuve sont présents (jamais la couleur seule).
   await expect(page.getByLabel("Statut : Vérifié").first()).toBeVisible();
-  await expect(page.getByLabel("Statut : Contradictoire").first()).toBeVisible();
+  await expect(
+    page.getByLabel("Statut : Contradictoire").first(),
+  ).toBeVisible();
 });
 
 test("le styleguide interne répond", async ({ page }) => {

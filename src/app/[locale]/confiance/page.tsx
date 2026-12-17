@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { eHero, eStatuses } from "@/content/fr/evidence-operator";
 import type { Metadata } from "next";
 import { ShieldCheck, Database, Eye, Lock } from "lucide-react";
 import { Section } from "@/components/ui/Section";
@@ -40,6 +42,23 @@ export default function TrustPage() {
         <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-mist-300">
           {trustHero.lead}
         </p>
+        <h2 className="text-2xl font-semibold mt-10 text-mist-100">
+          {trustHero.statuses}
+        </h2>
+        <dl className="grid sm:grid-cols-2 gap-6 mt-6">
+          {eStatuses.items.map((item) => (
+            <div key={item.status}>
+              <dt className="font-semibold text-mist-100">{item.label}</dt>
+              <dd>{item.definition}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          className="inline-block mt-8 underline text-gold-400"
+          href={eHero.secondary.href}
+        >
+          {eHero.secondary.label}
+        </Link>
       </Section>
 
       <Section tone="night-deep">

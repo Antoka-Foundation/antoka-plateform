@@ -1,38 +1,31 @@
 import { test, expect } from "@playwright/test";
 
-test("accueil : les sections principales sont présentes", async ({ page }) => {
+test("accueil et extrait fictif", async ({ page }) => {
   await page.goto("/");
-
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "La preuve",
+  await expect(page.locator("h1")).toHaveText(
+    "Vérifiez une entreprise avant de vous engager.",
   );
+  await expect(page.locator("header a[href='/verifier']")).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: /Prouver qui est derrière/ }),
+    page.getByText("Extrait de dossier · Exemple fictif"),
   ).toBeVisible();
+  await page.getByText("Gérant", { exact: true }).click();
+  await expect(page.getByText(/Statuts ≠ dernier PV/)).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: /Une preuve Antoka se/ }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: /Montrez ce que vous/ }),
-  ).toBeVisible();
-  await expect(page.getByText("Antoka Evidence Operator").first()).toBeVisible();
-});
-
-test("accueil : la FAQ s'ouvre", async ({ page }) => {
-  await page.goto("/");
-  await page.getByText("Pourquoi ne donnez-vous pas de score ?").click();
-  await expect(
-    page.getByText(/Un chiffre cache ses raisons/),
+    page.getByRole("heading", { name: /Une équipe basée/ }),
   ).toBeVisible();
 });
-
-test("accueil : les onglets publics changent de panneau", async (
-  { page },
-  testInfo,
-) => {
-  test.skip(testInfo.project.name !== "desktop", "onglets bureau");
+test("questions et accès au pilote", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("tab", { name: "Avocats et fonds" }).click();
-  await expect(page.getByRole("tabpanel")).toContainText(/sachez qui détient/i,
+  await page.getByText("Que contient un dossier de preuve ?").click();
+  await expect(page.getByText(/Il présente les informations/)).toBeVisible();
+  await page
+    .getByRole("link", { name: "Demander un dossier pilote" })
+    .first()
+    .click();
+  await expect(page.locator("h1")).toHaveText("Demander un dossier pilote");
+  await page.locator('[value="acces-signe"]').check();
+  await expect(page.locator("h1")).toHaveText(
+    "Demander un accès anticipé à Antoka Signe",
   );
 });

@@ -23,3 +23,12 @@ test("JSON-LD FAQPage sur /faq", async ({ request }) => {
   const html = await (await request.get("/faq")).text();
   expect(html).toContain('"@type":"FAQPage"');
 });
+test("le partage social produit un PNG", async ({ page, request }) => {
+  await page.goto("/");
+  const url = await page
+    .locator('meta[property="og:image"]')
+    .getAttribute("content");
+  const res = await request.get(new URL(url!).pathname);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/png");
+});

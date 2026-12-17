@@ -8,14 +8,12 @@ import { contactCopy, intents } from "@/content/fr/contact";
 
 export type ContactState = {
   status: "idle" | "success" | "error";
+  intent?: string;
   message?: string;
   errors?: Record<string, string>;
 };
 
-const intentValues = intents.map((i) => i.value) as [
-  string,
-  ...string[],
-];
+const intentValues = intents.map((i) => i.value) as [string, ...string[]];
 
 const schema = z
   .object({
@@ -104,5 +102,7 @@ export async function submitContact(
     return { status: "error", message: contactCopy.errors.network };
   }
 
-  redirect("/contact?envoye=1");
+  if (formData.get("enhanced") === "1")
+    return { status: "success", intent: data.intent };
+  redirect(`/contact?envoye=1&intent=${data.intent}`);
 }

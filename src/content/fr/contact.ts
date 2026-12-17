@@ -7,19 +7,24 @@ export const contactMeta = {
 };
 
 export type IntentValue =
-  | "pilote-evidence"
-  | "acces-signe"
-  | "etablissement"
-  | "partenariat"
-  | "autre";
+  "pilote-evidence" | "acces-signe" | "etablissement" | "partenariat" | "autre";
 
 export const intents: {
   value: IntentValue;
   label: string;
 }[] = [
-  { value: "pilote-evidence", label: "Je veux un dossier pilote (Evidence Operator)" },
-  { value: "acces-signe", label: "Je veux rejoindre l'accès anticipé (Antoka Signe)" },
-  { value: "etablissement", label: "Mon établissement veut émettre des documents vérifiables" },
+  {
+    value: "pilote-evidence",
+    label: "Je veux un dossier pilote (Evidence Operator)",
+  },
+  {
+    value: "acces-signe",
+    label: "Je veux rejoindre l'accès anticipé (Antoka Signe)",
+  },
+  {
+    value: "etablissement",
+    label: "Mon établissement veut émettre des documents vérifiables",
+  },
   { value: "partenariat", label: "Je propose un partenariat" },
   { value: "autre", label: "Autre demande" },
 ];
@@ -45,7 +50,7 @@ export const contactCopy = {
   consent:
     "J'accepte qu'Antoka utilise ces informations pour répondre à ma demande. Elles ne seront ni vendues ni partagées. Je peux demander leur suppression à tout moment.",
   success: {
-    title: "Merci, c'est bien reçu.",
+    title: "Merci, votre demande a bien été reçue.",
     body: "Un associé vous écrira à l'adresse indiquée. En attendant, vous pouvez parcourir notre dossier exemple.",
   },
   errors: {
@@ -60,7 +65,46 @@ export const contactCopy = {
 };
 
 export const intentTypeOptions: Record<string, string[]> = {
-  "pilote-evidence": ["Cabinet d'audit", "Avocat", "Fonds", "Filiale de groupe", "Autre"],
-  "acces-signe": ["Cabinet", "ONG", "Établissement", "PME", "Indépendant", "Autre"],
+  "pilote-evidence": [
+    "Cabinet d'audit",
+    "Avocat",
+    "Fonds",
+    "Filiale de groupe",
+    "Autre",
+  ],
+  "acces-signe": [
+    "Cabinet",
+    "ONG",
+    "Établissement",
+    "PME",
+    "Indépendant",
+    "Autre",
+  ],
   partenariat: ["Prescripteur", "Intégration", "Institutionnel"],
+};
+
+const general = {
+  title: "Contacter Antoka",
+  help: "Comment pouvons-nous vous aider ?",
+  button: "Envoyer mon message",
+};
+export const intentCopy: Record<IntentValue, typeof general> = {
+  "pilote-evidence": {
+    title: "Demander un dossier pilote",
+    help: "Quel point souhaitez-vous éclaircir avant de vous engager ?",
+    button: "Envoyer ma demande",
+  },
+  "acces-signe": {
+    title: "Demander un accès anticipé à Antoka Signe",
+    help: "Quels documents souhaitez-vous faire signer ou vérifier ?",
+    button: "Demander un accès",
+  },
+  autre: general,
+  partenariat: general,
+  etablissement: general,
+};
+export const privacy = {
+  hint: "Décrivez votre besoin sans joindre de pièce d’identité ni de document confidentiel.",
+  link: "Politique de confidentialité",
+  access: "Votre demande ne vaut pas activation de l’accès à Antoka Signe.",
 };

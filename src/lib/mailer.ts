@@ -22,11 +22,12 @@ export async function sendContactEmail(
   const to = process.env.CONTACT_INBOX;
   const from = process.env.CONTACT_FROM ?? "Antoka <no-reply@antoka.mg>";
 
+  if (process.env.CONTACT_TEST_MODE === "1") return { ok: true, skipped: true };
   if (!apiKey || !to) {
     console.warn(
       "[contact] transport e-mail non configuré (RESEND_API_KEY/CONTACT_INBOX absents).",
     );
-    return { ok: true, skipped: true };
+    return { ok: false, skipped: true };
   }
 
   const text = [

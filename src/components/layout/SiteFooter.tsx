@@ -7,7 +7,7 @@ import { site } from "@/config/site";
 export function SiteFooter() {
   return (
     <footer className="border-t border-navy-700 bg-navy-950">
-      <div className="mx-auto w-full max-w-[1240px] px-5 py-16 md:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-[1312px] px-5 py-16 md:px-8 lg:px-12">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-4">
             <Link
@@ -15,13 +15,13 @@ export function SiteFooter() {
               aria-label="Antoka — accueil"
               className="text-gold-500"
             >
-              <Logo variant="lockup" className="h-8" />
+              <Logo variant="lockup" className="h-7" />
             </Link>
             <p className="max-w-[30ch] text-sm text-mist-400">
               {company.tagline}
             </p>
             <p className="font-mono text-xs text-mist-500">
-              Née à Madagascar · {company.location}
+              {company.location}
             </p>
             <a
               href={`mailto:${site.contactEmail}`}

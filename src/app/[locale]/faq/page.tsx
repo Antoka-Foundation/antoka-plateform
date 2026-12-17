@@ -4,7 +4,8 @@ import { FaqList } from "@/components/ui/FaqList";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd } from "@/lib/jsonld";
-import { faqMeta, faqHero, faqGroups } from "@/content/fr/faq";
+import Link from "next/link";
+import { contactTeam, faqMeta, faqHero, faqGroups } from "@/content/fr/faq";
 
 export function generateMetadata(): Metadata {
   return buildMetadata({
@@ -38,6 +39,12 @@ export default function FaqPage() {
             </div>
           ))}
         </div>
+        <Link
+          className="inline-block mt-8 underline text-gold-400"
+          href="/contact?intent=autre"
+        >
+          {contactTeam}
+        </Link>
       </Section>
     </>
   );
