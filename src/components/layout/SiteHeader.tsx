@@ -114,7 +114,6 @@ export function SiteHeader() {
                 <li
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => setOpen(item.label)}
                   onMouseLeave={() =>
                     setOpen((o) => (o === item.label ? null : o))
                   }
@@ -123,7 +122,7 @@ export function SiteHeader() {
                     type="button"
                     aria-expanded={open === item.label}
 
-                    onClick={() => setOpen(item.label)}
+                    onClick={() => setOpen((current) => current === item.label ? null : item.label)}
                     className="inline-flex items-center gap-1 rounded-[var(--radius-sm)] px-3 py-2 text-sm font-medium text-mist-300 hover:text-mist-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
                   >
                     {item.label}
