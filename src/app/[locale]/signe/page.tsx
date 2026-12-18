@@ -51,7 +51,7 @@ export default function SignePage() {
     <>
       <JsonLd data={softwareAppLd} />
       {/* G1 — Hero */}
-      <section className="relative overflow-hidden bg-navy-900 pb-20 pt-16 lg:pb-28 lg:pt-24">
+      <section className="product-hero relative overflow-hidden bg-navy-900 pb-20 pt-16 lg:pb-28 lg:pt-24">
         <div className="mx-auto grid w-full max-w-[1240px] grid-cols-1 items-center gap-14 px-5 md:px-8 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">

@@ -365,61 +365,57 @@
   }
 }
 
-/* Le tressage devient une matière discrète, construite en CSS. */
-.night {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
+/* Une trame de marque légère, construite comme un tissage. */
+.night { position: relative; isolation: isolate; overflow: hidden; }
 .night::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 42%;
+  inset: 0 0 0 35%;
   pointer-events: none;
-  opacity: .42;
-  background:
-    linear-gradient(90deg, transparent 0 26%, #dcba7e 26% 28%, transparent 28% 100%) 0 0 / 240px 240px,
-    linear-gradient(0deg, transparent 0 26%, #dcba7e 26% 28%, transparent 28% 100%) 0 0 / 240px 240px,
-    repeating-linear-gradient(90deg, transparent 0 77px, #263958 78px 117px, transparent 118px 160px),
-    repeating-linear-gradient(0deg, transparent 0 77px, #1b2d4a 78px 117px, transparent 118px 160px);
-  mask-image: linear-gradient(90deg, transparent, #000 70%), linear-gradient(0deg, transparent, #000 45%);
-  mask-composite: intersect;
+  background: url("/brand/tressage.svg") right center / min(800px, 100%) auto no-repeat;
+  opacity: .5;
+  mask-image: linear-gradient(90deg, transparent, #000 50%);
 }
 .hero { position: relative; }
-.home h1 { max-width: 16ch; font-size: clamp(40px, 4.2vw, 60px); letter-spacing: -.055em; }
-.home h2 { max-width: 22ch; letter-spacing: -.045em; }
-.home .eyebrow, .case figcaption, .cards article > div, .sign span:not(.prompt) {
-  font-family: var(--font-mono);
-}
-.case figcaption, .cards article > div { font-size: 13px; letter-spacing: .02em; }
-.case, .cards article {
-  box-shadow: 0 16px 45px -35px rgb(10 20 40 / .3);
-}
-.cards article {
-  position: relative;
-  overflow: hidden;
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-}
-.cards article::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 72px;
-  height: 3px;
-  background: #b58b48;
-}
+.home h1, .home h2, .home h3 { font-family: var(--font-display); font-weight: 600; }
+.home h1 { max-width: 17ch; font-size: clamp(36px, 3.65vw, 52px); line-height: 1.16; letter-spacing: -.045em; }
+.home h2 { max-width: 23ch; font-size: clamp(29px, 2.75vw, 39px); line-height: 1.18; letter-spacing: -.04em; }
+.home h3 { font-size: clamp(20px, 1.55vw, 23px); line-height: 1.35; letter-spacing: -.025em; }
+.home .eyebrow, .case figcaption, .cards article > div, .sign span:not(.prompt) { font-family: var(--font-mono); }
+.case figcaption, .cards article > div { font-size: 13px; letter-spacing: .01em; }
+.lead, .split > div > p, .cards p { line-height: 1.7; }
+.split > div > p, .cards p { max-width: 60ch; }
+.case, .cards article { box-shadow: 0 16px 45px -35px rgb(10 20 40 / .22); }
+.cards article { position: relative; overflow: hidden; transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease; }
+.cards article::before { content: ""; position: absolute; inset: 0 auto auto 0; width: 64px; height: 2px; background: #b58b48; }
+.cards article > div { min-height: 48px; }
+.cards h3 { max-width: 30ch; }
+.strip { background: #e9e7df; }
+.faq summary { line-height: 1.5; }
+.faq svg { transition: transform 200ms ease; }
+.actions .button { transition: background-color 200ms ease, transform 200ms ease; }
 @media (hover: hover) {
-  .cards article:hover {
-    transform: translateY(-4px);
-    border-color: #b58b4880;
-    box-shadow: 0 24px 45px -30px rgb(10 20 40 / .35);
-  }
+  .cards article:hover { transform: translateY(-4px); border-color: #b58b4880; box-shadow: 0 24px 45px -30px rgb(10 20 40 / .3); }
   .home a svg { transition: transform 180ms ease; }
   .home a:hover svg { transform: translateX(4px); }
+  .actions .button:hover { transform: translateY(-2px); }
 }
-.faq svg { transition: transform 180ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero > div:first-child { animation: hero-arrive 600ms cubic-bezier(.2,.7,.2,1) both; }
+  .hero > article { animation: hero-arrive 700ms cubic-bezier(.2,.7,.2,1) 80ms both; }
+  @keyframes hero-arrive { from { transform: translateY(12px); } to { transform: translateY(0); } }
+}
 @media (max-width: 600px) {
-  .night::before { left: 20%; opacity: .22; }
-  .home h1 { font-size: clamp(35px, 10.5vw, 44px); }
+  .night::before { left: 0; opacity: .25; background-position: right top; }
+  .home h1 { font-size: clamp(32px, 8.7vw, 40px); }
+  .home h2 { font-size: clamp(27px, 7.4vw, 33px); }
+  .home h3 { font-size: 20px; }
+  .actions { align-items: stretch; gap: 10px; }
+  .actions > a:not(.button) { justify-content: center; }
+  .cards { margin-top: 30px; }
+  .cards article { padding: 24px; }
+  .cards article > div { font-size: 13px; }
+  .cards a { margin: 18px 16px 0 0; }
+  .sign { line-height: 1.65; }
 }

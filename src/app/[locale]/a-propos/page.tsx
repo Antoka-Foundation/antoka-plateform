@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { RichTitle } from "@/components/ui/RichTitle";
@@ -74,12 +75,13 @@ export default function AboutPage() {
           {team.people.map((person) => (
             <li
               key={person.name}
-              className="flex flex-col items-center rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-6 text-center"
+              className="overflow-hidden rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850"
             >
-              <span className="flex size-16 items-center justify-center rounded-full border border-gold-500/50 bg-navy-800 font-display text-xl text-gold-400">
-                {person.initials}
-              </span>
-              <p className="mt-4 font-sans text-base font-semibold text-mist-100">
+              <div className="relative aspect-[4/3] overflow-hidden bg-navy-950">
+                <Image src={person.photo} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover object-[center_24%]" />
+              </div>
+              <div className="p-6">
+              <p className="font-sans text-base font-semibold leading-snug text-mist-100">
                 {person.name}
               </p>
               <p className="mt-1 text-sm text-mist-400">{person.role}</p>
@@ -91,6 +93,7 @@ export default function AboutPage() {
                   {person.email}
                 </a>
               )}
+              </div>
             </li>
           ))}
         </ul>
