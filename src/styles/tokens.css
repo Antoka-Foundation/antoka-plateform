@@ -44,7 +44,7 @@
   /* Typographie (variables injectées par next/font) */
   --font-display: var(--font-geist-sans), system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
   /* Échelle fluide — resserrée (titres plus mesurés, plus premium) */
   --text-display-xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); /* 32 → 52 */
   --text-display-lg: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem); /* 28 → 44 */
