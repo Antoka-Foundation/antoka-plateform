@@ -42,7 +42,7 @@
   --color-contradictory-light: #b3402e;
 
   /* Typographie (variables injectées par next/font) */
-  --font-display: var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: "Sora", var(--font-geist-sans), system-ui, sans-serif;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
   /* Échelle fluide — resserrée (titres plus mesurés, plus premium) */
