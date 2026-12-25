@@ -7,9 +7,9 @@ import { site } from "@/config/site";
 export function SiteFooter() {
   return (
     <footer className="border-t border-navy-700 bg-navy-950">
-      <div className="mx-auto w-full max-w-[1312px] px-5 py-16 md:px-8 lg:px-12">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="flex flex-col gap-4">
+      <div className="mx-auto w-full max-w-[1312px] px-5 py-10 md:px-8 lg:px-12">
+        <div className="grid gap-8 grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1 flex flex-col gap-4">
             <Link
               href="/"
               aria-label="Antoka — accueil"
@@ -52,7 +52,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-navy-700 pt-6 text-xs text-mist-500 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 col-span-2 lg:col-span-1 flex flex-col gap-4 border-t border-navy-700 pt-6 text-xs text-mist-500 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Antoka. Tous droits réservés.</p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {footerLegal.map((link) => (
@@ -63,15 +63,6 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-2 font-mono">
-            <span className="text-gold-400">FR</span>
-            <span aria-disabled className="cursor-not-allowed opacity-50">
-              MG
-            </span>
-            <span aria-disabled className="cursor-not-allowed opacity-50">
-              EN
-            </span>
-          </div>
         </div>
       </div>
     </footer>

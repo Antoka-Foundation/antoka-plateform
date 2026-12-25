@@ -11,6 +11,13 @@ import {
   PenLine,
   Files,
   History,
+  ScanSearch,
+  Layers3,
+  FileOutput,
+  CircleCheck,
+  MessageSquareText,
+  ArrowLeftRight,
+  CircleHelp,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import {
@@ -30,10 +37,6 @@ export function Hero({
   signe?: boolean;
   portfolio?: boolean;
 }) {
-  const sheet = signe ? historyExample : portfolio ? portfolioExample : report;
-  const icons = signe
-    ? [FileCheck2, PenLine, Files, History]
-    : [FileText, CalendarDays, Search, TriangleAlert];
   return (
     <section data-placement="hero" className={s.night}>
       <svg
@@ -51,47 +54,65 @@ export function Hero({
       </svg>
       <div className={s.hero}>
         <div>{children}</div>
-        <div className={s.stack} id="exemple">
-          <figure className={s.sheet}>
-            <figcaption>
-              <Logo variant="marine" className="h-4" />
-              <span>{sheet.label}</span>
-            </figcaption>
-            <p className={s.sheetTitle}>{sheet.title}</p>
-            <dl>
-              {sheet.rows.map(([label, text], i) => {
-                const Icon = icons[i];
-                return (
-                  <div key={label}>
-                    <dt>
-                      <Icon aria-hidden />
-                      {label}
-                    </dt>
-                    <dd>{text}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-            <div className={s.paperFoot}>
-              {sheet.caption}
-              <div aria-hidden className={s.seal}>
-                <svg viewBox="-50 -50 100 100">
-                  {Array.from({ length: 36 }, (_, i) => (
-                    <ellipse
-                      key={i}
-                      rx="32"
-                      ry="45"
-                      transform={`rotate(${i * 5})`}
-                    />
-                  ))}
-                </svg>
-                <Logo variant="mark" className="h-6" />
-              </div>
-            </div>
-          </figure>
+        <div id="exemple">
+          <DocumentSheet signe={signe} portfolio={portfolio} />
         </div>
       </div>
     </section>
+  );
+}
+
+export function DocumentSheet({
+  signe = false,
+  portfolio = false,
+}: {
+  signe?: boolean;
+  portfolio?: boolean;
+}) {
+  const sheet = signe ? historyExample : portfolio ? portfolioExample : report;
+  const icons = signe
+    ? [FileCheck2, PenLine, Files, History]
+    : [FileText, CalendarDays, Search, TriangleAlert];
+  return (
+    <div className={s.stack}>
+      <figure className={s.sheet}>
+        <figcaption>
+          <Logo variant="marine" className="h-4" />
+          <span>{sheet.label}</span>
+        </figcaption>
+        <p className={s.sheetTitle}>{sheet.title}</p>
+        <dl>
+          {sheet.rows.map(([label, text], i) => {
+            const Icon = icons[i];
+            return (
+              <div key={label}>
+                <dt>
+                  <Icon aria-hidden />
+                  {label}
+                </dt>
+                <dd>{text}</dd>
+              </div>
+            );
+          })}
+        </dl>
+        <div className={s.paperFoot}>
+          {sheet.caption}
+          <div aria-hidden className={s.seal}>
+            <svg viewBox="-50 -50 100 100">
+              {Array.from({ length: 36 }, (_, i) => (
+                <ellipse
+                  key={i}
+                  rx="32"
+                  ry="45"
+                  transform={`rotate(${i * 5})`}
+                />
+              ))}
+            </svg>
+            <Logo variant="mark" className="h-6" />
+          </div>
+        </div>
+      </figure>
+    </div>
   );
 }
 
@@ -114,6 +135,13 @@ export function Choices() {
     </div>
   );
 }
+const methodIcons = [Layers3, ScanSearch, FileOutput];
+const statusIcons = [
+  CircleCheck,
+  MessageSquareText,
+  ArrowLeftRight,
+  CircleHelp,
+];
 export function Method({ full = false }: { full?: boolean }) {
   return (
     <>
@@ -121,13 +149,18 @@ export function Method({ full = false }: { full?: boolean }) {
         <p className={s.kicker}>{c.method}</p>
         {full ? <h1>{c.trace}</h1> : <h2>{c.trace}</h2>}
         <ol className={s.steps}>
-          {c.steps.map(([title, body], i) => (
-            <li key={title}>
-              <span>0{i + 1}</span>
-              {full ? <h2>{title}</h2> : <h3>{title}</h3>}
-              <p>{body}</p>
-            </li>
-          ))}
+          {c.steps.map(([title, body], i) => {
+            const Icon = methodIcons[i];
+            return (
+              <li key={title}>
+                <span>
+                  <Icon aria-hidden />
+                </span>
+                {full ? <h2>{title}</h2> : <h3>{title}</h3>}
+                <p>{body}</p>
+              </li>
+            );
+          })}
         </ol>
         {full && <p>{c.review}</p>}
       </section>
@@ -144,12 +177,18 @@ export function Method({ full = false }: { full?: boolean }) {
             )}
           </div>
           <div>
-            {c.definitions.map(([title, body]) => (
-              <details key={title}>
-                <summary>{title}</summary>
-                <p>{body}</p>
-              </details>
-            ))}
+            {c.definitions.map(([title, body], i) => {
+              const Icon = statusIcons[i];
+              return (
+                <details key={title}>
+                  <summary>
+                    <Icon aria-hidden />
+                    {title}
+                  </summary>
+                  <p>{body}</p>
+                </details>
+              );
+            })}
           </div>
         </section>
       </div>
