@@ -1,12 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   FileText,
   CalendarDays,
   Search,
   TriangleAlert,
-  Building2,
-  ScrollText,
+  MapPin,
   FileCheck2,
   PenLine,
   Files,
@@ -38,20 +38,7 @@ export function Hero({
   portfolio?: boolean;
 }) {
   return (
-    <section data-placement="hero" className={s.night}>
-      <svg
-        className={s.lines}
-        aria-hidden
-        viewBox="0 0 900 700"
-        preserveAspectRatio="none"
-      >
-        {Array.from({ length: 54 }, (_, i) => (
-          <path
-            key={i}
-            d={`M ${-130 + i * 6} 760 C ${70 + i * 7} ${295 + i * 8} ${385 + i * 7} ${665 - i * 10} ${440 + i * 7} ${260 - i * 5} S ${990 - i * 7} ${235 + i * 9} 970 ${-195 + i * 10}`}
-          />
-        ))}
-      </svg>
+    <section data-placement="hero" className={s.offerHero}>
       <div className={s.hero}>
         <div>{children}</div>
         <div id="exemple">
@@ -95,22 +82,6 @@ export function DocumentSheet({
             );
           })}
         </dl>
-        <div className={s.paperFoot}>
-          {sheet.caption}
-          <div aria-hidden className={s.seal}>
-            <svg viewBox="-50 -50 100 100">
-              {Array.from({ length: 36 }, (_, i) => (
-                <ellipse
-                  key={i}
-                  rx="32"
-                  ry="45"
-                  transform={`rotate(${i * 5})`}
-                />
-              ))}
-            </svg>
-            <Logo variant="mark" className="h-6" />
-          </div>
-        </div>
       </figure>
     </div>
   );
@@ -119,19 +90,13 @@ export function DocumentSheet({
 export function Choices() {
   return (
     <div className={s.choices}>
-      {c.offers.map(({ need, link, href }, i) => {
-        const Icon = i ? ScrollText : Building2;
-        return (
-          <Link href={href} key={href}>
-            <Icon aria-hidden />
-            <span>
-              {need}
-              <small>{link}</small>
-            </span>
-            <ArrowRight aria-hidden />
-          </Link>
-        );
-      })}
+      {c.offers.map(({ need, href, link }) => (
+        <Link href={href} key={href}>
+          {need}
+          <span className="sr-only"> · {link}</span>
+          <ArrowRight aria-hidden size={17} />
+        </Link>
+      ))}
     </div>
   );
 }
@@ -192,13 +157,23 @@ export function Method({ full = false }: { full?: boolean }) {
           </div>
         </section>
       </div>
-      <section className={s.split}>
+      <section className={s.context}>
+        <figure>
+          <Image
+            src="/brand/tana.webp"
+            alt=""
+            fill
+            sizes="(max-width:800px) 100vw, 50vw"
+          />
+          <figcaption className={s.place}>
+            <MapPin aria-hidden size={14} />
+            {c.location}
+          </figcaption>
+        </figure>
         <div>
           <h2>{c.local}</h2>
           <p>{c.context}</p>
-        </div>
-        <div>
-          <h2>{c.limits}</h2>
+          <h3>{c.limits}</h3>
           <p>{c.responsibility}</p>
         </div>
       </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegments } from "next/navigation";
 
 import { source } from "@/lib/acquisition";
 import { paths } from "@/content/fr/offers";
@@ -57,7 +57,8 @@ export function record(
 }
 
 export function Analytics() {
-  const path = usePathname();
+  // Le layout se trouve sous [locale], y compris lors du rendu statique.
+  const path = "/" + useSelectedLayoutSegments().join("/");
   useEffect(() => {
     channel();
     if (!domain || !commercial.has(path)) return;

@@ -41,6 +41,9 @@ export const join = {
   cta: { label: "Proposer un partenariat", href: "/contact?intent=partenariat" },
 };
 
+export const roadmapTitle = "Feuille de route publique";
+
 export const companyInfo = {
+  registered: "Antoka — société immatriculée.",
   notRegistered: "Antoka est en cours de constitution à Antananarivo, Madagascar.",
 };

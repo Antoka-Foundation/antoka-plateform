@@ -16,6 +16,9 @@ for (const [path, label] of [
   test(path + " oriente vers son formulaire", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("h1")).toHaveCount(1);
+    await expect(
+      page.getByRole("banner").getByRole("link", { name: "Parler à Antoka" }),
+    ).toHaveAttribute("href", "#demande");
     await page.getByRole("link", { name: label }).click();
     await expect(page.locator("#demande")).toBeInViewport();
     await expect(page.locator("form input[type=file]")).toHaveCount(0);
