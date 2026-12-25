@@ -1,70 +1,121 @@
 export const homeMeta = {
-  title: "Antoka | Vérification d’entreprises à Madagascar",
+  title: "Antoka | Entreprises et attestations à Madagascar",
   description:
-    "Examinez les sources, les dirigeants et les points à clarifier dans un dossier de preuve sur une entreprise malgache. Découvrez aussi Antoka Signe.",
-  share: "Antoka — La preuve que l’on peut expliquer.",
+    "Examinez les pièces d’une entreprise malgache avec Evidence Operator ou préparez et suivez vos attestations de formation avec Antoka Signe.",
+  share: "Antoka — Des preuves que l’on peut expliquer.",
 };
 export const home = {
-  eyebrow: "Confiance numérique à Madagascar",
-  title: "Vérifiez une entreprise avant de vous engager.",
-  lead: "Antoka rassemble les pièces disponibles sur une entreprise malgache. Dans un dossier, retrouvez les sources, les dates et les points qui restent à éclaircir.",
-  pilot: "Demander un dossier pilote",
-  sample: "Voir un dossier exemple",
-  signQuestion: "Vous souhaitez signer un document ?",
-  early: "Accès anticipé",
+  eyebrow: "Confiance documentaire à Madagascar",
+  title: "Des preuves que",
+  accent: "l’on peut expliquer.",
+  lead: "Antoka aide les organisations à examiner les documents liés à leurs partenaires et à gérer les attestations qu’elles émettent. Nous rendons visibles les sources, les dates, les écarts et les limites de chaque vérification.",
   extract: "Extrait de dossier · Exemple fictif",
-  method: "La preuve que l’on peut expliquer.",
-  question:
-    "Deux documents désignent deux gérants différents. Lequel peut signer ?",
-  explain:
-    "Le dossier indique quelles pièces se contredisent et quand elles ont été consultées. Votre équipe sait alors quel justificatif demander avant de poursuivre.",
-  review:
-    "La méthode prévue associe un analyste et un réviseur. Vous gardez la décision.",
-  methodLink: "Comprendre nos vérifications",
-  clarify: "À clarifier — demander une pièce à jour sur le mandat du gérant",
-  fiction: "Illustration fictive",
-  services: "De quel service avez-vous besoin ?",
-  signLink: "Découvrir Antoka Signe",
-  received: "Vous avez reçu un document Antoka ?",
-  verify: "Vérifier un document",
-  team: "Une équipe basée à Antananarivo",
-  origin:
-    "Antoka est née à Madagascar. Nous travaillons sur deux questions que rencontrent les organisations avant de s’engager. Qui représente cette entreprise ? Comment vérifier le document reçu ?",
-  meet: "Rencontrer l’équipe",
-  commitments: "Consulter nos engagements",
-  questions: "Toutes les questions",
-  conclusion: "Quelle entreprise souhaitez-vous vérifier ?",
-  closing:
-    "Décrivez votre besoin en quelques mots. Vous pourrez préciser les pièces utiles avec l’équipe.",
-  access: "Demander un accès anticipé à Signe",
-  demo: "Démonstration",
-  closed: "Clôture",
-  nameA: "Nom A",
-  nameB: "Nom B",
-  roles: "Votre équipe garde la décision.",
-  label: "Notre méthode",
-  manager: "Mandat du gérant",
   offers: [
     {
-      name: "Antoka Evidence Operator",
-      status: "Programme pilote",
-      title: "Connaître l’entreprise avec laquelle vous travaillez",
-      body: "Pour préparer un audit ou examiner un fournisseur, réunissez les éléments disponibles sur son existence, ses représentants et ses bénéficiaires effectifs. Chaque constat renvoie à sa source.",
-      example:
-        "Un dossier à joindre à vos travaux, avec les points à compléter.",
-      link: "Explorer le dossier de preuve",
+      need: "Je dois vérifier une entreprise",
+      link: "Découvrir Evidence Operator",
+      name: "Evidence Operator",
       href: "/evidence-operator",
+      body: "Pour les cabinets, juristes et organisations qui examinent des entreprises malgaches.",
+      problem:
+        "Une société est immatriculée. Son gérant peut-il signer seul cette opération ?",
+      result:
+        "Repérez les écarts entre les pièces et les points qui restent à confirmer.",
     },
     {
-      name: "Antoka Signe",
-      status: "Accès anticipé",
-      title: "Signer un document et permettre sa vérification",
-      body: "Antoka Signe est conçu pour recueillir une signature sur téléphone, contrôler l’intégrité d’un PDF et permettre à un destinataire de vérifier une attestation.",
-      example:
-        "Un établissement émet une attestation. Le destinataire consulte les informations associées au QR code pour les comparer au document reçu.",
+      need: "Je dois gérer des attestations",
       link: "Découvrir Antoka Signe",
+      name: "Antoka Signe",
       href: "/signe",
+      body: "Pour les centres de formation et organismes émetteurs.",
+      problem:
+        "Une attestation a été corrigée. Comment savoir quelle version fait foi ?",
+      result:
+        "Préparez une série et suivez les versions remplacées ou retirées par votre centre.",
     },
+  ],
+  choose: "Deux parcours",
+  problem: "Un document ne répond pas toujours à toute la question.",
+  method: "Notre méthode",
+  trace: "Une conclusion doit pouvoir être retracée.",
+  steps: [
+    [
+      "Définir le périmètre",
+      "Quelle organisation, quelle opération, quelle date et quelles pièces peuvent être examinées ?",
+    ],
+    [
+      "Examiner et comparer",
+      "Distinguer les déclarations, les sources indépendantes, les contradictions et les éléments manquants.",
+    ],
+    [
+      "Restituer clairement",
+      "Présenter les constats, leurs références, leurs dates, leurs limites et les suites possibles.",
+    ],
+  ],
+  statusIntro:
+    "Une pièce remise par un client ne suffit pas à confirmer une information. Chaque constat précise la source, la date de référence et les limites de la vérification.",
+  statuses: "Les quatre statuts d’un constat",
+  definitions: [
+    [
+      "Confirmé à date",
+      "Une source indépendante accessible confirme le fait à la date indiquée.",
+    ],
+    [
+      "Déclaré",
+      "L’information provient d’une déclaration ou d’une pièce remise, sans confirmation indépendante.",
+    ],
+    [
+      "Contradictoire",
+      "Des pièces ou des sources divergent. Le dossier précise sur quel point.",
+    ],
+    ["Indéterminé", "Les éléments accessibles ne permettent pas de conclure."],
+  ],
+  local: "Une connaissance documentaire ancrée à Madagascar.",
+  context:
+    "Antoka travaille sur des dossiers relatifs à des organisations malgaches et tient compte des sources, procédures, conditions d’accès et limites propres à chaque recherche.",
+  limits: "La transparence fait partie du résultat.",
+  responsibility:
+    "Une concordance de nom ne suffit pas toujours à identifier une personne. Votre équipe conserve la décision professionnelle. Le centre reste responsable des attestations qu’il émet.",
+  review:
+    "La méthode prévoit deux lectures. Un analyste prépare les constats et une autre personne les relit avant restitution.",
+  more: "Explorer notre méthode",
+  closing: "Quel document ou quelle décision voulez-vous pouvoir expliquer ?",
+  next: "Décrivez votre besoin, le volume approximatif et votre échéance. Nous vérifierons si le périmètre peut être pris en charge avant tout partage de documents.",
+  cta: "Décrire mon besoin",
+};
+export const report = {
+  label: "Exemple fictif",
+  caption: "Fiche documentaire",
+  title: "Pouvoir de signature",
+  rows: [
+    ["Pièce source", "Mandat de représentation, art. 4"],
+    ["Date de référence", "12 janvier 2026"],
+    ["Constat", "Signature individuelle jusqu’à 5 000 000 MGA."],
+    ["Réserve", "Au-delà, une seconde signature est requise."],
+  ],
+  note: "Exemple entièrement fictif — aucune entreprise ni personne réelle.",
+};
+export const portfolioExample = {
+  ...report,
+  title: "Synthèse des écarts",
+  rows: [
+    ["Pièces comparées", "Statuts et procès-verbal d’assemblée"],
+    ["Date de référence", "12 janvier 2026"],
+    ["Constat", "Deux gérants différents sont cités pour la même société."],
+    ["Suite proposée", "Demander l’acte de nomination à jour."],
+  ],
+};
+export const historyExample = {
+  ...report,
+  title: "Suivi d’une attestation",
+  rows: [
+    ["Émission · 12 janvier", "Le centre remet la version initiale."],
+    ["Correction · 14 janvier", "Le centre approuve une correction du nom."],
+    [
+      "Remplacement · 15 janvier",
+      "La nouvelle attestation remplace la première.",
+    ],
+    ["Statut déclaré", "La version initiale est signalée comme remplacée."],
   ],
 };
 export const status = {

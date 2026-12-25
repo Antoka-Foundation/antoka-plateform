@@ -4,7 +4,7 @@
  */
 export const company = {
   legalName: "Antoka",
-  tagline: "La preuve que l'on peut expliquer.",
+  tagline: "Des preuves que l’on peut expliquer.",
   location: "Antananarivo, Madagascar",
   founded: "Madagascar",
   // Renseignés après immatriculation (janv. 2027) :

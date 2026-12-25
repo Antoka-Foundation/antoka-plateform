@@ -45,8 +45,8 @@ export const confidentialite: LegalDoc = {
     {
       heading: "Données collectées",
       paragraphs: [
-        "Formulaire de contact : les informations que vous choisissez de nous transmettre (nom, fonction, organisation, e-mail, téléphone, message).",
-        "Mesure d'audience : ce site mesure son audience sans cookie et sans suivi individuel.",
+        "Le formulaire recueille votre organisation, votre fonction, votre e-mail et votre besoin. Selon le parcours, il précise le volume, le type d’organisme, la fréquence, l’échéance et votre commentaire. Une référence, l’offre et le canal d’arrivée sont associés à la demande.",
+        "Lorsque la mesure d’audience est activée, Plausible reçoit les pages commerciales consultées et les étapes du parcours, sans cookie ni contenu des champs du formulaire.",
       ],
     },
     {
@@ -64,7 +64,7 @@ export const confidentialite: LegalDoc = {
     {
       heading: "Localisation et destinataires",
       paragraphs: [
-        "Les produits Antoka sont conçus pour héberger les données à Madagascar. Les demandes de contact sont traitées par l'équipe Antoka uniquement.",
+        "Les demandes sont destinées à l’équipe Antoka. Leur transmission utilise l’hébergement du site sur Vercel et, lorsqu’il est configuré, le service d’envoi d’e-mails Resend.",
       ],
     },
     {

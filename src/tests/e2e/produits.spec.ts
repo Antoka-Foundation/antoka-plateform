@@ -1,40 +1,30 @@
 import { test, expect } from "@playwright/test";
 
-test("Evidence Operator : sections clés", async ({ page }) => {
-  const res = await page.goto("/evidence-operator");
-  expect(res?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Un dossier pour examiner",
-  );
-  await expect(
-    page.getByRole("heading", { name: /Les familles d'information/ }),
-  ).toBeVisible();
-  await expect(page.getByText("Existence juridique").first()).toBeVisible();
-  await expect(page.getByText("Contradictoire").first()).toBeVisible();
-});
-
-test("Signe : triptyque et héros", async ({ page }) => {
-  const res = await page.goto("/signe");
-  expect(res?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Faites signer",
-  );
-  await expect(
-    page.getByRole("heading", { name: "Signer", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: "Sceller", exact: true }),
-  ).toBeVisible();
-});
-
-test("Signe · Vérifier : la bascule original/modifié change le résultat", async ({
-  page,
-}) => {
-  await page.goto("/signe/verifier");
-  await expect(page.getByText("Document authentique")).toBeVisible();
-
-  await page.getByRole("switch", { name: "Voir un document modifié" }).click();
-  await expect(
-    page.getByText(/Ce document ne correspond pas à l'original scellé/),
-  ).toBeVisible();
+for (const [path, label] of [
+  ["/evidence-operator", "Demander un cadrage"],
+  ["/signe", "Discuter d’un lot pilote"],
+  ["/signe/attestations-de-formation", "Discuter d’un lot pilote"],
+  [
+    "/evidence-operator/portefeuille-entreprises",
+    "Demander un cadrage pour cinq entreprises",
+  ],
+  [
+    "/evidence-operator/pouvoirs-de-signature",
+    "Décrire l’opération à examiner",
+  ],
+]) {
+  test(path + " oriente vers son formulaire", async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await page.getByRole("link", { name: label }).click();
+    await expect(page.locator("#demande")).toBeInViewport();
+    await expect(page.locator("form input[type=file]")).toHaveCount(0);
+    await expect(page.locator("form [name=volume]")).toBeVisible();
+  });
+}
+test("anciennes URL Signe", async ({ page }) => {
+  for (const path of ["/signe/tarifs", "/signe/verifier"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/attestations-de-formation$/);
+  }
 });

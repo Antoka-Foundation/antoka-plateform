@@ -1,25 +1,14 @@
 import { test, expect } from "@playwright/test";
 
-test("le méga-menu bureau s'ouvre et se ferme au clavier", async ({
-  page,
-}, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "bureau uniquement");
+test("navigation directe au clavier sur bureau", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
   await page.goto("/");
-
-  const header = page.locator("header");
-  const trigger = header.getByRole("button", {
-    name: "Vérifier une entreprise",
-  });
-  await trigger.click();
-  await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await expect(
-    header.getByRole("link", { name: /Dossier exemple/ }),
-  ).toBeVisible();
-
-  await page.keyboard.press("Escape");
-  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await page.locator("header a").first().focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/evidence-operator$/);
 });
-
 test("le menu mobile s'ouvre et se ferme", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "mobile uniquement");
   await page.goto("/");

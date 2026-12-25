@@ -39,7 +39,7 @@ export const softwareAppLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "Signature électronique, scellement de PDF et vérification de documents par QR code, à Madagascar.",
+    "Préparation et suivi du statut des attestations de formation à Madagascar.",
 };
 
 export function faqLd(

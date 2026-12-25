@@ -1,31 +1,27 @@
 import { test, expect } from "@playwright/test";
 
-test("accueil et extrait fictif", async ({ page }) => {
+test("deux orientations et exemple fictif dès le premier écran", async ({
+  page,
+}) => {
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText(
-    "Vérifiez une entreprise avant de vous engager.",
-  );
-  await expect(page.locator("header a[href='/verifier']")).toBeVisible();
-  await expect(
-    page.getByText("Extrait de dossier · Exemple fictif"),
-  ).toBeVisible();
-  await page.getByText("Gérant", { exact: true }).click();
-  await expect(page.getByText(/Statuts ≠ dernier PV/)).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: /Une équipe basée/ }),
-  ).toBeVisible();
+  await expect(page.locator("header a[href='/contact']")).toBeVisible();
+  await expect(page.getByText("Exemple fictif", { exact: true })).toBeVisible();
+  for (const label of [/Je dois vérifier/, /Je dois gérer/])
+    await expect(page.getByRole("link", { name: label })).toBeInViewport({
+      ratio: 1,
+    });
+  await page.getByRole("link", { name: /Je dois vérifier/ }).click();
+  await expect(page).toHaveURL(/evidence-operator$/);
+  await page.getByRole("link", { name: /Examiner un portefeuille/ }).click();
+  await expect(page.locator('[name="volume"]')).toHaveValue("5");
 });
-test("questions et accès au pilote", async ({ page }) => {
+test("accès au contact et à Signe", async ({ page }) => {
   await page.goto("/");
-  await page.getByText("Que contient un dossier de preuve ?").click();
-  await expect(page.getByText(/Il présente les informations/)).toBeVisible();
-  await page
-    .getByRole("link", { name: "Demander un dossier pilote" })
-    .first()
-    .click();
-  await expect(page.locator("h1")).toHaveText("Demander un dossier pilote");
-  await page.locator('[value="acces-signe"]').check();
-  await expect(page.locator("h1")).toHaveText(
-    "Demander un accès anticipé à Antoka Signe",
-  );
+  await page.getByRole("link", { name: /Je dois gérer/ }).click();
+  await expect(page).toHaveURL(/signe$/);
+  await page.getByRole("link", { name: /Voir le détail du lot/ }).click();
+  await expect(page.locator('[name="frequency"]')).toBeVisible();
+  await page.goto("/");
+  await page.getByRole("link", { name: /Décrire mon besoin/ }).click();
+  await expect(page.locator("form")).toBeVisible();
 });

@@ -7,7 +7,7 @@ import { homeMeta } from "@/content/fr/home";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Antoka — La preuve que l'on peut expliquer",
+    default: "Antoka — Des preuves que l’on peut expliquer",
     template: "%s | Antoka",
   },
   description: homeMeta.description,

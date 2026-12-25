@@ -6,7 +6,7 @@
 @theme {
   /* Couleurs de marque — nuit */
   --color-navy-950: #050b18;
-  --color-navy-900: #0a1428;
+  --color-navy-900: #0b1627;
   --color-navy-850: #0e1a33;
   --color-navy-800: #111e38;
   --color-navy-700: #1a2a4a;
@@ -14,8 +14,8 @@
 
   /* Couleurs de marque — or */
   --color-gold-300: #ead1a4;
-  --color-gold-400: #dcba7e;
-  --color-gold-500: #dcba7e;
+  --color-gold-400: #dcba7f;
+  --color-gold-500: #dcba7f;
   --color-gold-600: #cfab6c;
   --color-gold-700: #8a6414;
   --color-gold-800: #6b4c0e;
@@ -24,7 +24,7 @@
   --color-ivory-50: #f7f5ef;
   --color-ivory-100: #f6f1e7;
   --color-ivory-200: #ece4d3;
-  --color-ink-900: #0a1428;
+  --color-ink-900: #0b1627;
   --color-ink-600: #5b6780;
   --color-mist-100: #f7f5ef;
   --color-mist-300: #c9d1de;
