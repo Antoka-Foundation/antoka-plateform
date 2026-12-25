@@ -15,7 +15,7 @@ export function SiteHeader() {
       key={href}
       href={href}
       aria-current={path === href ? "page" : undefined}
-      className={`py-3 hover:text-gold-400 ${path === href || path.startsWith(href + "/") ? "text-gold-400 decoration-1 underline underline-offset-8" : "text-mist-100"}`}
+      className={`py-3 hover:text-gold-400 ${path === href || path.startsWith(href + "/") ? "text-gold-400 decoration-2 underline underline-offset-[10px]" : "text-mist-100"}`}
     >
       {label}
     </Link>
@@ -25,7 +25,7 @@ export function SiteHeader() {
     !/(dossier-exemple|tarifs|verifier)$/.test(path);
   return (
     <header
-      className="sticky top-0 z-50 bg-navy-900 border-b border-white/15"
+      className="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-xl border-b border-white/10"
       onClick={(e) => {
         if ((e.target as Element).closest("a")) setOpen(false);
       }}
@@ -40,9 +40,9 @@ export function SiteHeader() {
         }
       }}
     >
-      <div className="mx-auto flex max-w-[1312px] items-center justify-between px-5 md:px-8 lg:px-12 h-16 lg:h-20">
+      <div className="mx-auto flex max-w-[1312px] items-center justify-between px-5 md:px-8 lg:px-12 h-16 lg:h-[76px]">
         <Link href="/" aria-label={c.home}>
-          <Logo className="h-[18px] min-[370px]:h-5 sm:h-6 xl:h-7" />
+          <Logo className="h-[14px] min-[350px]:h-[17px] min-[380px]:h-5 sm:h-6 xl:h-6" />
         </Link>
         <nav
           aria-label={c.main}
@@ -53,10 +53,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-1">
           <Link
             href={contextual ? "#demande" : headerCta.href}
-            className="flex items-center gap-1 sm:gap-3 rounded-md bg-gold-400 hover:bg-gold-300 text-navy-900 font-semibold text-[13px] sm:text-sm px-3 sm:px-5 min-h-11"
+            className="flex whitespace-nowrap items-center gap-1 sm:gap-3 rounded-full bg-gold-400 hover:bg-gold-300 text-navy-900 font-semibold text-[13px] sm:text-sm px-2 min-[350px]:px-3 sm:px-5 min-h-11"
           >
             {headerCta.label}
-            <ArrowUpRight size={17} aria-hidden />
+            <ArrowUpRight
+              className="hidden min-[350px]:block"
+              size={17}
+              aria-hidden
+            />
           </Link>
           <button
             ref={toggle}

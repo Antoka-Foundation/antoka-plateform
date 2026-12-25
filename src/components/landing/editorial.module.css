@@ -6,15 +6,16 @@
   color: var(--ink);
   background: white;
   font:
-    1rem/1.6 system-ui,
+    1rem/1.6 var(--font-geist-sans),
+    system-ui,
     sans-serif;
 }
 .page :where(h1, h2, h3, .sheetTitle) {
   font:
-    normal clamp(2rem, 3.2vw, 3rem)/1.1 Georgia,
-    "Times New Roman",
-    serif;
-  letter-spacing: -0.035em;
+    560 clamp(2rem, 3.2vw, 3rem)/1.1 var(--font-geist-sans),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .page h1 {
@@ -25,6 +26,10 @@
   letter-spacing: -0.048em;
 }
 .page em {
+  font:
+    italic 1.12em/1 Georgia,
+    serif;
+  letter-spacing: -0.05em;
   display: block;
   color: var(--gold);
 }
@@ -127,7 +132,7 @@
 .button {
   display: flex;
   align-items: center;
-  border-radius: 7px;
+  border-radius: 14px;
   padding: 0.95rem 1.3rem;
   gap: 1.15rem;
   font-weight: 620;
@@ -221,6 +226,8 @@
   font-size: 0.62rem;
 }
 .page .sheetTitle {
+  font-family: Georgia, serif;
+  font-weight: 400;
   font-size: clamp(1.6rem, 2.4vw, 2.15rem);
   margin: 1.25rem 0 1.45rem;
 }
@@ -272,8 +279,8 @@
 .seal {
   position: absolute;
   right: 6%;
-  bottom: 0.6rem;
-  width: 4.7rem;
+  bottom: 0.25rem;
+  width: 4.2rem;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -302,7 +309,7 @@
   background: white;
   padding: clamp(1.45rem, 3vw, 2.6rem);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 20px;
 }
 .cards a:hover {
   border-color: var(--bronze);
@@ -332,11 +339,17 @@
   margin-bottom: 2rem;
 }
 .steps li {
-  border-top: 1px solid #b48f54;
-  padding-top: 1rem;
+  padding: 1.7rem;
+  border-radius: 1.25rem;
+  border: 1px solid #dce2e9;
 }
 .steps span {
-  display: block;
+  display: grid;
+  place-items: center;
+  background: #f6efe3;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
   color: var(--bronze);
   margin-bottom: 0.7rem;
 }
@@ -354,6 +367,7 @@
   margin-top: 1.6rem;
 }
 .button {
+  border-radius: 999px;
   display: inline-flex;
   min-height: 3.2rem;
 }
@@ -506,7 +520,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
-  border-radius: 0.65rem;
+  border-radius: 1.35rem;
+  box-shadow: 0 20px 60px #0b16270a;
   padding: clamp(1rem, 2.4vw, 2rem);
   background: white;
   border: 1px solid var(--line);
@@ -523,7 +538,7 @@
 .form textarea,
 .form select {
   border: 1px solid #798797;
-  border-radius: 0.3rem;
+  border-radius: 0.6rem;
   padding: 0.6rem;
   min-height: 46px;
   width: 100%;
@@ -584,5 +599,406 @@
 @media (min-width: 801px) and (max-width: 1023px) {
   .form {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+.panorama {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: white;
+  overflow: hidden;
+}
+.panorama > img {
+  object-fit: cover;
+  object-position: 73% 42%;
+  z-index: -2;
+}
+.panorama:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      #081527fa 0%,
+      #081527dc 24%,
+      #081527ab 47%,
+      transparent 71%
+    ),
+    linear-gradient(0deg, #061221a1, transparent 34%);
+}
+.panorama .wrap {
+  position: relative;
+  padding-block: clamp(4.75rem, 7vw, 8rem);
+}
+.panorama .kicker {
+  color: #f0cc8b;
+}
+.panorama .kicker:before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px #dcba7f20,
+    0 0 14px #efc170;
+}
+.panorama h1:has(em) {
+  font-size: clamp(3rem, 5.6vw, 5.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.063em;
+}
+.panorama em {
+  color: #f1d29d;
+}
+.panorama p.lead {
+  color: #e2e9f2;
+  font-size: clamp(1rem, 1.28vw, 1.2rem);
+  line-height: 1.58;
+  max-width: min(52ch, 50%);
+  margin-top: 1.65rem;
+}
+.place {
+  position: absolute;
+  bottom: 2rem;
+  right: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.78rem;
+  text-shadow: 0 1px 5px black;
+}
+.place svg {
+  color: var(--gold);
+}
+.panorama .choices {
+  grid-template-columns: 1fr 1fr;
+  max-width: 40rem;
+  gap: 1rem;
+  margin-top: 2.35rem;
+}
+.panorama .choices a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.15rem;
+  padding: 1.25rem 1.4rem;
+  background: linear-gradient(120deg, #f3d8a6, #ddba7f);
+  font-size: 1.05rem;
+  letter-spacing: -0.022em;
+}
+.panorama .choices a:last-child {
+  background: #0f2134c7;
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffffff59;
+}
+.panorama .choices a span {
+  grid-row: 2;
+  grid-column: 1/-1;
+}
+.panorama .choices small {
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+.panorama .choices a svg:last-child {
+  width: 1.5rem;
+  grid-row: 1;
+  grid-column: 2;
+}
+.panorama .choices a:first-child:hover {
+  background: #f4daaa;
+}
+.panorama .choices a:last-child:hover {
+  background: #1d3249;
+}
+.cases {
+  background: #f6f5f0;
+  overflow: hidden;
+}
+.cases h2 {
+  max-width: 24ch;
+}
+.picker {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.picker label {
+  cursor: pointer;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid #bbc1c8;
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: 0.95rem;
+}
+.picker label:hover {
+  border-color: var(--ink);
+}
+.picker label:has(:checked) {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.picker label:has(:focus-visible) {
+  outline: 3px solid var(--bronze);
+  outline-offset: 3px;
+}
+.examples {
+  width: 100%;
+}
+.examples article {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-top: 2rem;
+}
+.picker:has([value="B"]:checked) article:nth-child(1),
+.picker:has([value="C"]:checked) article:nth-child(2),
+.picker:has([value="S"]:checked) article:nth-child(3) {
+  display: grid;
+}
+.examples .stack {
+  margin-top: -12rem;
+  width: min(85%, 26rem);
+}
+.examples .stack:before {
+  transform: rotate(6deg);
+  background: #152943;
+}
+.examples .stack:after {
+  background: #dfc292;
+  transform: rotate(-5deg);
+}
+.examples .button {
+  background: var(--ink);
+  color: white;
+}
+.examples .button:hover {
+  background: #25405f;
+}
+.page summary svg {
+  margin-right: auto;
+  color: var(--bronze);
+}
+.page summary:has(svg) {
+  justify-content: start;
+}
+.page summary:has(svg) svg {
+  margin-right: 0;
+}
+.page summary:after {
+  margin-left: auto;
+}
+.page details:nth-child(1) summary svg {
+  color: #17735d;
+}
+.page details:nth-child(3) summary svg {
+  color: #a0452c;
+}
+.page details[open] summary {
+  color: var(--bronze);
+}
+.page [data-placement="closing"] {
+  text-align: center;
+}
+.page [data-placement="closing"] :is(h2, p) {
+  margin-inline: auto;
+}
+.page [data-placement="closing"] h2 {
+  max-width: 26ch;
+}
+.page [data-placement="closing"]:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/brand/tressage.svg) right -10rem center/38rem no-repeat;
+  opacity: 0.35;
+}
+.form :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--bronze);
+  box-shadow: 0 0 0 5px #dcba7f50;
+  outline-offset: 0;
+}
+.form .button {
+  justify-content: center;
+}
+@media (min-width: 1024px) {
+  .split:has(.form) {
+    grid-template-columns: 0.82fr 1.18fr;
+  }
+  .split:has(.form) > div {
+    position: sticky;
+    top: 7rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choices a,
+  .cards a,
+  .button,
+  .page a svg {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.2s;
+  }
+  .choices a:hover,
+  .cards a:hover,
+  .button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px #08152722;
+  }
+  .page a:hover svg:last-child:not(:only-child) {
+    transform: translateX(4px);
+  }
+  .examples article,
+  .page details[open] p {
+    animation: enter 0.32s ease-out;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.4;
+      transform: translateY(8px);
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .panorama .choices {
+    max-width: 36rem;
+  }
+  .panorama .choices a {
+    font-size: 0.97rem;
+    padding: 1rem;
+  }
+  .panorama p.lead {
+    max-width: 56%;
+  }
+  .steps {
+    gap: 0.75rem;
+  }
+  .steps li {
+    padding: 1.2rem;
+  }
+}
+@media (max-width: 900px) {
+  .examples .stack {
+    margin-top: -6rem;
+  }
+  .cases h2 {
+    max-width: 100%;
+  }
+  .panorama > img {
+    object-position: 68% center;
+  }
+}
+@media (max-width: 800px) {
+  .panorama .wrap {
+    padding-top: 2.65rem;
+    padding-bottom: 2rem;
+  }
+  .panorama > img {
+    height: 21rem !important;
+    top: auto !important;
+    bottom: 6rem !important;
+    object-position: 78% center;
+    mask-image: linear-gradient(
+      transparent 8%,
+      #0004 24%,
+      #000 41%,
+      #000 70%,
+      transparent
+    );
+  }
+  .panorama:before {
+    background: linear-gradient(#0b1627 0%, transparent 55%);
+  }
+  .panorama h1:has(em) {
+    font-size: clamp(2.3rem, 10.7vw, 3.8rem);
+  }
+  .panorama p.lead {
+    max-width: 100%;
+    margin-top: 1.1rem;
+    line-height: 1.48;
+  }
+  .place {
+    display: none;
+  }
+  .panorama .choices {
+    margin-top: 11rem;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .panorama .choices a {
+    display: flex;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+  }
+  .panorama .choices a svg:last-child {
+    width: 1.2rem;
+  }
+  .picker {
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+  .picker label {
+    flex: auto;
+    text-align: center;
+    padding: 0.7rem 0.45rem;
+    font-size: 0.85rem;
+  }
+  .examples article {
+    grid-template-columns: 1fr;
+    margin-top: 1.25rem;
+    gap: 3.25rem;
+  }
+  .examples .stack {
+    margin: 0 auto 1rem;
+    width: min(87%, 24rem);
+  }
+  .page .cases .kicker {
+    margin-bottom: 1rem;
+  }
+  .steps {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 369px) {
+  .panorama .choices a {
+    font-size: 0.87rem;
+    padding: 0.75rem;
+    gap: 0.55rem;
+  }
+  .panorama .choices small {
+    font-size: 0.78rem;
+  }
+  .picker label {
+    font-size: 0.78rem;
+  }
+}
+
+@supports not selector(:has(input:checked)) {
+  .picker label {
+    display: none;
+  }
+  .examples article {
+    display: grid;
+    margin-block: 3rem;
+  }
+  .examples .stack {
+    margin-top: 0;
+  }
+}
+@media (max-height: 700px) and (max-width: 800px) {
+  .panorama .wrap {
+    padding-top: 1.5rem;
+  }
+  .panorama .choices {
+    margin-top: 8rem;
+  }
+  .panorama > img {
+    height: 16rem !important;
+    bottom: 7rem !important;
   }
 }
