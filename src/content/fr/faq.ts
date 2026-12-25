@@ -1,5 +1,3 @@
-import { claims } from "@/config/claims";
-import { eOffers } from "./evidence-operator";
 export const commonQuestions = [
   {
     q: "Que contient un dossier de preuve ?",
@@ -19,13 +17,7 @@ export const commonQuestions = [
   },
   {
     q: "Comment obtenir un prix et un délai ?",
-    a:
-      "Indiquez le type de vérification souhaité et votre échéance. L’équipe pourra préciser le périmètre, les délais envisagés et les conditions du pilote." +
-      (claims.showEvidencePrices
-        ? " " +
-          eOffers.cards.map((c) => c.name + " — " + c.price).join(" · ") +
-          "."
-        : ""),
+    a: "Décrivez votre besoin et votre échéance. Le prix et le calendrier dépendent du périmètre convenu et des sources accessibles.",
   },
 ];
 export const contactTeam = "Contacter l’équipe";
@@ -106,7 +98,7 @@ export const faqGroups = [
       },
       {
         q: "Comment vérifier un document que j'ai reçu ?",
-        a: "Scannez son QR code, ou rendez-vous sur antoka.mg/verifier pour saisir son code ou déposer le fichier.",
+        a: "Contactez le centre émetteur pour connaître le statut déclaré de votre attestation.",
       },
     ],
   },

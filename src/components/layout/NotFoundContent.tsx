@@ -5,7 +5,6 @@ const links = [
   { label: "Retour à l'accueil", href: "/" },
   { label: "Evidence Operator", href: "/evidence-operator" },
   { label: "Antoka Signe", href: "/signe" },
-  { label: "Vérifier un document", href: "/verifier" },
 ];
 
 export function NotFoundContent() {

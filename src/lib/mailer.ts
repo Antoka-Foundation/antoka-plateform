@@ -6,12 +6,18 @@
  * Voir base/09 §8.
  */
 export type ContactPayload = {
-  intent: string;
-  name: string;
+  code: string;
+  reference: string;
+  source: string;
+  need: string;
+  type?: string;
+  frequency?: string;
+  volume?: number;
+  deadline?: string;
   role: string;
   organisation: string;
   email: string;
-  phone: string;
+
   message: string;
 };
 
@@ -31,12 +37,18 @@ export async function sendContactEmail(
   }
 
   const text = [
-    `Intention : ${payload.intent}`,
-    `Nom : ${payload.name}`,
+    `Référence : ${payload.reference}`,
+    `Offre : ${payload.code}`,
+    `Canal : ${payload.source}`,
+    `Besoin : ${payload.need}`,
+    `Volume : ${payload.volume ?? "—"}`,
+    `Échéance : ${payload.deadline || "—"}`,
+    `Type : ${payload.type || "—"}`,
+    `Fréquence : ${payload.frequency || "—"}`,
     `Fonction : ${payload.role}`,
     `Organisation : ${payload.organisation}`,
     `E-mail : ${payload.email}`,
-    `Téléphone : ${payload.phone || "—"}`,
+
     "",
     payload.message || "(aucun message)",
   ].join("\n");
@@ -44,14 +56,16 @@ export async function sendContactEmail(
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(12000),
       headers: {
+        "Idempotency-Key": payload.reference,
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         from,
         to,
-        subject: `[Antoka][${payload.intent}] ${payload.organisation || payload.name}`,
+        subject: `[Antoka][${payload.code}] ${payload.reference}`,
         text,
       }),
     });

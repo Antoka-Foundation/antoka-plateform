@@ -3,14 +3,23 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+import { source } from "@/lib/acquisition";
+import { paths } from "@/content/fr/offers";
+
+let entry = "site";
+export function channel() {
+  const src = new URLSearchParams(location.search).get("src");
+  if (src !== null) entry = source(src);
+  return entry;
+}
+function offerAt(path: string) {
+  return Object.entries(paths).find(([, url]) => url === path)?.[0];
+}
 const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 const commercial = new Set([
   "/",
-  "/contact",
-  "/signe",
-  "/signe/tarifs",
-  "/signe/verifier",
-  "/evidence-operator",
+  ...Object.values(paths),
+  "/methode",
   "/evidence-operator/dossier-exemple",
   "/confiance",
   "/faq",
@@ -18,7 +27,12 @@ const commercial = new Set([
 ]);
 
 // Liste fermée. Aucune URL de navigation, référence ou donnée du formulaire.
-function record(name: string, path: string, offer: string, placement: string) {
+export function record(
+  name: string,
+  path: string,
+  offer: string,
+  placement: string,
+) {
   if (!domain || !commercial.has(path) || navigator.doNotTrack === "1") return;
   void fetch("https://plausible.io/api/event", {
     method: "POST",
@@ -30,29 +44,27 @@ function record(name: string, path: string, offer: string, placement: string) {
       domain,
       name,
       url: `https://${domain}${path}`,
-      props: { offer, placement, language: document.documentElement.lang },
+      props: {
+        source: channel(),
+        offer,
+        placement,
+        language: document.documentElement.lang,
+      },
     }),
   }).catch(() => {
     /* La mesure ne bloque jamais la navigation. */
   });
 }
 
-export function recordRequest(intent: string) {
-  if (intent === "acces-signe" || intent === "pilote-evidence") {
-    record(
-      "Request confirmed",
-      "/contact",
-      intent === "acces-signe" ? "signe" : "evidence",
-      "form",
-    );
-  }
-}
-
 export function Analytics() {
   const path = usePathname();
   useEffect(() => {
+    channel();
     if (!domain || !commercial.has(path)) return;
-    record("pageview", path, "site", "page");
+    const offer = offerAt(path);
+    record("pageview", path, offer ?? "site", "page");
+    if (offer && offer !== "contact")
+      record("Offer viewed", path, offer, "page");
     function click(event: MouseEvent) {
       const link =
         event.target instanceof Element ? event.target.closest("a") : null;
@@ -67,16 +79,9 @@ export function Analytics() {
         : link.closest("footer")
           ? "footer"
           : (link.closest("section")?.dataset.placement ?? "body");
-      const intent = new URLSearchParams(link.search).get("intent");
-      if (link.pathname === "/evidence-operator/dossier-exemple")
-        record("Sample opened", path, "evidence", placement);
-      else if (link.pathname === "/contact" && intent === "pilote-evidence")
-        record("Pilot clicked", path, "evidence", placement);
-      else if (
-        link.pathname === "/signe" ||
-        (link.pathname === "/contact" && intent === "acces-signe")
-      )
-        record("Signe clicked", path, "signe", placement);
+      const destination = offerAt(link.pathname);
+      if (destination && (!link.hash || link.hash === "#demande"))
+        record("CTA clicked", path, destination, placement);
     }
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);

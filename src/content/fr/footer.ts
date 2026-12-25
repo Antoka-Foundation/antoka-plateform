@@ -6,18 +6,28 @@ export const footerColumns: FooterColumn[] = [
     title: "Produits",
     links: [
       { label: "Evidence Operator", href: "/evidence-operator" },
-      { label: "Dossier exemple", href: "/evidence-operator/dossier-exemple" },
+      {
+        label: "Revue de portefeuille",
+        href: "/evidence-operator/portefeuille-entreprises",
+      },
+      {
+        label: "Pouvoirs de signature",
+        href: "/evidence-operator/pouvoirs-de-signature",
+      },
       { label: "Antoka Signe", href: "/signe" },
-      { label: "Signe pour les établissements", href: "/signe/verifier" },
+      {
+        label: "Attestations de formation",
+        href: "/signe/attestations-de-formation",
+      },
     ],
   },
   {
     title: "Confiance",
     links: [
+      { label: "Notre méthode", href: "/methode" },
       { label: "Nos principes", href: "/confiance" },
       { label: "Données et sécurité", href: "/confiance#donnees" },
       { label: "Cadre légal", href: "/confiance#cadre-legal" },
-      { label: "Vérifier un document · Démo", href: "/verifier" },
     ],
   },
   {

@@ -10,6 +10,7 @@ export function generateMetadata(): Metadata {
     title: verification.title,
     description: verification.intro,
     path: "/verifier",
+    noindex: true,
   });
 }
 
