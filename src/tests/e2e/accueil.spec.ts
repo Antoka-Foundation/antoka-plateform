@@ -32,10 +32,10 @@ test("les flèches du clavier changent la fiche et sa destination", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("radio", { name: "Portefeuille" }).focus();
+  await page.getByRole("radio", { name: /portefeuille/i }).focus();
   for (const [name, title, url] of [
     [
-      "Mandat",
+      /Mandat|Pouvoirs de signature/,
       "Pouvoir de signature",
       "/evidence-operator/pouvoirs-de-signature",
     ],
@@ -44,9 +44,9 @@ test("les flèches du clavier changent la fiche et sa destination", async ({
       "Suivi d’une attestation",
       "/signe/attestations-de-formation",
     ],
-  ]) {
+  ] as const) {
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("radio", { name, exact: true })).toBeChecked();
+    await expect(page.getByRole("radio", { name })).toBeChecked();
     const article = page.getByRole("article");
     await expect(article).toHaveCount(1);
     await expect(article.getByText(title, { exact: true })).toBeVisible();

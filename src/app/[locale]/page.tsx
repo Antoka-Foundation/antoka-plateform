@@ -1,6 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  MapPin,
+  ArrowDown,
+  FolderSearch,
+  FileSignature,
+  GraduationCap,
+} from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
@@ -16,9 +23,9 @@ export const metadata = {
   twitter: { ...meta.twitter, title: homeMeta.share },
 };
 const examples = [
-  { code: "B", question: c.portfolioQuestion },
-  { code: "C", question: c.offers[0].problem },
-  { code: "S", question: c.offers[1].problem },
+  { code: "B", icon: FolderSearch, question: c.portfolioQuestion },
+  { code: "C", icon: FileSignature, question: c.offers[0].problem },
+  { code: "S", icon: GraduationCap, question: c.offers[1].problem },
 ] as const;
 export default function HomePage() {
   return (
@@ -27,33 +34,39 @@ export default function HomePage() {
       <JsonLd data={websiteLd} />
       <section className={s.panorama} data-placement="hero">
         <Image
-          src="/brand/tana.webp"
+          src="/brand/hautes-terres.webp"
           alt=""
           fill
-          sizes="100vw"
+          sizes="(max-width: 700px) 140vw, 100vw"
           quality={75}
           preload
         />
         <div className={s.wrap}>
           <p className={s.kicker}>{c.eyebrow}</p>
           <h1>
-            {c.title} <em>{c.accent}</em>
+            {c.title} <span>{c.accent}</span>
           </h1>
           <p className={s.lead}>{c.lead}</p>
           <Choices />
-          <span className={s.place}>
-            <MapPin aria-hidden size={15} />
-            {c.location}
-          </span>
+          <a href="#produits" className={s.explore}>
+            <ArrowDown aria-hidden size={16} />
+            {c.explore}
+          </a>
+          <div className={s.frame}>
+            <span className={s.place}>
+              <MapPin aria-hidden size={14} />
+              {c.highlands}
+            </span>
+          </div>
         </div>
       </section>
       <section className={s.cases} id="produits" data-placement="offers">
         <div className={s.wrap}>
-          <p className={s.kicker}>{c.choose}</p>
-          <h2>{c.problem}</h2>
+          <h2 className="sr-only">{c.problem}</h2>
           <fieldset className={s.picker}>
             <legend className="sr-only">{c.exampleSelector}</legend>
-            {examples.map(({ code }, i) => (
+            <span className={s.kicker}>{c.choose}</span>
+            {examples.map(({ code, icon: Icon }, i) => (
               <label key={code}>
                 <input
                   type="radio"
@@ -62,13 +75,20 @@ export default function HomePage() {
                   value={code}
                   defaultChecked={i === 0}
                 />
-                {c.cases[i]}
+                <Icon aria-hidden size={21} />
+                <span className="sm:hidden">{c.cases[i]}</span>
+                <span className="hidden sm:inline">{offers[code].label}</span>
               </label>
             ))}
             <div className={s.examples} aria-live="polite">
               {examples.map(({ code, question }) => (
-                <article key={code}>
+                <article key={code} data-case={code}>
                   <div>
+                    <p className={s.kicker}>
+                      {code === "S"
+                        ? offers.signe.label
+                        : offers.evidence.label}
+                    </p>
                     <h3>{question}</h3>
                     <p>{offers[code].scope}</p>
                     <p>{offers[code].result}</p>

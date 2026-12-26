@@ -1,13 +1,15 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegments } from "next/navigation";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { paths } from "@/content/fr/offers";
 import { Logo } from "@/components/brand/Logo";
 import { primaryNav, headerCta, navCopy as c } from "@/content/fr/navigation";
 
 export function SiteHeader() {
-  const path = usePathname();
+  // Le layout se trouve sous [locale], y compris lors du rendu statique.
+  const path = "/" + useSelectedLayoutSegments().join("/");
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const links = primaryNav.map(({ href, label }) => (
@@ -15,17 +17,17 @@ export function SiteHeader() {
       key={href}
       href={href}
       aria-current={path === href ? "page" : undefined}
-      className={`py-3 hover:text-gold-400 ${path === href || path.startsWith(href + "/") ? "text-gold-400 decoration-2 underline underline-offset-[10px]" : "text-mist-100"}`}
+      className={`py-3 hover:text-navy-900 hover:underline underline-offset-[8px] ${path === href || path.startsWith(href + "/") ? "text-navy-900 decoration-gold-500 decoration-2 underline underline-offset-[8px]" : "text-slate-600"}`}
     >
       {label}
     </Link>
   ));
-  const contextual =
-    /^\/(evidence-operator|signe)(\/|$)/.test(path) &&
-    !/(dossier-exemple|tarifs|verifier)$/.test(path);
+  const contextual = Object.values(paths).some(
+    (href) => href === path && href !== paths.contact,
+  );
   return (
     <header
-      className="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-xl border-b border-white/10"
+      className="sticky top-0 z-50 bg-white border-b border-slate-200"
       onClick={(e) => {
         if ((e.target as Element).closest("a")) setOpen(false);
       }}
@@ -42,7 +44,10 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-[1312px] items-center justify-between px-5 md:px-8 lg:px-12 h-16 lg:h-[76px]">
         <Link href="/" aria-label={c.home}>
-          <Logo className="h-[14px] min-[350px]:h-[17px] min-[380px]:h-5 sm:h-6 xl:h-6" />
+          <Logo
+            variant="marine"
+            className="h-[14px] min-[350px]:h-[17px] min-[380px]:h-5 sm:h-[21px] xl:h-[22px]"
+          />
         </Link>
         <nav
           aria-label={c.main}
@@ -53,7 +58,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1">
           <Link
             href={contextual ? "#demande" : headerCta.href}
-            className="flex whitespace-nowrap items-center gap-1 sm:gap-3 rounded-full bg-gold-400 hover:bg-gold-300 text-navy-900 font-semibold text-[13px] sm:text-sm px-2 min-[350px]:px-3 sm:px-5 min-h-11"
+            className="flex whitespace-nowrap items-center gap-1 sm:gap-3 rounded-md bg-navy-900 hover:bg-navy-700 text-white font-medium text-[13px] sm:text-sm px-2 min-[350px]:px-3 sm:px-4 min-h-11"
           >
             {headerCta.label}
             <ArrowUpRight
@@ -69,7 +74,7 @@ export function SiteHeader() {
             aria-controls={open ? "mobile-menu" : undefined}
             aria-label={open ? c.close : c.open}
             onClick={() => setOpen(!open)}
-            className="lg:hidden grid place-items-center size-11 -mr-2 text-white"
+            className="lg:hidden grid place-items-center size-11 -mr-2 text-navy-900"
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -83,7 +88,7 @@ export function SiteHeader() {
           <nav
             aria-label={c.mobile}
             id="mobile-menu"
-            className="flex flex-col px-6 py-4 bg-navy-900 max-h-full overflow-auto divide-y divide-white/15"
+            className="flex flex-col px-6 py-4 bg-white max-h-full overflow-auto divide-y divide-slate-200"
           >
             {links}
           </nav>
