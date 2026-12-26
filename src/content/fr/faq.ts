@@ -30,6 +30,7 @@ export const faqMeta = {
 };
 
 export const faqHero = {
+  crumb: "FAQ",
   title: "Questions fréquentes",
   lead: "Tout ce que l'on nous demande le plus souvent, par produit et par thème.",
 };

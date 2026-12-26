@@ -3,7 +3,8 @@ import { AlertTriangle } from "lucide-react";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { SampleDossierExplorer } from "@/components/sections/evidence/SampleDossierExplorer";
 import { buildMetadata } from "@/lib/seo";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageBanner } from "@/components/layout/PageBanner";
+import s from "@/components/landing/editorial.module.css";
 import {
   sampleDossier,
   sampleCounts,
@@ -41,77 +42,60 @@ export default async function SampleDossierPage({
     : "all";
 
   return (
-    <section className="bg-navy-900 pb-20 pt-10 lg:pt-14">
-      <div className="mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12">
-        <Breadcrumbs
-          items={[
-            { label: "Accueil", href: "/" },
-            { label: "Evidence Operator", href: "/evidence-operator" },
-            { label: "Dossier exemple" },
-          ]}
-        />
+    <div className={s.page}>
+      <PageBanner
+        crumb={sampleCopy.crumb}
+        parent={{ label: "Evidence Operator", href: "/evidence-operator" }}
+        title={sampleCopy.title}
+        lead={`${sampleDossier.entity.name} · ${sampleDossier.entity.form} · ${sampleDossier.entity.city}`}
+      >
+        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-4 font-mono text-[0.86rem] text-mist-300">
+          {[
+            [sampleCopy.reference, sampleDossier.reference],
+            [sampleCopy.analyst, sampleDossier.analyst],
+            [sampleCopy.reviewer, sampleDossier.reviewer],
+            [sampleCopy.closed, sampleDossier.closedAt],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-mist-400">{label}</dt>
+              <dd className="text-white">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageBanner>
+      <section className={s.wrap}>
         {/* Bandeau permanent — données fictives */}
-        <div className="flex items-start gap-3 rounded-[var(--radius-md)] border border-partial-dark/40 bg-partial-dark/10 p-3 text-sm text-partial-dark">
-          <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
-          <p>
-            <strong>{sampleCopy.fiction}</strong> Cette entreprise n&apos;existe
-            pas. Ce dossier illustre la forme et la méthode d&apos;un dossier de
-            preuve Antoka.
-          </p>
-        </div>
-
-        {/* En-tête du dossier */}
-        <div className="mt-8 flex flex-col gap-4 border-b border-navy-700 pb-6 md:flex-row md:items-end md:justify-between">
+        <div className={`${s.note} flex items-start gap-3`}>
+          <AlertTriangle
+            aria-hidden
+            className="mt-1 size-4 shrink-0 text-partial-light"
+          />
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-mist-500">
-              Dossier de preuve · Réf. {sampleDossier.reference} · Formule
-              Standard
-            </p>
-            <h1 className="mt-2 font-display text-3xl text-mist-100">
-              {sampleCopy.title}
-            </h1>
-            <p className="text-xl mt-2">{sampleDossier.entity.name}</p>
-            <p className="mt-1 text-sm text-mist-400">
-              {sampleDossier.entity.form} · {sampleDossier.entity.city}
-            </p>
-            <p className="mt-1 font-mono text-[11px] text-mist-500">
-              Établi par Analyste {sampleDossier.analyst} · Revu par Réviseur{" "}
-              {sampleDossier.reviewer} · Clôturé le {sampleDossier.closedAt}{" "}
-              (fictif)
-            </p>
+            <strong>{sampleCopy.fiction}</strong> {sampleCopy.notice}
           </div>
         </div>
-
-        {/* Synthèse des statuts */}
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <StatusPill status="verified" />
-          <span className="font-mono text-xs text-mist-400">
-            {sampleCounts.verified}
-          </span>
-          <StatusPill status="partial" />
-          <span className="font-mono text-xs text-mist-400">
-            {sampleCounts.partial}
-          </span>
-          <StatusPill status="unverifiable" />
-          <span className="font-mono text-xs text-mist-400">
-            {sampleCounts.unverifiable}
-          </span>
-          <StatusPill status="contradictory" />
-          <span className="font-mono text-xs text-mist-400">
-            {sampleCounts.contradictory}
-          </span>
-          <span className="font-mono text-xs text-mist-500">
-            = {sampleCounts.total} attributs
-          </span>
-        </div>
-
-        <div className="mt-8">
-          <SampleDossierExplorer
-            initialAttr={sp.attr}
-            initialStatus={initialStatus}
-          />
-        </div>
-      </div>
-    </section>
+        <dl className="my-10 grid grid-cols-2 gap-y-6 border-y border-line py-6 md:grid-cols-4">
+          {(
+            ["verified", "partial", "unverifiable", "contradictory"] as const
+          ).map((status) => (
+            <div
+              key={status}
+              className="flex flex-col-reverse items-start gap-2"
+            >
+              <dt>
+                <StatusPill status={status} tone="paper" />
+              </dt>
+              <dd className="font-display text-4xl text-ink-900">
+                {sampleCounts[status]}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <SampleDossierExplorer
+          initialAttr={sp.attr}
+          initialStatus={initialStatus}
+        />
+      </section>
+    </div>
   );
 }

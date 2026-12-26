@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Section } from "@/components/ui/Section";
-import { FaqList } from "@/components/ui/FaqList";
+import { ArrowRight } from "lucide-react";
+import { PageBanner } from "@/components/layout/PageBanner";
+import s from "@/components/landing/editorial.module.css";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqLd } from "@/lib/jsonld";
@@ -17,35 +18,41 @@ export function generateMetadata(): Metadata {
 
 export default function FaqPage() {
   return (
-    <>
+    <div className={s.page}>
       <JsonLd data={faqLd(faqGroups)} />
-      <Section tone="night">
-        <h1 className="text-[length:var(--text-display-lg)] font-medium font-display leading-[1.05] text-mist-100">
-          {faqHero.title}
-        </h1>
-        <p className="mt-4 max-w-[56ch] text-lg text-mist-300">
-          {faqHero.lead}
-        </p>
-      </Section>
-
-      <Section tone="night" className="pt-0">
-        <div className="flex flex-col gap-14">
+      <PageBanner
+        crumb={faqHero.crumb}
+        title={faqHero.title}
+        lead={faqHero.lead}
+      />
+      <section className={s.split}>
+        <div className={s.sticky}>
+          <nav aria-label={faqHero.title} className={s.index}>
+            {faqGroups.map((group) => (
+              <a key={group.id} href={`#${group.id}`}>
+                {group.title}
+              </a>
+            ))}
+          </nav>
+          <Link className={s.textLink} href="/contact?intent=autre">
+            {contactTeam}
+            <ArrowRight aria-hidden />
+          </Link>
+        </div>
+        <div className={s.groups}>
           {faqGroups.map((group) => (
             <div key={group.id} id={group.id}>
-              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-gold-500">
-                {group.title}
-              </h2>
-              <FaqList items={group.items} className="mt-6 max-w-[820px]" />
+              <h2>{group.title}</h2>
+              {group.items.map((item) => (
+                <details key={item.q}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
             </div>
           ))}
         </div>
-        <Link
-          className="inline-block mt-8 underline text-gold-400"
-          href="/contact?intent=autre"
-        >
-          {contactTeam}
-        </Link>
-      </Section>
-    </>
+      </section>
+    </div>
   );
 }

@@ -1,4 +1,7 @@
-import { Method, Choices } from "@/components/landing/Editorial";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Method } from "@/components/landing/Editorial";
+import { PageBanner } from "@/components/layout/PageBanner";
 import { offerCopy } from "@/content/fr/offers";
 import { home } from "@/content/fr/home";
 import { buildMetadata } from "@/lib/seo";
@@ -11,14 +14,35 @@ export const metadata = buildMetadata({
 export default function Page() {
   return (
     <div className={s.page}>
+      <PageBanner crumb={home.method} title={home.trace} lead={home.context} />
       <Method full />
-      <div className={s.night}>
+      <section className={s.split}>
+        <div className={s.sticky}>
+          <h2>{offerCopy.journey}</h2>
+        </div>
+        <ol className={`${s.thread} ${s.compact}`}>
+          {offerCopy.signeSteps.map((step) => (
+            <li key={step}>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <div className={s.mist}>
         <section className={s.split}>
-          <div>
-            <h2>{offerCopy.journey}</h2>
-            <p className={s.lead}>{offerCopy.signeSteps.join(" ")}</p>
+          <h2>{home.closing}</h2>
+          <div className={s.entries}>
+            {home.offers.map(({ need, href, body, link }) => (
+              <Link key={href} href={href}>
+                <h3>{need}</h3>
+                <p>{body}</p>
+                <span>
+                  {link}
+                  <ArrowRight aria-hidden size={18} />
+                </span>
+              </Link>
+            ))}
           </div>
-          <Choices />
         </section>
       </div>
     </div>

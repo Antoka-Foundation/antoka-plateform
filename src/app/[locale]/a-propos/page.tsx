@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import s from "@/components/landing/editorial.module.css";
-import { RichTitle } from "@/components/ui/RichTitle";
+import { PageBanner } from "@/components/layout/PageBanner";
+import { Team } from "@/components/landing/Editorial";
+import { cn } from "@/lib/utils";
 import { buildMetadata } from "@/lib/seo";
 import { claims } from "@/config/claims";
 import { status } from "@/content/fr/home";
 import {
+  aboutCrumb,
   aboutMeta,
   aboutHero,
   history,
@@ -29,22 +31,18 @@ export function generateMetadata(): Metadata {
 export default function AboutPage() {
   return (
     <div className={s.page}>
-      <div className={s.mist}>
-        <section className={s.split}>
-          <div>
-            <p className={s.kicker}>{aboutHero.eyebrow}</p>
-            <RichTitle as="h1" text={aboutHero.title} tone="paper" />
-            <p className={s.lead}>{aboutHero.lead}</p>
-          </div>
-          <div>
-            <h2>{history.title}</h2>
-            <p>{history.body}</p>
-          </div>
-        </section>
-      </div>
-      <section className={s.wrap}>
+      <PageBanner
+        crumb={aboutCrumb}
+        title={aboutHero.title}
+        lead={aboutHero.lead}
+      />
+      <section className={s.split}>
+        <h2>{history.title}</h2>
+        <p className={s.lead}>{history.body}</p>
+      </section>
+      <section className={cn(s.wrap, s.ruled)}>
         <h2>{manner.title}</h2>
-        <ul className={s.cards} data-columns="3">
+        <ul className={s.columns}>
           {manner.items.map((item) => (
             <li key={item.title}>
               <h3>{item.title}</h3>
@@ -56,30 +54,11 @@ export default function AboutPage() {
       <div className={s.mist}>
         <section className={s.wrap}>
           <h2>{team.title}</h2>
-          <ul className={s.team}>
-            {team.people.map((person) => (
-              <li key={person.name}>
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={person.photo}
-                    alt=""
-                    fill
-                    sizes="(max-width: 800px) 100vw, 33vw"
-                    className="object-cover object-[center_24%]"
-                  />
-                </div>
-                <h3>{person.name}</h3>
-                <p>{person.role}</p>
-                {person.email && (
-                  <a href={`mailto:${person.email}`}>{person.email}</a>
-                )}
-              </li>
-            ))}
-          </ul>
+          <Team large />
         </section>
       </div>
       <section className={s.split}>
-        <div>
+        <div className={s.sticky}>
           <h2>{roadmapTitle}</h2>
           <p>
             {claims.companyRegistered
@@ -87,10 +66,10 @@ export default function AboutPage() {
               : companyInfo.notRegistered}
           </p>
         </div>
-        <ol className={s.schedule}>
+        <ol className={s.thread}>
           {status.roadmap.map((step) => (
             <li key={step.title}>
-              <span className={s.kicker}>{step.period}</span>
+              <span className={s.when}>{step.period}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
@@ -98,13 +77,15 @@ export default function AboutPage() {
         </ol>
       </section>
       <div className={s.night}>
-        <section className={s.wrap}>
+        <section className={s.split}>
           <h2>{join.title}</h2>
-          <p className={s.lead}>{join.text}</p>
-          <Link href={join.cta.href} className={s.button}>
-            {join.cta.label}
-            <ArrowRight aria-hidden />
-          </Link>
+          <div>
+            <p className={s.lead}>{join.text}</p>
+            <Link href={join.cta.href} className={s.button}>
+              {join.cta.label}
+              <ArrowRight aria-hidden />
+            </Link>
+          </div>
         </section>
       </div>
     </div>

@@ -7,14 +7,14 @@ test("l'accueil affiche le titre et les statuts", async ({ page }) => {
   await expect(h1).toBeVisible();
   await expect(h1).toHaveText("Des preuves que l’on peut expliquer.");
   for (const label of [
-    "Confirmé à date",
-    "Déclaré",
+    "Vérifié",
+    "Partiel",
     "Contradictoire",
-    "Indéterminé",
+    "Non vérifiable",
   ]) {
-    const summary = page.locator("summary").filter({ hasText: label });
-    await summary.click();
-    await expect(summary.locator("+ p")).toBeVisible();
+    const term = page.locator("#statuts dt").filter({ hasText: label });
+    await expect(term).toBeVisible();
+    await expect(term.locator("+ dd")).toBeVisible();
   }
 });
 test("le styleguide interne répond", async ({ page }) => {

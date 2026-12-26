@@ -1,65 +1,53 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { footerColumns, footerLegal } from "@/content/fr/footer";
+import { navCopy } from "@/content/fr/navigation";
+import { companyInfo } from "@/content/fr/about";
+import { claims } from "@/config/claims";
 import { company } from "@/config/company";
 import { site } from "@/config/site";
+import s from "./layout.module.css";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-navy-700 bg-navy-950">
-      <div className="mx-auto w-full max-w-[1312px] px-5 py-10 md:px-8 lg:px-12">
-        <div className="grid gap-8 grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-          <div className="col-span-2 lg:col-span-1 flex flex-col gap-4">
-            <Link
-              href="/"
-              aria-label="Antoka — accueil"
-              className="text-gold-500"
-            >
-              <Logo variant="lockup" className="h-7" />
+    <footer className={s.footer}>
+      <div className={s.footerInner}>
+        <div className={s.footerGrid}>
+          <div>
+            <Link href="/" aria-label={navCopy.home} className={s.logo}>
+              <Logo />
             </Link>
-            <p className="max-w-[30ch] text-sm text-mist-400">
-              {company.tagline}
-            </p>
-            <p className="font-mono text-xs text-mist-500">
+            <p className={s.tagline}>{company.tagline}</p>
+            <address className={`${s.address} not-italic`}>
               {company.location}
-            </p>
-            <a
-              href={`mailto:${site.contactEmail}`}
-              className="text-sm text-gold-400 hover:underline"
-            >
-              {site.contactEmail}
-            </a>
+              <br />
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </address>
           </div>
-
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
-                {col.title}
-              </h2>
-              <ul className="mt-4 flex flex-col gap-3">
+              <h2>{col.title}</h2>
+              <ul>
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-mist-300 hover:text-gold-400"
-                    >
-                      {link.label}
-                    </Link>
+                    <Link href={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>
             </nav>
           ))}
         </div>
-
-        <div className="mt-14 col-span-2 lg:col-span-1 flex flex-col gap-4 border-t border-navy-700 pt-6 text-xs text-mist-500 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Antoka. Tous droits réservés.</p>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className={s.legal}>
+          <p>
+            © 2026 Antoka.{" "}
+            {claims.companyRegistered
+              ? companyInfo.registered
+              : companyInfo.notRegistered}
+          </p>
+          <ul>
             {footerLegal.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-mist-300">
-                  {link.label}
-                </Link>
+                <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
           </ul>

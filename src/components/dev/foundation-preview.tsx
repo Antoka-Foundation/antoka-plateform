@@ -1,156 +1,77 @@
-import { Section } from "@/components/ui/Section";
-import { RichTitle } from "@/components/ui/RichTitle";
-import { Button, LinkButton } from "@/components/ui/Button";
+import { PageBanner } from "@/components/layout/PageBanner";
+import { Provenance } from "@/components/landing/Provenance";
+import { DocumentSheet } from "@/components/landing/Editorial";
 import { StatusPill } from "@/components/ui/StatusPill";
-import { Seal } from "@/components/ui/Seal";
-import { Scene3D } from "@/components/three/Scene3D";
+import s from "@/components/landing/editorial.module.css";
 
 const palette = [
-  { name: "navy-950", cls: "bg-navy-950" },
-  { name: "navy-900", cls: "bg-navy-900" },
-  { name: "navy-850", cls: "bg-navy-850" },
-  { name: "navy-700", cls: "bg-navy-700" },
-  { name: "gold-500", cls: "bg-gold-500" },
-  { name: "gold-400", cls: "bg-gold-400" },
-  { name: "gold-700", cls: "bg-gold-700" },
-  { name: "ivory-100", cls: "bg-ivory-100" },
-  { name: "ink-600", cls: "bg-ink-600" },
-  { name: "mist-300", cls: "bg-mist-300" },
+  ["Nuit", "#0B1627", "La marque : bandeaux, en-tête, pied de page"],
+  ["Or", "#DCBA7F", "Action principale sur la nuit, fil et nœuds"],
+  ["Brume", "#EEF4F8", "Zones d’explication et de saisie"],
+  ["Bronze", "#785721", "Repères et liens sur fond clair"],
 ];
 
-/**
- * Aperçu interne des fondations (Sprint 0) : tokens, typographie, boutons,
- * pastilles de statut, sceau 2D et scène 3D. À remplacer par la vraie accueil
- * au Sprint 2. Non indexé.
- */
+/** Aperçu interne du système « Le fil de la preuve ». Non indexé. */
 export function FoundationPreview() {
   return (
-    <>
-      <Section
-        tone="night"
-        eyebrow="SPRINT 0 · FONDATIONS"
-        title={
-          <RichTitle text="La preuve que l'on peut *expliquer*." as="h1" />
-        }
-        lead="Aperçu interne du design system Antoka : couleurs nuit & or, papier ivoire, typographie éditoriale, statuts de preuve et sceau 3D."
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <Button variant="primary" size="lg">
-            Demander une démo
-          </Button>
-          <LinkButton href="#tokens" variant="secondary" size="lg">
-            Voir les tokens
-          </LinkButton>
-        </div>
-      </Section>
-
-      <Section
-        id="logo"
-        tone="night-deep"
-        eyebrow="LOGO — CANDIDAT"
-        title={<RichTitle text="Le bouclier et le *mot-symbole*." as="h2" />}
-        lead="Monogramme, nom et signature horizontale Antoka."
-      >
-        <div className="grid items-center gap-8 md:grid-cols-3">
-          <div className="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/antoka-mark.svg"
-              alt="Mark Antoka"
-              className="h-28"
-            />
-            <span className="font-mono text-xs text-mist-500">mark</span>
-          </div>
-          <div className="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/antoka-wordmark.svg"
-              alt="Wordmark ANTOKA"
-              className="h-10"
-            />
-            <span className="font-mono text-xs text-mist-500">wordmark</span>
-          </div>
-          <div className="flex flex-col items-center gap-3 rounded-[var(--radius-lg)] border border-navy-700 bg-navy-850 p-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/antoka-lockup-horizontal.svg"
-              alt="Lockup horizontal Antoka"
-              className="h-14"
-            />
-            <span className="font-mono text-xs text-mist-500">lockup</span>
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        id="tokens"
-        tone="paper"
-        eyebrow="TOKENS"
-        title={<RichTitle text="Couleurs & *surfaces*." as="h2" tone="paper" />}
-      >
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-          {palette.map((c) => (
-            <div key={c.name} className="flex flex-col gap-2">
-              <div
-                className={`${c.cls} h-16 rounded-[var(--radius-md)] border border-ink-900/10`}
-              />
-              <span className="font-mono text-xs text-ink-600">{c.name}</span>
-            </div>
+    <div className={s.page}>
+      <PageBanner
+        crumb="Styleguide"
+        title="Le fil de la *preuve*."
+        lead="Référence interne : palette du Brand Book V4, typographie, fil, documents et statuts."
+      />
+      <section className={s.wrap}>
+        <h2>Palette</h2>
+        <ul
+          className={s.columns}
+          style={{ "--cols": 4 } as React.CSSProperties}
+        >
+          {palette.map(([name, hex, use]) => (
+            <li key={hex}>
+              <div className="mb-4 h-24 border" style={{ background: hex }} />
+              <h3>{name}</h3>
+              <p className="font-mono text-sm">{hex}</p>
+              <p>{use}</p>
+            </li>
           ))}
-        </div>
-      </Section>
-
-      <Section
-        tone="paper"
-        eyebrow="TYPOGRAPHIE"
-        title={
-          <RichTitle
-            text="Fraunces, Geist, Geist *Mono*."
-            as="h2"
-            tone="paper"
-          />
-        }
-      >
-        <div className="space-y-6">
-          <p className="font-display text-display-lg text-ink-900">
-            Titre display — un serif éditorial
-          </p>
-          <p className="font-sans text-lg text-ink-900">
-            Texte courant en Geist Sans, net et contemporain, lisible sur
-            mobile.
-          </p>
-          <p className="font-mono text-sm text-ink-600">
-            Réf. DOS-EX-0001 · Vérifié le 14.11.2026 · Règle R-REP-02
-          </p>
-        </div>
-      </Section>
-
-      <Section
-        tone="night"
-        eyebrow="STATUTS"
-        title={<RichTitle text="Quatre statuts, jamais de *score*." as="h2" />}
-      >
-        <div className="flex flex-wrap gap-3">
-          <StatusPill status="verified" />
-          <StatusPill status="partial" />
-          <StatusPill status="unverifiable" />
-          <StatusPill status="contradictory" />
-        </div>
-      </Section>
-
-      <Section
-        tone="night-deep"
-        eyebrow="SCEAU"
-        title={<RichTitle text="Le sceau *s'imprime*." as="h2" />}
-        lead="Version 2D animée (Motion) à gauche, scène 3D paresseuse à droite. La 3D retombe sur la 2D si WebGL indisponible ou si le mouvement est réduit."
-      >
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          <div className="flex justify-center">
-            <Seal size={220} animate="stamp" />
+        </ul>
+      </section>
+      <section className={s.split}>
+        <h2>Typographie</h2>
+        <div className={s.entries}>
+          <div>
+            <p className="font-display text-4xl !text-ink-900">
+              Source Serif, pour les titres
+            </p>
           </div>
-          <Scene3D className="mx-auto max-w-[360px]" />
+          <div>
+            <p>Geist Sans, pour le texte courant et l’interface.</p>
+          </div>
+          <div>
+            <p className="font-mono text-sm">
+              Geist Mono, pour les références de pièces : Mandat, art. 4
+            </p>
+          </div>
         </div>
-      </Section>
-    </>
+      </section>
+      <div className={s.night}>
+        <section className={s.wrap}>
+          <h2>Le fil et le document</h2>
+          <div className="mt-12 grid items-start gap-16 lg:grid-cols-2">
+            <Provenance />
+            <DocumentSheet />
+          </div>
+        </section>
+      </div>
+      <section className={s.split}>
+        <h2>Statuts</h2>
+        <div className="flex flex-wrap gap-3">
+          <StatusPill tone="paper" status="verified" />
+          <StatusPill tone="paper" status="partial" />
+          <StatusPill tone="paper" status="unverifiable" />
+          <StatusPill tone="paper" status="contradictory" />
+        </div>
+      </section>
+    </div>
   );
 }

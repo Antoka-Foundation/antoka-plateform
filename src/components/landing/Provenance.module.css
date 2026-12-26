@@ -1,0 +1,167 @@
+/* Extrait de dossier du premier écran : deux pièces, un fil, un constat. */
+.trace {
+  position: relative;
+  min-width: 0;
+}
+.trace figcaption {
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--color-mist-300);
+}
+.pieces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: end;
+}
+.piece {
+  padding: clamp(0.9rem, 1.6vw, 1.35rem);
+  color: var(--color-ink-900);
+  background: var(--color-ivory-50);
+  border-radius: var(--radius-paper);
+  box-shadow: 0 32px 56px -28px rgb(0 0 0 / 0.8);
+}
+.piece strong {
+  display: block;
+  min-height: 2.5em;
+  font: 500 clamp(1rem, 1.5vw, 1.18rem) / 1.25 var(--font-display);
+}
+/* Lignes de texte figurées */
+.piece i {
+  display: block;
+  height: 3.1rem;
+  margin-block: 0.8rem 0.9rem;
+  background:
+    linear-gradient(#cfd6de 0 0) 0 0 / 100% 3px,
+    linear-gradient(#cfd6de 0 0) 0 33% / 86% 3px,
+    linear-gradient(#cfd6de 0 0) 0 67% / 94% 3px,
+    linear-gradient(#cfd6de 0 0) 0 100% / 58% 3px;
+  background-repeat: no-repeat;
+}
+.piece:last-child i {
+  height: 4.6rem;
+}
+.piece span {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  font: 500 clamp(0.82rem, 1.2vw, 0.95rem) / 1.4 var(--font-mono);
+  background: linear-gradient(#ecd4a4 0 0) 0 0 / 100% 100% no-repeat;
+}
+.wires {
+  display: block;
+  width: 100%;
+  height: clamp(3rem, 5vw, 4.25rem);
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-gold-500);
+}
+.wires path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5;
+}
+.finding {
+  position: relative;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  background: var(--color-navy-850);
+  border: 1px solid var(--color-gold-600);
+  border-radius: var(--radius-sm);
+}
+.finding::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 6px);
+  width: 11px;
+  height: 11px;
+  background: var(--color-gold-500);
+}
+.finding .status {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.12rem;
+  font-weight: 560;
+  color: #fff;
+}
+.status svg {
+  color: var(--color-contradictory-dark);
+}
+.finding dl {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(220 186 127 / 0.24);
+}
+.finding dl > div {
+  display: grid;
+  grid-template-columns: 9.25rem minmax(0, 1fr);
+  gap: 0.2rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.finding dt {
+  color: var(--color-mist-400);
+}
+.finding dd {
+  color: #fff;
+}
+@media (max-width: 1080px) {
+  .finding dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 560px) and (max-width: 860px) {
+  .finding dl > div {
+    grid-template-columns: 9.25rem minmax(0, 1fr);
+  }
+}
+
+/* Une seule lecture : les pièces se posent, la mention est relevée, le fil
+   se tend, le constat s’inscrit. */
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    animation: lay 0.7s var(--ease-out-quart) both;
+  }
+  .piece:last-child {
+    animation-delay: 0.14s;
+  }
+  .piece span {
+    animation: mark 0.45s var(--ease-in-out-cubic) 0.75s both;
+  }
+  .piece:last-child span {
+    animation-delay: 0.95s;
+  }
+  .wires {
+    animation: pull 0.65s var(--ease-in-out-cubic) 1.25s both;
+  }
+  .finding {
+    animation: lay 0.6s var(--ease-out-quart) 1.75s both;
+  }
+  .finding dl > div {
+    animation: lay 0.5s var(--ease-out-quart) both;
+    animation-delay: calc(1.95s + var(--i) * 0.12s);
+  }
+}
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes mark {
+  from {
+    background-size: 0 100%;
+  }
+}
+/* Dévoilement plutôt que pointillés : le tracé est étiré à la largeur. */
+@keyframes pull {
+  to {
+    clip-path: inset(-2px);
+  }
+  from {
+    clip-path: inset(-2px -2px 102% -2px);
+  }
+}
