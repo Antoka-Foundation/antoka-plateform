@@ -20,8 +20,8 @@ export const history = {
 export const manner = {
   title: "Notre manière de travailler",
   items: [
-    { title: "Prouver avant de vendre, vendre avant de construire.", body: "Nous avançons par étapes, avec nos premiers partenaires." },
-    { title: "Le terrain d'abord.", body: "Nos produits sont façonnés par des entretiens avec des cabinets, des ONG, des établissements et des entreprises." },
+    { title: "Prouver avant de vendre, vendre avant de construire.", body: "Chaque offre commence par un exemple fictif pour en montrer le périmètre et les limites." },
+    { title: "Le terrain d'abord.", body: "Nous concevons nos exemples autour de décisions concrètes, de la revue d’un fournisseur au remplacement d’une attestation." },
     { title: "Madagascar d'abord.", body: "Puis, lorsque nous serons prêts, Maurice et l'Afrique francophone." },
   ],
 };
@@ -29,7 +29,7 @@ export const manner = {
 export const team = {
   title: "L'équipe",
   people: [
-    { name: "Andry Tsiresy Andriambonihaja Tomefy Ny Soa", role: "Fondateur & CEO", initials: "AT", photo: "/founders/CEO.png", email: "tomefy@antoka.mg" },
+    { name: "Andry Tsiresy Andriambonihaja Tomefy Ny Soa", role: "Fondateur & CEO", initials: "AT", photo: "/founders/tomefy.webp", email: "tomefy@antoka.mg" },
     { name: "Fahasoavana Zo Anjara", role: "Co-fondateur & CTO", initials: "FA", photo: "/founders/CTO.png", email: "fahasoavana@antoka.mg" },
     { name: "Rafidimanatsoa Finoana", role: "Co-fondateur & CBO", initials: "RF", photo: "/founders/CTE.png", email: "finoana@antoka.mg" },
   ],

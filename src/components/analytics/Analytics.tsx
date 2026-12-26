@@ -84,8 +84,30 @@ export function Analytics() {
       if (destination && (!link.hash || link.hash === "#demande"))
         record("CTA clicked", path, destination, placement);
     }
+    function exampleChange({ target }: Event) {
+      if (
+        path !== "/" ||
+        location.pathname !== "/" ||
+        !(target instanceof HTMLInputElement) ||
+        target.type !== "radio"
+      )
+        return;
+      const code =
+        target.name === "case"
+          ? target.value
+          : target.closest("article")?.dataset.case;
+      if (code !== "B" && code !== "C" && code !== "S") return;
+      if (target.name === "case")
+        record("Example selected", path, code, "offers");
+      if (target.name === `option-${code}`)
+        record("Example compared", path, code, "offers");
+    }
     document.addEventListener("click", click);
-    return () => document.removeEventListener("click", click);
+    document.addEventListener("change", exampleChange);
+    return () => {
+      document.removeEventListener("click", click);
+      document.removeEventListener("change", exampleChange);
+    };
   }, [path]);
   return null;
 }
