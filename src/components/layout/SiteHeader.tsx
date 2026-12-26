@@ -10,6 +10,7 @@ import { primaryNav, headerCta, navCopy as c } from "@/content/fr/navigation";
 export function SiteHeader() {
   // Le layout se trouve sous [locale], y compris lors du rendu statique.
   const path = "/" + useSelectedLayoutSegments().join("/");
+  const home = path === "/";
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const links = primaryNav.map(({ href, label }) => (
@@ -27,7 +28,7 @@ export function SiteHeader() {
   );
   return (
     <header
-      className="sticky top-0 z-50 bg-white border-b border-slate-200"
+      className={`sticky top-0 z-50 border-b ${home ? "bg-[#041122] border-white/15 text-white" : "bg-white border-slate-200"}`}
       onClick={(e) => {
         if ((e.target as Element).closest("a")) setOpen(false);
       }}
@@ -45,20 +46,20 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-[1312px] items-center justify-between px-5 md:px-8 lg:px-12 h-16 lg:h-[76px]">
         <Link href="/" aria-label={c.home}>
           <Logo
-            variant="marine"
+            variant={home ? "lockup" : "marine"}
             className="h-[14px] min-[350px]:h-[17px] min-[380px]:h-5 sm:h-[21px] xl:h-[22px]"
           />
         </Link>
         <nav
           aria-label={c.main}
-          className="hidden lg:flex gap-5 xl:gap-9 text-sm font-medium"
+          className={`hidden lg:flex gap-5 xl:gap-9 text-sm font-medium ${home ? "[&>a]:text-white [&>a:hover]:text-gold-400" : ""}`}
         >
           {links}
         </nav>
         <div className="flex items-center gap-1">
           <Link
             href={contextual ? "#demande" : headerCta.href}
-            className="flex whitespace-nowrap items-center gap-1 sm:gap-3 rounded-md bg-navy-900 hover:bg-navy-700 text-white font-medium text-[13px] sm:text-sm px-2 min-[350px]:px-3 sm:px-4 min-h-11"
+            className={`flex whitespace-nowrap items-center gap-1 sm:gap-3 rounded-md font-medium text-[13px] sm:text-sm px-2 min-[350px]:px-3 sm:px-4 min-h-11 ${home ? "bg-[#dcba7f] text-navy-900 hover:bg-[#efd5aa]" : "bg-navy-900 hover:bg-navy-700 text-white"}`}
           >
             {headerCta.label}
             <ArrowUpRight
@@ -74,7 +75,7 @@ export function SiteHeader() {
             aria-controls={open ? "mobile-menu" : undefined}
             aria-label={open ? c.close : c.open}
             onClick={() => setOpen(!open)}
-            className="lg:hidden grid place-items-center size-11 -mr-2 text-navy-900"
+            className="lg:hidden grid place-items-center size-11 -mr-2"
           >
             {open ? <X /> : <Menu />}
           </button>
