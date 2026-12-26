@@ -30,4 +30,7 @@ test("une URL inconnue affiche la 404", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: /introuvable/i }),
   ).toBeVisible();
+  // Jamais une impasse : l’en-tête et le pied de page restent disponibles.
+  await expect(page.getByRole("banner")).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toBeVisible();
 });

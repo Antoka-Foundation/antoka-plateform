@@ -60,7 +60,7 @@ export function VerifyPortal() {
       <div
         role="tablist"
         aria-label="Méthode de vérification"
-        className="flex gap-2"
+        className="flex gap-7 border-b border-line"
       >
         <button
           role="tab"
@@ -68,10 +68,10 @@ export function VerifyPortal() {
           aria-selected={tab === "code"}
           onClick={() => setTab("code")}
           className={cn(
-            "rounded-[var(--radius-sm)] px-4 py-2 text-sm font-medium",
+            "-mb-px min-h-12 cursor-pointer border-b-[3px] font-medium transition-colors",
             tab === "code"
-              ? "bg-navy-800 text-gold-400"
-              : "text-mist-400 hover:text-mist-200",
+              ? "border-gold-500 text-ink-900"
+              : "border-transparent text-ink-600 hover:text-ink-900",
           )}
         >
           Saisir le code
@@ -82,10 +82,10 @@ export function VerifyPortal() {
           aria-selected={tab === "file"}
           onClick={() => setTab("file")}
           className={cn(
-            "rounded-[var(--radius-sm)] px-4 py-2 text-sm font-medium",
+            "-mb-px min-h-12 cursor-pointer border-b-[3px] font-medium transition-colors",
             tab === "file"
-              ? "bg-navy-800 text-gold-400"
-              : "text-mist-400 hover:text-mist-200",
+              ? "border-gold-500 text-ink-900"
+              : "border-transparent text-ink-600 hover:text-ink-900",
           )}
         >
           Déposer le fichier
@@ -97,7 +97,7 @@ export function VerifyPortal() {
           <form onSubmit={submitCode} className="flex flex-col gap-3">
             <label
               htmlFor="verify-code"
-              className="text-sm font-medium text-mist-200"
+              className="text-sm font-medium text-ink-900"
             >
               Code de vérification
             </label>
@@ -112,11 +112,11 @@ export function VerifyPortal() {
                 spellCheck={false}
                 aria-invalid={codeError}
                 aria-describedby={codeError ? "verify-code-error" : undefined}
-                className="h-12 w-full max-w-[240px] rounded-[var(--radius-sm)] border border-navy-700 bg-navy-850 px-3 font-mono tracking-wider text-mist-100 placeholder:text-mist-500 focus-visible:border-gold-400 focus-visible:outline-none"
+                className="h-14 w-full rounded-[var(--radius-sm)] border border-[#7b8a9e] bg-white px-4 text-lg sm:max-w-[260px] font-mono tracking-wider text-ink-900 placeholder:text-ink-600 focus-visible:outline-2 focus-visible:outline-navy-900"
               />
               <button
                 type="submit"
-                className="inline-flex h-12 items-center justify-center rounded-[var(--radius-md)] bg-gold-500 px-6 font-semibold text-navy-900 hover:bg-gold-600"
+                className="inline-flex h-14 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] bg-navy-900 px-8 font-medium text-white transition-colors hover:bg-navy-700"
               >
                 Vérifier
               </button>
@@ -124,12 +124,12 @@ export function VerifyPortal() {
             {codeError && (
               <p
                 id="verify-code-error"
-                className="text-xs text-contradictory-dark"
+                className="text-sm text-contradictory-light"
               >
                 Le code doit ressembler à AB12-CD34.
               </p>
             )}
-            <p className="text-xs text-mist-500">
+            <p className="text-sm text-ink-600">
               Scanner un QR code Antoka vous amène directement au résultat.
             </p>
           </form>
@@ -139,13 +139,13 @@ export function VerifyPortal() {
           <div className="flex flex-col gap-3">
             <label
               htmlFor="verify-file"
-              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-dashed focus-within:outline-2 focus-within:outline-gold-400 border-navy-600 bg-navy-850 p-8 text-center hover:border-gold-500/40"
+              className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[var(--radius-lg)] border border-dashed transition-colors focus-within:outline-2 focus-within:outline-navy-900 border-[#7b8a9e] bg-white p-10 text-center hover:border-navy-900"
             >
-              <UploadCloud aria-hidden className="size-8 text-mist-400" />
-              <span className="text-sm font-medium text-mist-200">
+              <UploadCloud aria-hidden className="size-8 text-ink-700" />
+              <span className="text-sm font-medium text-ink-900">
                 Déposer un PDF
               </span>
-              <span className="text-xs text-mist-500">
+              <span className="text-sm text-ink-600">
                 Votre fichier ne quitte pas votre appareil : seule son empreinte
                 numérique est calculée et comparée.
               </span>
@@ -158,12 +158,12 @@ export function VerifyPortal() {
               />
             </label>
             {hashing && (
-              <p className="text-sm text-mist-400">
+              <p className="text-sm text-ink-700">
                 Calcul de l&apos;empreinte…
               </p>
             )}
             {hashError && (
-              <p className="text-sm text-contradictory-dark">
+              <p className="text-sm text-contradictory-light">
                 {verification.failure}
               </p>
             )}

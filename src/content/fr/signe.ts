@@ -383,9 +383,19 @@ export const vDemo = {
 export const verification = {
   title: "Vérifier un document",
   result: "Résultat de vérification · Démonstration",
+  resultTitle: "Résultat de vérification",
   intro:
     "Un code ou un QR code permet de consulter une référence. Le dépôt d’un PDF sert à comparer son empreinte. Ici, les résultats sont simulés.",
   demo: "Mode démonstration · Résultat simulé",
+  modeTitle: "Mode démonstration",
+  modeText: "Codes d’exemple à saisir pour parcourir les résultats possibles.",
+  codes: [
+    ["DEMO-0001", "Authentique"],
+    ["DEMO-0002", "Révoqué"],
+    ["DEMO-0003", "Introuvable"],
+  ],
+  provider: "Vérification fournie par Antoka Signe",
+  about: "Découvrir Antoka Signe",
   unknown: "Vérifiez la référence auprès de l’émetteur.",
   failure: "Le contrôle n’a pas pu aboutir. Réessayez dans quelques instants.",
   retry: "Recommencer la vérification",

@@ -97,40 +97,6 @@ export const eFamilies = {
     "L’exemple fictif présente 21 attributs, avec le motif de chaque statut.",
 };
 
-export const eStatuses = {
-  title: "Un statut dit *ce qui est établi*. Un score le cache.",
-  items: [
-    {
-      status: "verified",
-      label: "Vérifié",
-      definition: "Les pièces examinées étayent le constat sans contradiction.",
-      example:
-        "Le siège figure à la même adresse dans les statuts et le registre.",
-    },
-    {
-      status: "partial",
-      label: "Partiel",
-      definition:
-        "Une partie seulement est établie, ou la source ne suffit pas à confirmer.",
-      example: "Les associés sont connus ; l'extrait de registre manque.",
-    },
-    {
-      status: "unverifiable",
-      label: "Non vérifiable",
-      definition:
-        "Aucune source accessible ne permet de l'établir. Nous le disons, et pourquoi.",
-      example: "Aucun document n'identifie le bénéficiaire effectif ultime.",
-    },
-    {
-      status: "contradictory",
-      label: "Contradictoire",
-      definition: "Deux sources se contredisent. Nous montrons les deux.",
-      example: "Le gérant diffère entre les statuts et le dernier PV.",
-    },
-  ],
-  note: "Chaque statut est accompagné d'un motif, choisi dans une liste fermée de 18 motifs. Ainsi, deux analystes décrivent la même situation avec les mêmes mots.",
-};
-
 export const eMethod = {
   eyebrow: "LA MÉTHODE",
   title: "De votre demande au dossier *validé*.",

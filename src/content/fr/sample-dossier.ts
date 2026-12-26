@@ -1,12 +1,20 @@
 /**
  * Jeu de données fictif du dossier de preuve (base/05 §B, L7).
- * Contraintes : 21 attributs, répartition 13 Vérifié / 5 Partiel /
+ * Contraintes : 21 attributs, répartition 9 Vérifié / 9 Partiel /
  * 2 Non vérifiable / 1 Contradictoire. Noms préfixés « EXEMPLE ».
+ * Règle : une pièce remise par l’entité ne suffit jamais au statut « Vérifié ».
  * 8 familles rendues (la 9ᵉ est une décision ouverte, D2).
  */
 export const sampleCopy = {
   title: "Exemple de dossier de preuve",
+  crumb: "Dossier exemple",
   fiction: "Entreprise fictive",
+  notice:
+    "Cette entreprise n’existe pas. Ce dossier illustre la forme et la méthode d’un dossier de preuve Antoka.",
+  reference: "Référence",
+  analyst: "Analyste",
+  reviewer: "Réviseur",
+  closed: "Clôture (fictive)",
 };
 export type SampleStatus =
   "verified" | "partial" | "unverifiable" | "contradictory";
@@ -83,8 +91,8 @@ export const sampleDossier = {
         {
           id: "statuts-a-jour",
           label: "Statuts à jour",
-          status: "verified",
-          reason: "Statuts et PV concordants",
+          status: "partial",
+          reason: "Statuts et PV concordants, dépôt au registre à confirmer",
           piece: "Statuts + procès-verbal",
           source: "Dossier remis par l'entité",
           date: "2026-11-11",
@@ -212,8 +220,8 @@ export const sampleDossier = {
         {
           id: "directeur-general",
           label: "Directeur général",
-          status: "verified",
-          reason: "Nomination confirmée",
+          status: "partial",
+          reason: "PV remis par l’entité, nomination à confirmer au registre",
           piece: "PV de nomination",
           source: "Dossier remis par l'entité",
           date: "2026-11-13",
@@ -233,8 +241,8 @@ export const sampleDossier = {
         {
           id: "etendue-pouvoirs",
           label: "Étendue des pouvoirs",
-          status: "verified",
-          reason: "Périmètre documenté",
+          status: "partial",
+          reason: "Périmètre décrit dans les statuts, sans source indépendante",
           piece: "Statuts",
           source: "Dossier remis par l'entité",
           date: "2026-11-13",
@@ -267,8 +275,8 @@ export const sampleDossier = {
         {
           id: "detention-directe",
           label: "Détention directe",
-          status: "verified",
-          reason: "Répartition cohérente",
+          status: "partial",
+          reason: "Répartition déclarée par l’entité, à confirmer",
           piece: "Registre des associés",
           source: "Dossier remis par l'entité",
           date: "2026-11-13",
@@ -390,10 +398,10 @@ export const sampleDossier = {
   ],
 } as const;
 
-/** Comptes attendus : 21 attributs, 13 / 5 / 2 / 1. */
+/** Comptes attendus : 21 attributs, 9 / 9 / 2 / 1. */
 export const sampleCounts = {
-  verified: 13,
-  partial: 5,
+  verified: 9,
+  partial: 9,
   unverifiable: 2,
   contradictory: 1,
   total: 21,

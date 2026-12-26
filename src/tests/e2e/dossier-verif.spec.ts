@@ -22,6 +22,31 @@ test("dossier exemple : bandeau, filtre et lien partageable", async ({
   ).toBeVisible();
 });
 
+test("dossier exemple : la preuve s’affiche près de la ligne choisie", async ({
+  page,
+}) => {
+  await page.goto("/evidence-operator/dossier-exemple");
+  await page.getByRole("button", { name: /Bénéficiaire effectif/ }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: /Bénéficiaire effectif/ }),
+  ).toBeInViewport();
+  await expect(page).toHaveURL(/attr=/);
+});
+
+test("dossier exemple : le sommaire ouvre la famille", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "desktop");
+  await page.goto("/evidence-operator/dossier-exemple");
+  await page
+    .getByRole("navigation", { name: "Familles du dossier" })
+    .getByRole("button", { name: /Pouvoirs/ })
+    .click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Étendue des pouvoirs" }),
+  ).toBeVisible();
+});
+
 test("vérifier : code authentique avec masque de saisie", async ({ page }) => {
   await page.goto("/verifier");
   const input = page.getByLabel("Code de vérification");

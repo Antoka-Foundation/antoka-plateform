@@ -1,5 +1,6 @@
-import { LEGAL_BANNER, type LegalDoc } from "@/content/fr/legal";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { LEGAL_BANNER, LEGAL_SUMMARY, type LegalDoc } from "@/content/fr/legal";
+import { PageBanner } from "@/components/layout/PageBanner";
+import s from "@/components/landing/editorial.module.css";
 
 function slug(heading: string) {
   return heading
@@ -10,63 +11,33 @@ function slug(heading: string) {
     .replace(/(^-|-$)/g, "");
 }
 
-/** Gabarit des pages légales : sommaire collant + bandeau « provisoire ». */
+/** Gabarit des pages légales : sommaire collant + mention « provisoire ». */
 export function LegalPageView({ doc }: { doc: LegalDoc }) {
   return (
-    <section className="bg-navy-900 pb-24 pt-16 lg:pt-24">
-      <div className="mx-auto w-full max-w-[1240px] px-5 md:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-[220px_1fr]">
-          <aside className="hidden lg:block">
-            <nav aria-label="Sommaire" className="sticky top-24">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-mist-500">
-                Sommaire
-              </p>
-              <ul className="mt-4 flex flex-col gap-2">
-                {doc.sections.map((section) => (
-                  <li key={section.heading}>
-                    <a
-                      href={`#${slug(section.heading)}`}
-                      className="text-sm text-mist-400 hover:text-gold-400"
-                    >
-                      {section.heading}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </aside>
-
-          <article className="max-w-[68ch]">
-            <Breadcrumbs items={[{ label: "Accueil", href: "/" }, { label: doc.title }]} />
-            <h1 className="text-[length:var(--text-display-md)] font-medium font-display text-mist-100">
-              {doc.title}
-            </h1>
-            <p className="mt-3 rounded-[var(--radius-sm)] border border-partial-dark/40 bg-partial-dark/10 px-3 py-2 font-mono text-xs text-partial-dark">
-              {LEGAL_BANNER}
-            </p>
-            <p className="mt-6 text-lg leading-relaxed text-mist-300">
-              {doc.intro}
-            </p>
-
-            <div className="mt-10 flex flex-col gap-10">
-              {doc.sections.map((section) => (
-                <section key={section.heading} id={slug(section.heading)}>
-                  <h2 className="font-sans text-xl font-semibold text-mist-100">
-                    {section.heading}
-                  </h2>
-                  <div className="mt-3 flex flex-col gap-3">
-                    {section.paragraphs.map((paragraph, i) => (
-                      <p key={i} className="leading-relaxed text-mist-400">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          </article>
+    <div className={s.page}>
+      <PageBanner crumb={doc.title} title={doc.title} lead={doc.intro} />
+      <div className={s.split}>
+        <div className={s.sticky}>
+          <p className={`${s.note} !mt-0`}>{LEGAL_BANNER}</p>
+          <nav aria-label={LEGAL_SUMMARY} className={`${s.index} mt-6`}>
+            {doc.sections.map((section) => (
+              <a key={section.heading} href={`#${slug(section.heading)}`}>
+                {section.heading}
+              </a>
+            ))}
+          </nav>
         </div>
+        <article className={s.groups}>
+          {doc.sections.map((section) => (
+            <section key={section.heading} id={slug(section.heading)}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+          ))}
+        </article>
       </div>
-    </section>
+    </div>
   );
 }

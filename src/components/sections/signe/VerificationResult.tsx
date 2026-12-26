@@ -14,32 +14,32 @@ export function VerificationResult({ result }: { result: VerifyResponse }) {
     authentic: {
       Icon: CheckCircle2,
       title: "Document authentique",
-      tone: "border-verified-dark/40 bg-verified-dark/10",
-      icon: "bg-verified-dark/20 text-verified-dark",
+      tone: "border-verified-light/50",
+      icon: "bg-verified-light/12 text-verified-light",
     },
     revoked: {
       Icon: ShieldX,
       title: "Document révoqué par son émetteur",
-      tone: "border-contradictory-dark/40 bg-contradictory-dark/10",
-      icon: "bg-contradictory-dark/20 text-contradictory-dark",
+      tone: "border-contradictory-light/50",
+      icon: "bg-contradictory-light/12 text-contradictory-light",
     },
     mismatch: {
       Icon: XCircle,
       title: "Ce fichier ne correspond pas à l'original scellé",
-      tone: "border-contradictory-dark/40 bg-contradictory-dark/10",
-      icon: "bg-contradictory-dark/20 text-contradictory-dark",
+      tone: "border-contradictory-light/50",
+      icon: "bg-contradictory-light/12 text-contradictory-light",
     },
     not_found: {
       Icon: SearchX,
       title: "Aucun document ne correspond à ce code",
-      tone: "border-navy-700 bg-navy-850",
-      icon: "bg-navy-700 text-mist-300",
+      tone: "border-line bg-white",
+      icon: "bg-brume text-ink-700",
     },
     unavailable: {
       Icon: Clock,
       title: "Vérification momentanément impossible",
-      tone: "border-partial-dark/40 bg-partial-dark/10",
-      icon: "bg-partial-dark/20 text-partial-dark",
+      tone: "border-partial-light/50",
+      icon: "bg-partial-light/12 text-partial-light",
     },
   }[result.state];
 
@@ -49,67 +49,67 @@ export function VerificationResult({ result }: { result: VerifyResponse }) {
     <div
       aria-live="polite"
       className={cn(
-        "rounded-[var(--radius-lg)] border p-6 text-mist-100",
+        "rounded-[var(--radius-lg)] border bg-white p-6 text-ink-900 md:p-10",
         config.tone,
       )}
     >
-      <p className="mb-3 text-sm font-semibold">{verification.demo}</p>
-      <div className="flex items-center gap-3">
+      <p className="!mt-0 mb-6 text-sm font-medium">{verification.demo}</p>
+      <div className="flex items-center gap-5">
         <span
           className={cn(
-            "flex size-12 items-center justify-center rounded-full",
+            "flex size-14 shrink-0 items-center justify-center rounded-full",
             config.icon,
           )}
         >
-          <Icon aria-hidden className="size-6" />
+          <Icon aria-hidden className="size-7" />
         </span>
-        <h2 className="text-lg font-semibold">{config.title}</h2>
+        <h2 className="!max-w-none !text-[1.75rem]">{config.title}</h2>
       </div>
 
       {result.state === "authentic" && (
-        <dl className="mt-5 grid gap-2 border-t border-navy-700/60 pt-4 text-sm sm:grid-cols-2">
+        <dl className="mt-5 grid gap-5 border-t border-line pt-6 sm:grid-cols-2">
           <div>
-            <dt className="text-mist-500">Type</dt>
+            <dt className="text-ink-600">Type</dt>
             <dd>{kindLabel[result.kind]}</dd>
           </div>
           <div>
-            <dt className="text-mist-500">Émetteur</dt>
+            <dt className="text-ink-600">Émetteur</dt>
             <dd>{result.issuer}</dd>
           </div>
           <div>
-            <dt className="text-mist-500">Scellé le</dt>
+            <dt className="text-ink-600">Scellé le</dt>
             <dd>{result.sealedAt}</dd>
           </div>
           <div>
-            <dt className="text-mist-500">Statut</dt>
+            <dt className="text-ink-600">Statut</dt>
             <dd>Non révoqué</dd>
           </div>
           {result.signers && result.signers.length > 0 && (
             <div className="sm:col-span-2">
-              <dt className="text-mist-500">Signataires</dt>
+              <dt className="text-ink-600">Signataires</dt>
               <dd>{result.signers.join(", ")}</dd>
             </div>
           )}
           <div className="sm:col-span-2">
-            <dt className="text-mist-500">Empreinte</dt>
-            <dd className="font-mono text-xs text-mist-300">{result.digest}</dd>
+            <dt className="text-ink-600">Empreinte</dt>
+            <dd className="font-mono text-xs text-ink-700">{result.digest}</dd>
           </div>
         </dl>
       )}
 
       {result.state === "revoked" && (
-        <dl className="mt-5 grid gap-2 border-t border-navy-700/60 pt-4 text-sm">
+        <dl className="mt-5 grid gap-5 border-t border-line pt-6">
           <div>
-            <dt className="text-mist-500">Émetteur</dt>
+            <dt className="text-ink-600">Émetteur</dt>
             <dd>{result.issuer}</dd>
           </div>
           <div>
-            <dt className="text-mist-500">Révoqué le</dt>
+            <dt className="text-ink-600">Révoqué le</dt>
             <dd>{result.revokedAt}</dd>
           </div>
           {result.publicReason && (
             <div>
-              <dt className="text-mist-500">Motif</dt>
+              <dt className="text-ink-600">Motif</dt>
               <dd>{result.publicReason}</dd>
             </div>
           )}
@@ -123,18 +123,18 @@ export function VerificationResult({ result }: { result: VerifyResponse }) {
         <p className="mt-4">{verification.revoked}</p>
       )}
       {result.state === "mismatch" && (
-        <p className="mt-3 text-sm text-mist-300">
+        <p className="mt-3 text-sm text-ink-700">
           Le document a pu être modifié après sa signature. Demandez
           l&apos;original à son émetteur.
         </p>
       )}
 
       {result.state === "not_found" && (
-        <p className="mt-3 text-sm text-mist-300">{verification.unknown}</p>
+        <p className="mt-3 text-sm text-ink-700">{verification.unknown}</p>
       )}
 
       {result.state === "unavailable" && (
-        <p className="mt-3 text-sm text-mist-300">{verification.failure}</p>
+        <p className="mt-3 text-sm text-ink-700">{verification.failure}</p>
       )}
     </div>
   );

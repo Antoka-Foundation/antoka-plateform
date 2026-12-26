@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Check, CircleDashed, Contrast, ArrowLeftRight } from "lucide-react";
+import { statusLabel } from "@/content/fr/statuses";
 import { cn } from "@/lib/utils";
 
 export type EvidenceStatus =
@@ -20,26 +21,26 @@ const config: Record<
   }
 > = {
   verified: {
-    label: "Vérifié",
+    label: statusLabel.verified,
     Icon: Check,
     dark: "border-verified-dark/30 bg-verified-dark/12 text-verified-dark",
     light: "border-verified-light/30 bg-verified-light/10 text-verified-light",
   },
   partial: {
-    label: "Partiel",
+    label: statusLabel.partial,
     Icon: Contrast,
     dark: "border-partial-dark/30 bg-partial-dark/12 text-partial-dark",
     light: "border-partial-light/30 bg-partial-light/10 text-partial-light",
   },
   unverifiable: {
-    label: "Non vérifiable",
+    label: statusLabel.unverifiable,
     Icon: CircleDashed,
     dark: "border-unverifiable-dark/30 bg-unverifiable-dark/12 text-unverifiable-dark",
     light:
       "border-unverifiable-light/30 bg-unverifiable-light/10 text-unverifiable-light",
   },
   contradictory: {
-    label: "Contradictoire",
+    label: statusLabel.contradictory,
     Icon: ArrowLeftRight,
     dark: "border-contradictory-dark/30 bg-contradictory-dark/12 text-contradictory-dark",
     light:
@@ -80,7 +81,7 @@ export function StatusPill({
     <span
       aria-label={`Statut : ${c.label}`}
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 rounded-[var(--radius-sm)] border px-2 font-sans text-[13px] font-medium",
+        "inline-flex h-7 shrink-0 items-center whitespace-nowrap gap-1.5 rounded-[var(--radius-sm)] border px-2 font-sans text-[13px] font-medium",
         tone === "night" ? c.dark : c.light,
         className,
       )}

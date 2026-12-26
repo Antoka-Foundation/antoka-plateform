@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import {
   submitContact,
   type ContactState,
@@ -57,7 +57,8 @@ export function ContactForm({
   const fixed = code === "B" || code === "C";
   if (state.status === "success")
     return (
-      <div ref={receipt} tabIndex={-1} role="status">
+      <div ref={receipt} tabIndex={-1} role="status" className={s.receipt}>
+        <CircleCheck aria-hidden />
         <h3>{c.success}</h3>
         <p>
           {c.reference} <strong>{state.reference}</strong>

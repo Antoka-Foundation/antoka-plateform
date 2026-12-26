@@ -8,6 +8,7 @@ export const trustMeta = {
 
 export const trustHero = {
   eyebrow: "NOTRE MÉTHODE",
+  crumb: "Nos principes",
   statuses: "Les quatre statuts d’un constat",
   title: "Comment Antoka établit un constat",
   lead: "Vendre de la preuve oblige à une exigence particulière : être soi-même vérifiable. Voici les règles que nous appliquons à nos deux produits, et la manière dont nous protégeons ce que vous nous confiez.",

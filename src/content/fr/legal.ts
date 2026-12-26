@@ -3,6 +3,8 @@
 export const LEGAL_BANNER =
   "Version provisoire — en cours de validation juridique.";
 
+export const LEGAL_SUMMARY = "Sommaire";
+
 export type LegalDoc = {
   title: string;
   intro: string;

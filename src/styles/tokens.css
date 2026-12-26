@@ -1,35 +1,39 @@
 /* ==========================================================================
-   Antoka — Design tokens « Sceau & Registre »
-   Source : base/antoka-site-refonte/03_DESIGN_SYSTEM.md §9
+   Antoka — Design tokens « Le fil de la preuve »
+   Palette et typographie : Brand Book V4. Voir docs/10_BRANDING_UX_UI.md
    ========================================================================== */
 
 @theme {
-  /* Couleurs de marque — nuit */
-  --color-navy-950: #050b18;
+  /* Couleurs de marque — nuit (Brand Book V4 : Nuit = 900) */
+  --color-navy-950: #070f1c;
   --color-navy-900: #0b1627;
-  --color-navy-850: #0e1a33;
-  --color-navy-800: #111e38;
-  --color-navy-700: #1a2a4a;
-  --color-navy-600: #2a3b5e;
+  --color-navy-850: #101d32;
+  --color-navy-800: #15243c;
+  --color-navy-700: #22334e;
+  --color-navy-600: #35486a;
 
-  /* Couleurs de marque — or */
-  --color-gold-300: #ead1a4;
-  --color-gold-400: #dcba7f;
+  /* Couleurs de marque — or (Or = 500, Bronze = 700) */
+  --color-gold-300: #f0dcb4;
+  --color-gold-400: #e6cb98;
   --color-gold-500: #dcba7f;
   --color-gold-600: #cfab6c;
-  --color-gold-700: #8a6414;
-  --color-gold-800: #6b4c0e;
+  --color-gold-700: #785721;
+  --color-gold-800: #5c4117;
+  --color-bronze: #785721;
 
-  /* Neutres — papier & encre */
-  --color-ivory-50: #f7f5ef;
-  --color-ivory-100: #f6f1e7;
+  /* Neutres — brume, papier et encre */
+  --color-brume: #eef4f8;
+  --color-line: #d5dfe8;
+  --color-ivory-50: #fdfcf9;
+  --color-ivory-100: #f8f5ee;
   --color-ivory-200: #ece4d3;
   --color-ink-900: #0b1627;
-  --color-ink-600: #5b6780;
-  --color-mist-100: #f7f5ef;
-  --color-mist-300: #c9d1de;
-  --color-mist-400: #a8b3c7;
-  --color-mist-500: #94a0b8;
+  --color-ink-700: #33425a;
+  --color-ink-600: #50607a;
+  --color-mist-100: #f4f7fa;
+  --color-mist-300: #ccd6e2;
+  --color-mist-400: #a9b6c8;
+  --color-mist-500: #94a3b8;
 
   /* Statuts de preuve */
   --color-verified-dark: #4fbf87;
@@ -42,7 +46,7 @@
   --color-contradictory-light: #b3402e;
 
   /* Typographie (variables injectées par next/font) */
-  --font-display: "Sora", var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-serif-display), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
   /* Échelle fluide — resserrée (titres plus mesurés, plus premium) */
@@ -52,12 +56,12 @@
   --text-display-sm: clamp(1.25rem, 1.18rem + 0.4vw, 1.625rem); /* 20 → 26 */
   --text-body-lg: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem); /* 17 → 19 */
 
-  /* Rayons */
-  --radius-paper: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* Rayons : angles nets, repris des blocs du symbole */
+  --radius-paper: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
 
   /* Ombres */
   --shadow-paper:
@@ -65,8 +69,6 @@
     0 40px 80px -40px rgb(5 11 24 / 0.6);
   --shadow-card:
     inset 0 1px 0 rgb(255 255 255 / 0.03), 0 20px 40px -24px rgb(0 0 0 / 0.6);
-  --shadow-seal:
-    0 0 0 1px rgb(220 186 126 / 0.35), 0 0 32px rgb(220 186 126 / 0.18);
 
   /* Mouvement */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -97,40 +99,30 @@
   --color-ring: var(--ring);
 }
 
-/* Pont shadcn / Base UI → palette Antoka (thème sombre par défaut) */
+/* Pont shadcn / Base UI → palette Antoka. La lecture se fait sur fond clair. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --background: var(--color-navy-900);
-  --foreground: var(--color-mist-300);
-  --card: var(--color-navy-850);
-  --card-foreground: var(--color-mist-100);
-  --popover: var(--color-navy-850);
-  --popover-foreground: var(--color-mist-100);
-  --primary: var(--color-gold-500);
-  --primary-foreground: var(--color-navy-900);
-  --secondary: var(--color-navy-700);
-  --secondary-foreground: var(--color-mist-100);
-  --muted: var(--color-navy-800);
-  --muted-foreground: var(--color-mist-400);
-  --accent: var(--color-navy-700);
-  --accent-foreground: var(--color-gold-400);
+  --background: #ffffff;
+  --foreground: var(--color-ink-700);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-ink-900);
+  --primary: var(--color-navy-900);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-brume);
+  --secondary-foreground: var(--color-ink-900);
+  --muted: var(--color-brume);
+  --muted-foreground: var(--color-ink-600);
+  --accent: var(--color-brume);
+  --accent-foreground: var(--color-bronze);
   --destructive: var(--color-contradictory-light);
-  --destructive-foreground: var(--color-ivory-50);
-  --border: var(--color-navy-700);
-  --input: var(--color-navy-700);
-  --ring: var(--color-gold-400);
-  --radius: 0.625rem;
-}
-
-html {
-  background: var(--color-navy-900);
-  color: var(--color-mist-300);
-}
-
-::selection {
-  background: rgb(220 186 126 / 0.3);
-  color: var(--color-ivory-50);
+  --destructive-foreground: #ffffff;
+  --border: var(--color-line);
+  --input: #7b8a9e;
+  --ring: var(--color-bronze);
+  --radius: 0.25rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

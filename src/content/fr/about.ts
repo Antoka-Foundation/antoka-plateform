@@ -6,6 +6,8 @@ export const aboutMeta = {
     "Antoka est née à Antananarivo d'un constat simple : on demande trop souvent de croire sur parole. Notre histoire, notre manière de travailler, notre équipe.",
 };
 
+export const aboutCrumb = "À propos";
+
 export const aboutHero = {
   eyebrow: "À PROPOS",
   title: "*Antoka* : la certitude, en malgache.",

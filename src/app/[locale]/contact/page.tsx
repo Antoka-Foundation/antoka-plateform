@@ -2,6 +2,8 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { contactCopy as c, generalNeeds } from "@/content/fr/contact";
 import { buildMetadata } from "@/lib/seo";
 import { home } from "@/content/fr/home";
+import { offerCopy } from "@/content/fr/offers";
+import { PageBanner } from "@/components/layout/PageBanner";
 import s from "@/components/landing/editorial.module.css";
 export const metadata = buildMetadata({
   title: c.heading,
@@ -26,12 +28,18 @@ export default async function Page({
             : "";
   return (
     <div className={s.page}>
+      <PageBanner crumb={c.heading} title={c.heading} lead={home.next} />
       <div className={s.mist}>
         <section className={s.split}>
-          <div>
-            <p className={s.kicker}>{c.heading}</p>
-            <h1>{c.title}</h1>
-            <p>{home.next}</p>
+          <div className={`${s.sticky} ${s.after}`}>
+            <h2>{offerCopy.steps}</h2>
+            <ol className={`${s.thread} ${s.compact} mt-8`}>
+              {offerCopy.evidenceSteps.map((step) => (
+                <li key={step}>
+                  <p>{step}</p>
+                </li>
+              ))}
+            </ol>
           </div>
           <ContactForm key={initial} code="contact" initial={initial} />
         </section>

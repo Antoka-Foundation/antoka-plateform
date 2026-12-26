@@ -121,7 +121,7 @@ export const offerCopy = {
     ],
     [
       "Une absence de résultat exclut-elle un risque ?",
-      "Non. Faute de source suffisante, le point reste indéterminé.",
+      "Non. Faute de source suffisante, le point reste non vérifiable.",
     ],
     [
       "Dois-je joindre des pièces ?",

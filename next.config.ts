@@ -39,7 +39,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["three"],
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
