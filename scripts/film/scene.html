@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8" />
+<title>De la pièce au constat</title>
+<style>
+  @font-face { font-family: Display; src: url(/src/fonts/source-serif-display.woff2); font-weight: 400 600; }
+  @font-face { font-family: Geist; src: url(/src/fonts/geist-latin.woff2); font-weight: 400 700; }
+  @font-face { font-family: Mono; src: url(/src/fonts/geist-mono-latin.woff2); font-weight: 400 600; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1280px; height: 720px; overflow: hidden; background: #0b1627; color: #fff; font: 400 27px/1.45 Geist; font-feature-settings: "liga", "kern"; }
+  #weave { position: absolute; inset: 0 -230px 0 auto; width: 1060px; background: url(/public/brand/tressage.svg) right top / cover no-repeat; mask-image: linear-gradient(90deg, transparent 6%, #000 58%); }
+  #world { position: absolute; top: 0; left: 0; height: 720px; width: 8960px; }
+  .station { position: absolute; top: 0; width: 1280px; height: 720px; }
+  .say { position: absolute; left: 88px; width: 530px; }
+  .kicker { display: flex; align-items: center; gap: 14px; font-weight: 520; font-size: 25px; color: #dcba7f; margin-bottom: 20px; }
+  .kicker::before { content: ""; width: 20px; height: 20px; background: linear-gradient(currentColor 0 0) 0 100% / 11px 6px, linear-gradient(currentColor 0 0) 7px 6px / 6px 7px, linear-gradient(currentColor 0 0) 100% 0 / 6px 6px; background-repeat: no-repeat; }
+  h1, h2 { font: 430 54px/1.1 Display; letter-spacing: -0.018em; text-wrap: balance; }
+  h1 { font-size: 86px; line-height: 1.02; }
+  .say p { margin-top: 24px; font-size: 27px; color: #ccd6e2; text-wrap: pretty; }
+  .paper { position: absolute; left: 700px; top: 96px; width: 492px; height: 528px; padding: 36px 38px; color: #0b1627; background: #fdfcf9; border-radius: 3px; box-shadow: 0 60px 90px -40px rgb(0 0 0 / 0.75); }
+  .paper h3 { font: 500 38px/1.15 Display; padding-bottom: 18px; border-bottom: 1px solid #0b1627; }
+  .paper p { font: 400 26px/1.45 Display; color: #33425a; white-space: pre-line; }
+  .paper .before { position: absolute; left: 38px; right: 38px; bottom: 294px; }
+  .paper mark { position: absolute; left: 30px; padding: 0 10px 0 8px; top: 241px; height: 46px; font: 560 26px/46px Display; color: #0b1627; background: linear-gradient(#ecd4a4 0 0) 0 0 / 0 100% no-repeat; white-space: nowrap; }
+  .paper .after { position: absolute; left: 38px; right: 38px; top: 308px; }
+  .paper .ref { position: absolute; left: 38px; right: 38px; bottom: 30px; padding-top: 16px; font: 450 21px/1.4 Mono; letter-spacing: -0.02em; color: #50607a; border-top: 1px solid #e2d9c6; }
+  .card { position: absolute; left: 700px; top: 156px; width: 492px; padding: 40px; background: #101d32; border: 1.5px solid #cfab6c; border-radius: 4px; box-shadow: 0 60px 90px -40px rgb(0 0 0 / 0.75); }
+  .card .attr { color: #ccd6e2; font-size: 26px; }
+  .card strong { display: flex; align-items: center; gap: 18px; margin-top: 8px; font: 560 56px/1.2 Geist; letter-spacing: -0.02em; }
+  .card dl { margin-top: 30px; border-top: 1px solid rgb(220 186 127 / 0.3); }
+  .card dl div { display: grid; grid-template-columns: 104px 1fr; padding-top: 18px; font-size: 26px; line-height: 1.35; }
+  .card dt { color: #a9b6c8; }
+  .person { position: absolute; left: 748px; }
+  .person small { display: block; font-size: 27px; color: #ccd6e2; }
+  .person b { display: block; font: 430 78px/1.12 Display; letter-spacing: -0.01em; }
+  .sheet { position: absolute; left: 700px; top: 88px; width: 492px; height: 592px; padding: 26px 30px; color: #0b1627; background: #fdfcf9; border-radius: 3px; box-shadow: 0 60px 90px -40px rgb(0 0 0 / 0.75); }
+  .sheet header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; font: 450 17px/1 Mono; color: #50607a; border-bottom: 1px solid #0b1627; }
+  .sheet header img { height: 20px; }
+  .row { display: flex; align-items: center; justify-content: space-between; height: 24.4px; font-size: 15.5px; font-weight: 450; color: #33425a; border-bottom: 1px solid #ece4d3; }
+  .row span { display: flex; align-items: center; gap: 7px; font-weight: 540; }
+  .lens { position: absolute; left: 672px; width: 548px; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; color: #0b1627; background: #fff; border-left: 6px solid #dcba7f; border-radius: 3px; font-size: 29px; font-weight: 560; box-shadow: 0 24px 50px -14px rgb(11 22 39 / 0.55); }
+  .lens span { display: flex; align-items: center; gap: 10px; color: #17653f; }
+  .tally { position: absolute; left: 88px; display: grid; grid-template-columns: auto auto; gap: 14px 34px; }
+  .tally div { display: flex; align-items: center; gap: 12px; font-size: 25px; line-height: 1; color: #ccd6e2; }
+  .tally b { min-width: 16px; font-weight: 560; color: #fff; }
+  #thread { position: absolute; inset: 0; width: 8960px; height: 720px; fill: none; stroke: #dcba7f; stroke-width: 3; }
+  .node { position: absolute; width: 21px; height: 21px; margin: -10.5px; background: #dcba7f; }
+  #tag { position: absolute; top: 40px; right: 88px; font: 450 21px/1 Mono; letter-spacing: -0.02em; color: #a9b6c8; }
+  #mark { position: absolute; top: 34px; left: 88px; height: 32px; }
+  .url { font: 500 34px/1 Geist; color: #dcba7f; }
+</style>
+<body>
+  <div id="weave"></div>
+  <div id="world"><svg id="thread"><path /></svg></div>
+  <img id="mark" src="/public/brand/antoka-lockup-horizontal.svg" alt="" />
+  <div id="tag"></div>
+  <script>
+    const W = 1280;
+    // Début de chaque plan, en secondes. Le dernier nombre est la durée totale.
+    const T = [0, 3.4, 8.5, 13.4, 18.3, 23, 28.4, 32];
+    const PAN = 1.45;
+    const clamp = (x) => Math.min(1, Math.max(0, x));
+    const seg = (t, a, d) => clamp((t - a) / d);
+    const out = (x) => 1 - (1 - x) ** 4;
+    const inOut = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+    const icon = {
+      verified: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      partial: '<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/>',
+      unverifiable: '<circle cx="12" cy="12" r="10" stroke-dasharray="5.2 2.65"/>',
+      contradictory: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+    };
+    const svg = (key, size, color) =>
+      `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon[key]}</svg>`;
+    const light = { verified: "#17653f", partial: "#8f5a0b", unverifiable: "#5b6780", contradictory: "#b3402e" };
+    const dark = { verified: "#4fbf87", partial: "#e8a33d", unverifiable: "#94a0b8", contradictory: "#e26d5a" };
+    const world = document.getElementById("world");
+    const path = document.querySelector("#thread path");
+    const moves = [];
+    const add = (i, html) => {
+      const el = document.createElement("section");
+      el.className = "station";
+      el.style.left = i * W + "px";
+      el.innerHTML = html;
+      world.append(el);
+      return el;
+    };
+    // Les documents glissent sans fondu : le papier reste blanc pendant le panoramique.
+    const slide = (i, el, dy = 70) =>
+      moves.push((t) => { el.style.translate = `0 ${(1 - out(seg(t, T[i] + 0.15, 1.2))) * dy}px`; });
+    // Apparition simple, à `at` secondes du début du plan.
+    const show = (i, el, at, dy = 18, d = 0.7) =>
+      moves.push((t) => {
+        const x = out(seg(t, T[i] + at, d));
+        el.style.opacity = x;
+        el.style.translate = `0 ${(1 - x) * dy}px`;
+      });
+
+    window.init = async ({ film, line, rows, labels, tally, date }) => {
+      document.getElementById("tag").textContent = film.label;
+      const say = ({ kicker, title, text }) =>
+        `<div class="say"><div class="kicker">${kicker}</div><h2>${title}</h2><p>${text}</p></div>`;
+
+      const s0 = add(0, `<div class="say" style="width:760px"><h1>${film.title}</h1><p style="max-width:600px;font-size:31px">${film.lead}</p></div>`);
+      show(0, s0.querySelector("h1"), 0.15, 26, 0.9);
+      show(0, s0.querySelector("p"), 0.6, 18, 0.9);
+
+      const papers = [1, 2].map((i) => {
+        const p = film.pieces[i - 1];
+        const el = add(i, `${say(film.scenes[i - 1])}<div class="paper"><h3>${p.title}</h3><p class="before">${p.before}</p><mark>${p.mention}</mark><p class="after">${p.after}</p><div class="ref">${p.ref}</div></div>`);
+        slide(i, el.querySelector(".paper"));
+        const mark = el.querySelector("mark");
+        moves.push((t) => { mark.style.backgroundSize = inOut(seg(t, T[i] + 1.75, 0.7)) * 100 + "% 100%"; });
+        return el;
+      });
+
+      const s3 = add(3, `${say(film.scenes[2])}<div class="card"><div class="attr">${line.label}</div><strong>${svg(line.status, 54, dark[line.status])}${labels[line.status]}</strong><dl><div><dt>${film.fields[0]}</dt><dd>${line.reason}</dd></div><div><dt>${film.fields[1]}</dt><dd>${date}</dd></div><div><dt>${film.fields[2]}</dt><dd>${line.rule}</dd></div></dl></div>`);
+      slide(3, s3.querySelector(".card"));
+      show(3, s3.querySelector(".card strong"), 1.7, 14);
+      s3.querySelectorAll(".card dl div").forEach((el, k) => show(3, el, 2.15 + k * 0.18, 12));
+
+      const s4 = add(4, `${say(film.scenes[3])}${[line.analyst, line.reviewer].map((id, k) => `<div class="person" style="top:${196 + k * 208}px"><small>${film.people[k]}</small><b>${id}</b></div>`).join("")}`);
+      s4.querySelectorAll(".person").forEach((el, k) => show(4, el, 1.35 + k * 1.05, 14));
+
+      const s5 = add(5, `${say(film.scenes[4])}<div class="tally">${tally.map(([key, n]) => `<div>${svg(key, 28, dark[key])}${labels[key]}<b>${n}</b></div>`).join("")}</div><div class="sheet"><header><img src="/public/brand/antoka-marine.svg" alt=""/>${film.label}</header>${rows.map(([label, key]) => `<div class="row">${label}<span style="color:${light[key]}">${svg(key, 15, light[key])}${labels[key]}</span></div>`).join("")}</div><div class="lens">${line.label}<span>${svg(line.status, 30, light[line.status])}${labels[line.status]}</span></div>`);
+      slide(5, s5.querySelector(".sheet"));
+      s5.querySelectorAll(".row").forEach((el, k) => show(5, el, 0.9 + k * 0.045, 0, 0.4));
+      const lens = s5.querySelector(".lens");
+      lens.style.top = 88 + 26 + 35 + rows.findIndex(([l]) => l === line.label) * 24.4 + 12.2 - 38 + "px";
+      show(5, lens, 1.95, 10, 0.6);
+      s5.querySelectorAll(".tally div").forEach((el, k) => show(5, el, 2.6 + k * 0.14, 10));
+
+      const s6 = add(6, `<div class="say" style="width:760px"><h1>${film.end}</h1><p class="url" style="margin-top:44px;color:#dcba7f">antoka.mg</p></div>`);
+      show(6, s6.querySelector("h1"), 0.5, 26, 0.9);
+      show(6, s6.querySelector("p"), 1, 18, 0.9);
+
+      // Légendes : centrées à gauche, une fois les polices chargées.
+      await document.fonts.ready;
+      await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
+      document.querySelectorAll(".say").forEach((el) => { el.style.top = 330 - el.offsetHeight / 2 + "px"; });
+      s5.querySelector(".tally").style.top = 330 + s5.querySelector(".say").offsetHeight / 2 + 34 + "px";
+      [s0.firstElementChild, s6.firstElementChild].forEach((el) => { el.style.top = 350 - el.offsetHeight / 2 + "px"; });
+      for (const [i, el] of [[1, papers[0]], [2, papers[1]], [3, s3], [4, s4], [5, s5]]) {
+        const [k, h, p] = el.querySelector(".say").children;
+        show(i, k, 0.4); show(i, h, 0.5, 22, 0.8); show(i, p, 0.95);
+      }
+
+      // Le fil : longe le bas du cadre, monte vers la preuve, en repart.
+      const low = 640;
+      const at = (i, x) => i * W + x;
+      const pts = [[at(0, 88), low]];
+      const stops = [[0.7, 0]];
+      let len = 0;
+      const go = (...list) => { for (const [x, y] of list) { const [a, b] = pts.at(-1); len += Math.abs(x - a) + Math.abs(y - b); pts.push([x, y]); } };
+      const stop = (time) => stops.push([time, len]);
+      const nodes = [];
+      const node = (time, x, y) => nodes.push([time, x, y]);
+      go([at(0, 760), low]); stop(T[1] - 0.5);
+      go([at(1, 656), low], [at(1, 656), 360], [at(1, 700), 360]); stop(T[1] + 1.75);
+      node(T[1] + 1.7, at(1, 700), 360);
+      go([at(1, 1192), 360]); stop(T[1] + 2.45);
+      go([at(1, 1236), 360], [at(1, 1236), low]); stop(T[2] - 0.35);
+      go([at(2, 656), low], [at(2, 656), 360], [at(2, 700), 360]); stop(T[2] + 1.75);
+      node(T[2] + 1.7, at(2, 700), 360);
+      go([at(2, 1192), 360]); stop(T[2] + 2.45);
+      go([at(2, 1236), 360], [at(2, 1236), low]); stop(T[3] - 0.35);
+      const cy = 156 + s3.querySelector(".card").offsetHeight / 2;
+      go([at(3, 656), low], [at(3, 656), cy], [at(3, 700), cy]); stop(T[3] + 1.65);
+      node(T[3] + 1.6, at(3, 700), cy);
+      go([at(3, 1192), cy]); stop(T[3] + 1.9);
+      go([at(3, 1236), cy], [at(3, 1236), low]); stop(T[4] - 0.35);
+      go([at(4, 656), low], [at(4, 656), 252], [at(4, 700), 252]); stop(T[4] + 1.35);
+      node(T[4] + 1.3, at(4, 700), 252);
+      go([at(4, 700), 460]); stop(T[4] + 2.4);
+      node(T[4] + 2.35, at(4, 700), 460);
+      go([at(4, 700), low], [at(4, 1236), low]); stop(T[5] - 0.35);
+      const ly = parseFloat(lens.style.top) + 38;
+      go([at(5, 640), low], [at(5, 640), ly], [at(5, 672), ly]); stop(T[5] + 1.95);
+      go([at(5, 1236), ly], [at(5, 1236), low]); stop(T[6] - 0.35);
+      go([at(6, 640), low]); stop(T[6] + 1.7);
+      path.setAttribute("d", "M" + pts.map((p) => p.join(" ")).join("L"));
+      path.style.strokeDasharray = len + " " + len;
+      moves.push((t) => {
+        let k = stops.findIndex(([time]) => time > t);
+        let drawn;
+        if (k === 0) drawn = 0;
+        else if (k < 0) drawn = len;
+        else { const [t0, a] = stops[k - 1]; const [t1, b] = stops[k]; drawn = a + (b - a) * inOut(clamp((t - t0) / (t1 - t0))); }
+        path.style.strokeDashoffset = len - drawn;
+      });
+      for (const [time, x, y] of nodes) {
+        const el = document.createElement("div");
+        el.className = "node"; el.style.left = x + "px"; el.style.top = y + "px"; world.append(el);
+        moves.push((t) => { el.style.scale = out(seg(t, time, 0.35)); });
+      }
+      const weave = document.getElementById("weave");
+      const chrome = [document.getElementById("mark"), document.getElementById("tag")];
+      moves.push((t) => {
+        let cam = 0;
+        for (let i = 1; i < T.length - 1; i++) cam += W * inOut(seg(t, T[i] - 0.2, PAN));
+        world.style.translate = -cam + "px 0";
+        const edge = Math.min(cam, 6 * W - cam) / W;
+        weave.style.translate = (cam < 3 * W ? -0.45 : 0.45) * Math.min(edge, 1) * W + "px 0";
+        weave.style.opacity = 1 - 0.84 * clamp(edge);
+        const x = seg(t, T[1] + 0.2, 0.6) * (1 - seg(t, T[6], 0.5));
+        chrome[1].style.opacity = x;
+        chrome[0].style.opacity = out(seg(t, 0, 0.6));
+      });
+      window.seek(0);
+      return T.at(-1);
+    };
+    // Affiche : le tressage seul, le titre est écrit par la page.
+    window.poster = () => {
+      window.seek(2.6);
+      world.style.display = "none";
+    };
+    window.seek = (t) => moves.forEach((move) => move(t));
+  </script>
+</body>
+</html>

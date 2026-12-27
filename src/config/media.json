@@ -1,0 +1,44 @@
+{
+  "/photos/antananarivo-lac-anosy.webp": {
+    "id": "antananarivo-lac-anosy-ccb6fae3",
+    "width": 2400,
+    "height": 1012,
+    "widths": [
+      640,
+      1080,
+      1440,
+      1920,
+      2400
+    ]
+  },
+  "/founders/tomefy.webp": {
+    "id": "tomefy-99fdb88e",
+    "width": 1000,
+    "height": 1000,
+    "widths": [
+      240,
+      480,
+      960
+    ]
+  },
+  "/founders/CTO.png": {
+    "id": "cto-f9ce0784",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      240,
+      480,
+      960
+    ]
+  },
+  "/founders/CTE.png": {
+    "id": "cte-27bd4167",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      240,
+      480,
+      960
+    ]
+  }
+}

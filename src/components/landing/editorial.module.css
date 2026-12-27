@@ -10,7 +10,7 @@
   --accent: var(--color-bronze);
   --surface: #fff;
   --gut: clamp(1.25rem, 4vw, 3rem);
-  --space: clamp(4rem, 8.2vw, 7.5rem);
+  --space: clamp(3.25rem, 7vw, 6.5rem);
   --content: min(calc(100% - 2 * var(--gut)), 1216px);
   color: var(--fg);
   background: var(--surface);
@@ -140,15 +140,14 @@
   content: "";
   position: absolute;
   inset: 0 0 0 auto;
-  width: min(70%, 900px);
+  width: min(80%, 980px);
   z-index: -1;
-  background: url("/brand/tressage.svg") right -40px top -30px / 620px auto
-    no-repeat;
-  opacity: 0.4;
+  background: url("/brand/tressage.svg") right top / cover no-repeat;
+  opacity: 0.8;
   mask-image: radial-gradient(
-    ellipse 90% 90% at 100% 0,
-    #000 10%,
-    transparent 78%
+    ellipse 88% 105% at 100% 0,
+    #000 12%,
+    transparent 82%
   );
 }
 
@@ -187,8 +186,7 @@
   background: var(--color-gold-300);
 }
 .textLink,
-.secondary,
-.explore {
+.secondary {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -201,15 +199,13 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
 }
-.textLink svg,
-.explore svg {
+.textLink svg {
   width: 1.1rem;
   height: 1.1rem;
   color: var(--accent);
 }
 .textLink:hover,
-.secondary:hover,
-.explore:hover {
+.secondary:hover {
   text-decoration-thickness: 2px;
 }
 .secondary {
@@ -284,23 +280,105 @@
   border-color: var(--color-gold-300);
 }
 
-/* Règles de travail, visibles sans défiler */
+.page .reassurance {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  font-size: 0.95rem;
+}
+.reassurance::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Une photo remplit toujours son cadre. */
+.skyline img,
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La nuit du premier écran devient le ciel d’Antananarivo. */
+.intro:has(.skyline)::before {
+  content: none;
+}
+.skyline {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: clamp(24rem, 44vw, 45rem);
+}
+/* Écrans larges : garder le ciel, pour que le texte ne touche pas les toits. */
+.skyline img {
+  object-position: 50% 15%;
+  mask-image: linear-gradient(transparent 4%, #000 52%);
+}
+.skyline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    var(--color-navy-900) 5%,
+    rgb(11 22 39 / 0.78) 20%,
+    transparent 44%
+  );
+}
+.skyline figcaption {
+  position: absolute;
+  z-index: 1;
+  right: calc((100% - var(--content)) / 2);
+  bottom: 8.25rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-mist-300);
+}
+.skyline a {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.skyline a:hover {
+  color: #fff;
+}
+
+/* Règles de travail, posées au pied de la ville */
 .principles {
   width: var(--content);
-  margin-inline: auto;
+  margin: clamp(8rem, 12vw, 12rem) auto 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--rule);
 }
-.principles li {
+.principles a {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 100%;
   padding: 1.5rem 1.5rem 1.75rem;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
   text-wrap: balance;
 }
-.principles li:first-child {
+.principles li:first-child a {
   padding-left: 0;
+}
+.principles svg {
+  margin-top: 0.15rem;
+  color: var(--accent);
+}
+.principles a:hover {
+  color: var(--color-gold-400);
 }
 .principles li + li {
   border-left: 1px solid var(--rule);
@@ -595,7 +673,16 @@
   color: var(--accent);
 }
 .compact > li {
-  padding-bottom: 1.6rem;
+  padding: 0 0 1.6rem 2.4rem;
+}
+/* Le film et, à côté, ce qui se passe après un premier message */
+.reel {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.sticky figure {
+  margin-top: 2rem;
 }
 .compact p {
   margin: 0;
@@ -645,6 +732,26 @@
   font-size: 0.98rem;
   color: var(--fg-2);
 }
+.dossierFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.75rem;
+}
+.dossierFoot > * {
+  margin-top: 0;
+}
+.legend {
+  margin-top: clamp(3rem, 5.5vw, 5rem);
+}
+.legend h3 {
+  font-size: 1.2rem;
+}
+.legend .statuses {
+  margin-top: 1.25rem;
+}
 .statuses [data-status="verified"] svg {
   color: var(--color-verified-light);
 }
@@ -658,43 +765,25 @@
   color: var(--color-unverifiable-light);
 }
 
-/* --- Antananarivo ------------------------------------------------------- */
-.context figure {
-  position: absolute;
-  inset: 0 0 0 26%;
-  z-index: -1;
-}
-.context img {
-  object-fit: cover;
-  object-position: 72% 50%;
-}
-.context figure::after {
-  content: "";
-  position: absolute;
+/* --- Antananarivo, page /methode ---------------------------------------- */
+.context .skyline {
   inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      var(--color-navy-900) 0,
-      rgb(11 22 39 / 0.86) 26%,
-      rgb(11 22 39 / 0.1) 62%
-    ),
-    linear-gradient(0deg, rgb(11 22 39 / 0.55), transparent 32%);
+  height: auto;
 }
-.place {
-  position: absolute;
-  right: var(--gut);
+.context .skyline img {
+  mask-image: none;
+  object-position: 60% 50%;
+}
+.context .skyline::after {
+  background: linear-gradient(
+    90deg,
+    var(--color-navy-900) 8%,
+    rgb(11 22 39 / 0.82) 40%,
+    rgb(11 22 39 / 0.12) 78%
+  );
+}
+.context figcaption {
   bottom: 1.5rem;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #fff;
-}
-.place svg {
-  color: var(--color-gold-500);
 }
 .context .wrap > div {
   max-width: 33rem;
@@ -709,29 +798,34 @@
 }
 
 /* --- Équipe et invitation ----------------------------------------------- */
-.closing {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  gap: clamp(2.5rem, 7vw, 6.5rem);
-  align-items: center;
-}
-.team {
+.team,
+.signatories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2.4vw, 2rem);
 }
+.team {
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+}
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2.5rem, 7vw, 6.5rem);
+  align-items: center;
+}
 .portrait {
   position: relative;
+  isolation: isolate;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--color-navy-900);
+  background: var(--color-navy-800);
   border-radius: var(--radius-sm);
 }
-/* Un traitement commun rassemble des portraits pris sur des fonds différents. */
+/* Un traitement commun rassemble des portraits pris sur des fonds différents :
+   le noir des fonds laisse place à la nuit de la marque. */
 .portrait img {
-  object-fit: cover;
-  object-position: center 22%;
   filter: grayscale(1) contrast(1.06);
+  mix-blend-mode: screen;
 }
 .portrait::after {
   content: "";
@@ -743,15 +837,17 @@
 }
 .team h3 {
   margin-top: 1rem;
-  font-size: 1.02rem;
   text-wrap: balance;
 }
-.team p {
+.team p,
+.signatories p {
   margin-top: 0.2rem;
   font-size: 0.92rem;
+}
+.team p {
   color: var(--color-ink-600);
 }
-.team a {
+:is(.team, .signatories) a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -760,11 +856,33 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.teamLarge {
-  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+/* Trois signatures : portrait, nom, fonction, adresse directe */
+.signatories {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
 }
-.teamLarge h3 {
-  font-size: 1.2rem;
+.signatories li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+.signatories li + li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.signatories h3 {
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+.closing h2 {
+  max-width: none;
+}
+.mail {
+  font-weight: 540;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* --- Bandeau des pages intérieures -------------------------------------- */
@@ -1145,11 +1263,13 @@
     width: fit-content;
     margin: 0.6rem 0 0;
   }
-  .closing {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (max-width: 860px) {
+  /* Le texte occupe toute la largeur : pas de ruban doré derrière lui. */
+  .intro::before,
+  .banner::before {
+    content: none;
+  }
   .after {
     order: 2;
   }
@@ -1157,6 +1277,8 @@
   .split,
   .hero,
   .pair,
+  .reel,
+  .closing,
   .statusHead,
   .examples article {
     grid-template-columns: minmax(0, 1fr);
@@ -1188,20 +1310,21 @@
   .routes svg {
     top: calc(50% - 9px);
   }
-  .stage .explore {
-    margin-top: 0.75rem;
-  }
   .principles,
   .statuses,
   .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .principles li,
-  .principles li:first-child {
-    padding: 1.15rem 1rem 1.15rem 0;
+  .principles {
+    margin-top: 0;
   }
-  .principles li:nth-child(even) {
-    padding-left: 1rem;
+  .principles a,
+  .principles li:first-child a {
+    gap: 0.5rem;
+    padding: 1.1rem 0.9rem 1.1rem 0;
+  }
+  .principles li:nth-child(even) a {
+    padding-inline: 0.9rem 0;
   }
   .principles li:nth-child(3) {
     border-left: 0;
@@ -1225,21 +1348,29 @@
   .desk {
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   }
-  .context figure {
+  /* La ville quitte l’arrière-plan et prend sa place dans la lecture. */
+  .page .skyline {
     position: relative;
-    inset: auto;
-    aspect-ratio: 16 / 10;
+    height: clamp(15rem, 52vw, 24rem);
   }
-  .context figure::after {
-    background: linear-gradient(0deg, var(--color-navy-900), transparent 45%);
+  .intro .skyline {
+    margin-top: -6rem;
+  }
+  .page .skyline img {
+    object-position: 74% 60%;
+  }
+  .page .skyline::after {
+    background: linear-gradient(
+      0deg,
+      var(--color-navy-900) 4%,
+      transparent 40%
+    );
+  }
+  .page .skyline figcaption {
+    inset: auto var(--gut) 0.9rem;
   }
   .context .wrap {
     padding-top: 1.5rem;
-  }
-  .place {
-    right: auto;
-    left: var(--gut);
-    bottom: 1rem;
   }
 }
 @media (max-width: 620px) {
@@ -1270,11 +1401,11 @@
     align-items: center;
     gap: 0.75rem;
   }
-  .teamLarge {
+  .team {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
   }
-  .teamLarge .portrait {
+  .team .portrait {
     aspect-ratio: 1;
   }
   .hero .button {
@@ -1299,9 +1430,6 @@
   }
   .page .routes a:hover svg {
     transform: translate(2px, -2px);
-  }
-  .page .explore:hover svg {
-    transform: translateY(4px);
   }
   .page .button:active {
     transform: translateY(1px);
@@ -1365,9 +1493,9 @@
     transform: translateY(28px) rotate(0.6deg);
   }
 }
+/* Sans fondu : un texte lisible à l’écran n’est jamais estompé. */
 @keyframes rise {
   from {
-    opacity: 0.25;
     transform: translateY(26px);
   }
 }

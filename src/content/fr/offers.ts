@@ -20,7 +20,7 @@ export const offers = {
     label: "Revue de portefeuille",
     meta: "Revue documentaire de cinq entreprises à Madagascar",
     title: "Cinq entreprises à examiner dans une seule mission.",
-    lead: "Vous préparez une clôture ou une revue de fournisseurs à Madagascar ? Comparez les pièces disponibles pour chaque société et retrouvez les écarts dans une synthèse commune.",
+    lead: "Vous préparez une clôture ou une revue de fournisseurs à Madagascar ? Comparez les pièces disponibles pour chaque société et retrouvez les écarts dans une synthèse commune.",
     cta: "Demander un cadrage pour cinq entreprises",
     link: "Examiner un portefeuille",
     scope:
@@ -31,7 +31,7 @@ export const offers = {
   C: {
     label: "Pouvoirs de signature",
     meta: "Vérification documentaire d’un pouvoir de signature",
-    title: "Un mandat suffit-il pour signer cette opération ?",
+    title: "Un mandat suffit-il pour signer cette opération ?",
     lead: "Avant la signature, confrontez le mandat à la date, au montant et à la nature de l’acte envisagé. Identifiez les conditions à remplir et les pièces qui manquent.",
     cta: "Décrire l’opération à examiner",
     link: "Examiner un pouvoir",
@@ -66,21 +66,21 @@ export const offerCopy = {
   audiences:
     "Pour les cabinets d’audit, avocats, juristes, responsables de filiales et équipes achats.",
   audienceS: "Pour les centres de formation et organismes émetteurs.",
-  choose: "Quelle décision préparez-vous ?",
+  choose: "Quelle décision préparez-vous ?",
   scope: "Le périmètre du pilote",
   result: "Ce que vous recevez",
   control: "Ce que votre centre garde sous contrôle",
   conditions:
     "Le périmètre, le prix et le calendrier sont à confirmer par écrit avant tout démarrage.",
   example: "Voir un exemple fictif",
-  sample: "Comment lire cet exemple ?",
+  sample: "Comment lire cet exemple ?",
   portfolioReading:
     "La synthèse signale la société concernée. Sa fiche renvoie aux deux pièces qui citent des gérants différents. Avant la clôture, le cabinet peut demander l’acte de nomination à jour.",
   interpretation:
     "Pour une opération de 6 000 000 MGA, le montant dépasse le plafond du mandat. Il reste à identifier le second signataire autorisé et à examiner son mandat à la date de l’acte.",
   problem: "Une ancienne copie circule encore.",
   correction:
-    "Une attestation a été corrigée après sa remise. Comment le centre peut-il expliquer quelle version il a remplacée et quel statut il déclare aujourd’hui ?",
+    "Une attestation a été corrigée après sa remise. Comment le centre peut-il expliquer quelle version il a remplacée et quel statut il déclare aujourd’hui ?",
   delivery:
     "Chaque dossier précise les pièces et informations consultées, la date et la référence des constats, les contradictions, les réserves et les points à soumettre à votre équipe ou à son conseil.",
   steps: "Déroulement d’une mission",
@@ -108,37 +108,37 @@ export const offerCopy = {
     "Le statut est déclaré par le centre émetteur. Il ne prouve ni les compétences du bénéficiaire, ni l’identité de la personne qui présente une copie, ni l’intégrité d’un fichier PDF pris isolément.",
   evidenceFaq: [
     [
-      "Le contrôle des pouvoirs est-il inclus dans la revue de portefeuille ?",
+      "Le contrôle des pouvoirs est-il inclus dans la revue de portefeuille ?",
       "Non. Il est cadré séparément pour une opération précise.",
     ],
     [
-      "Antoka remplace-t-elle le cabinet ou le conseil juridique ?",
+      "Antoka remplace-t-elle le cabinet ou le conseil juridique ?",
       "Non. Le dossier documente les faits. Vous conservez votre jugement professionnel.",
     ],
     [
-      "Toutes les informations sont-elles accessibles ?",
+      "Toutes les informations sont-elles accessibles ?",
       "Les droits d’accès, les sources disponibles et les délais varient selon le dossier.",
     ],
     [
-      "Une absence de résultat exclut-elle un risque ?",
+      "Une absence de résultat exclut-elle un risque ?",
       "Non. Faute de source suffisante, le point reste non vérifiable.",
     ],
     [
-      "Dois-je joindre des pièces ?",
+      "Dois-je joindre des pièces ?",
       "Non. Attendez la confirmation du périmètre et du canal de transmission.",
     ],
   ],
   signeFaq: [
     [
-      "Qui valide les attestations ?",
+      "Qui valide les attestations ?",
       "Le centre approuve les informations et décide de l’émission de chaque version.",
     ],
     [
-      "Comment récupérer nos données en fin de pilote ?",
+      "Comment récupérer nos données en fin de pilote ?",
       "Le format de restitution, les modalités de sortie et les délais de conservation sont à convenir par écrit avant le pilote.",
     ],
     [
-      "Faut-il fournir les noms des bénéficiaires ?",
+      "Faut-il fournir les noms des bénéficiaires ?",
       "Aucune liste de bénéficiaires ni pièce d’identité n’est demandée au premier contact.",
     ],
   ],

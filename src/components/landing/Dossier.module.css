@@ -1,0 +1,275 @@
+/* Ligne de dossier annotée. Bureau : le document au centre, trois notes de
+   chaque côté, reliées par un fil. Écran étroit : la note suit sa valeur. */
+.dossier {
+  --line: #e6decd;
+  --pad: clamp(1.1rem, 4vw, 2.25rem);
+  position: relative;
+  margin-top: clamp(2rem, 4.5vw, 3.75rem);
+}
+.dossier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-ivory-50);
+  border-radius: var(--radius-paper);
+  box-shadow:
+    0 0 0 1px rgb(11 22 39 / 0.06),
+    0 56px 80px -56px rgb(11 22 39 / 0.55);
+}
+.dossier figcaption {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  margin-inline: var(--pad);
+  padding-block: 1.35rem 1.1rem;
+  font: 450 0.82rem/1.5 var(--font-mono);
+  color: var(--color-ink-600);
+  border-bottom: 1px solid var(--color-ink-900);
+}
+.dossier figcaption strong {
+  font: 430 1.75rem/1.15 var(--font-display);
+  letter-spacing: -0.014em;
+  color: var(--color-ink-900);
+}
+.dossier figcaption span:last-child {
+  justify-self: end;
+  font: 520 0.86rem/1.5 var(--font-sans);
+  color: var(--color-bronze);
+}
+.dossier ol {
+  counter-reset: mark;
+  position: relative;
+  display: grid;
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.label {
+  counter-increment: mark;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--color-ink-600);
+}
+/* Repère numéroté : le nœud du fil */
+.label::before {
+  content: counter(mark);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  font: 550 0.78rem/1 var(--font-mono);
+  color: var(--color-navy-900);
+  background: var(--color-gold-500);
+}
+.value {
+  font-size: 1.12rem;
+  font-weight: 540;
+  line-height: 1.38;
+  letter-spacing: -0.008em;
+  color: var(--color-ink-900);
+}
+.value small {
+  display: block;
+  margin-top: 0.3rem;
+  font: 450 0.82rem/1.5 var(--font-mono);
+  letter-spacing: 0;
+  color: var(--color-ink-600);
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-contradictory-light);
+}
+.dossier li p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-ink-700);
+}
+
+/* Bureau : notes en marge */
+@media (min-width: 1081px) {
+  .dossier {
+    --margin: 13.5rem;
+    --gap: 2.75rem;
+  }
+  .dossier::before {
+    inset-inline: calc(var(--margin) + var(--gap));
+  }
+  .dossier figcaption {
+    gap: 1.5rem 1rem;
+    margin-inline: calc(var(--margin) + var(--gap) + var(--pad));
+    padding-block: 1.9rem 1.35rem;
+  }
+  .dossier ol {
+    grid-template: repeat(3, auto) / var(--margin) 1fr 1fr var(--margin);
+    grid-auto-flow: column;
+    column-gap: var(--gap);
+    padding-bottom: 1rem;
+  }
+  .dossier li {
+    --row: 1;
+    display: contents;
+  }
+  .dossier li:nth-child(3n + 2) {
+    --row: 2;
+  }
+  .dossier li:nth-child(3n) {
+    --row: 3;
+  }
+  .dossier .field {
+    grid-area: var(--row) / 2;
+    margin: 0 calc(var(--gap) / -2) 0 var(--pad);
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .dossier p {
+    position: relative;
+    grid-area: var(--row) / 1;
+    padding-block: 1.5rem;
+    text-align: right;
+  }
+  /* Le fil relie la note à sa valeur. */
+  .dossier p::after {
+    content: "";
+    position: absolute;
+    top: 2.15rem;
+    left: calc(100% + 0.75rem);
+    width: calc(var(--gap) + 1.5rem);
+    height: 1px;
+    background: var(--color-gold-600);
+    transform-origin: left;
+  }
+  .dossier li:nth-child(n + 4) .field {
+    grid-column: 3;
+    margin: 0 var(--pad) 0 calc(var(--gap) / -2);
+    padding-inline: 1.5rem 0;
+    border-left: 1px solid var(--line);
+  }
+  .dossier li:nth-child(n + 4) p {
+    grid-column: 4;
+    text-align: left;
+  }
+  .dossier li:nth-child(n + 4) p::after {
+    left: auto;
+    right: calc(100% + 0.75rem);
+    transform-origin: right;
+  }
+  .dossier li:nth-child(n + 4) p::before {
+    content: "";
+    position: absolute;
+    top: calc(2.15rem - 3px);
+    right: calc(100% + var(--gap) + 2.25rem);
+    width: 7px;
+    height: 7px;
+    background: var(--color-gold-500);
+  }
+  .dossier li:nth-child(3n) .field {
+    border-bottom: 0;
+  }
+}
+
+/* Tablette : deux colonnes de lignes dans le document */
+@media (max-width: 1080px) {
+  .dossier ol {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.25rem;
+    padding: 0 var(--pad) 0.5rem;
+  }
+  .dossier li {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .dossier li:nth-child(n + 5) {
+    border-bottom: 0;
+  }
+  .dossier li p {
+    margin-top: 0.4rem;
+    color: var(--color-ink-600);
+  }
+}
+
+/* Mobile : le libellé à gauche, la valeur et sa note à droite */
+@media (max-width: 620px) {
+  .dossier figcaption {
+    gap: 0.35rem 1rem;
+    font-size: 0.78rem;
+  }
+  .dossier figcaption strong {
+    grid-column: 1 / -1;
+    margin-top: 0.7rem;
+    font-size: 1.5rem;
+  }
+  .dossier figcaption span {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .dossier figcaption span:last-child {
+    grid-area: 1 / 2;
+  }
+  .dossier ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dossier li {
+    display: grid;
+    grid-template: auto 1fr / 6.5rem minmax(0, 1fr);
+    gap: 0.25rem 0.9rem;
+    padding-block: 0.95rem;
+  }
+  .dossier li:nth-child(5) {
+    border-bottom: 1px solid var(--line);
+  }
+  .field {
+    display: contents;
+  }
+  .label {
+    grid-row: 1 / 3;
+    align-items: start;
+    align-self: start;
+    font-size: 0.82rem;
+    line-height: 1.35rem;
+  }
+  .value {
+    font-size: 1.02rem;
+  }
+  .dossier li p {
+    grid-area: 2 / 2;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}
+
+/* Les notes rejoignent le document au rythme du défilement. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1081px) {
+  @supports (animation-timeline: view()) {
+    .dossier li p {
+      animation: note linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .dossier li p::after {
+      animation: tie linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 26%;
+    }
+  }
+}
+@keyframes note {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes tie {
+  from {
+    transform: scaleX(0);
+  }
+}

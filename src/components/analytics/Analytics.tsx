@@ -16,11 +16,12 @@ function offerAt(path: string) {
   return Object.entries(paths).find(([, url]) => url === path)?.[0];
 }
 const domain = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
+const sample = "/evidence-operator/dossier-exemple";
 const commercial = new Set([
   "/",
   ...Object.values(paths),
   "/methode",
-  "/evidence-operator/dossier-exemple",
+  sample,
   "/confiance",
   "/faq",
   "/a-propos",
@@ -83,6 +84,8 @@ export function Analytics() {
       const destination = offerAt(link.pathname);
       if (destination && (!link.hash || link.hash === "#demande"))
         record("CTA clicked", path, destination, placement);
+      if (link.pathname === sample)
+        record("Sample opened", path, "evidence", placement);
     }
     function exampleChange({ target }: Event) {
       if (

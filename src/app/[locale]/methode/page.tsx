@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Method } from "@/components/landing/Editorial";
+import { Grounding, Steps } from "@/components/landing/Editorial";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { offerCopy } from "@/content/fr/offers";
 import { home } from "@/content/fr/home";
@@ -15,7 +15,8 @@ export default function Page() {
   return (
     <div className={s.page}>
       <PageBanner crumb={home.method} title={home.trace} lead={home.context} />
-      <Method full />
+      <Steps />
+      <Grounding />
       <section className={s.split}>
         <div className={s.sticky}>
           <h2>{offerCopy.journey}</h2>

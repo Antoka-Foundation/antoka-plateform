@@ -39,8 +39,24 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Photos préparées par scripts/images.mjs. La conversion à la demande reste
+  // coupée : dans Next 16.2, un visiteur qui part pendant la lecture d’une
+  // image laisse les suivants attendre cette image sans fin.
+  images: { unoptimized: true },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // Le nom de chaque fichier contient l’empreinte de l’original.
+        source: "/media/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
   },
 };
 

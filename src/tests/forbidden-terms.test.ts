@@ -60,7 +60,8 @@ function walk(dir: string): string[] {
 describe("vocabulaire interdit", () => {
   for (const file of walk(ROOT)) {
     it(file, () => {
-      let text = readFileSync(file, "utf8");
+      // Une espace insécable ne doit pas masquer un terme interdit.
+      let text = readFileSync(file, "utf8").replace(/[\u00a0\u202f]/g, " ");
       for (const sentence of ALLOWED_SENTENCES) {
         text = text.split(sentence).join("");
       }

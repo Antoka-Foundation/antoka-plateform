@@ -1,11 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
 import "@/styles/globals.css";
 import { site } from "@/config/site";
 import { homeMeta } from "@/content/fr/home";
 
+// Geist réduite au latin courant et aux graisses utilisées : 141 → 53 Ko.
+const sans = localFont({
+  src: "../fonts/geist-latin.woff2",
+  weight: "400 700",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+// Références de pièces uniquement : chargée à la demande.
+const mono = localFont({
+  src: "../fonts/geist-mono-latin.woff2",
+  weight: "400 600",
+  variable: "--font-geist-mono",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
 // Source Serif 4, coupe « display », réduite au français et au malgache.
 const serif = localFont({
   src: [
@@ -49,7 +63,7 @@ export default function RootLayout({
     <html
       lang="fr"
       data-scroll-behavior="smooth"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable} ${serifItalic.variable}`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${serifItalic.variable}`}
     >
       <body>{children}</body>
     </html>

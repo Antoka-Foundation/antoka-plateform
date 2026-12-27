@@ -19,7 +19,7 @@ export const home = {
       name: "Evidence Operator",
       href: "/evidence-operator",
       body: "Pour les cabinets, juristes et organisations qui examinent des entreprises malgaches.",
-      problem: "Le mandat permet-il de signer seul pour ce montant ?",
+      problem: "Le mandat permet-il de signer seul pour ce montant ?",
       result:
         "Repérez les écarts entre les pièces et les points qui restent à confirmer.",
     },
@@ -29,7 +29,7 @@ export const home = {
       name: "Antoka Signe",
       href: "/signe",
       body: "Pour les centres de formation et organismes émetteurs.",
-      problem: "Après une correction, quelle attestation présenter ?",
+      problem: "Après une correction, quelle attestation présenter ?",
       result:
         "Préparez une série et suivez les versions remplacées ou retirées par votre centre.",
     },
@@ -37,22 +37,36 @@ export const home = {
   choose: "Cas pratiques",
   exampleSelector: "Choisir un exemple",
   cases: ["Portefeuille", "Mandat", "Attestation"],
-  portfolioQuestion: "Qui dirige la société selon les pièces du dossier ?",
-  // Pièces de l’extrait fictif du premier écran (mêmes données que le cas B).
+  portfolioQuestion: "Qui dirige la société selon les pièces du dossier ?",
+  // Pièces de l’extrait fictif du premier écran : constat « Gérant » du dossier exemple.
   pieces: [
-    ["Statuts", "Gérant A"],
-    ["Procès-verbal d’assemblée", "Gérant B"],
+    {
+      title: "Statuts",
+      ref: "Pièce 1 · art. 14",
+      before: "La société est gérée par",
+      mention: "M. EXEMPLE Rakoto",
+      after: ", nommé sans limitation de durée.",
+    },
+    {
+      title: "Procès-verbal d’assemblée",
+      ref: "Pièce 2 · 2e résolution",
+      before: "L’assemblée nomme",
+      mention: "Mme EXEMPLE Rasoa",
+      after: " en qualité de gérante de la société.",
+    },
   ],
-  location: "Antananarivo, Madagascar",
-  highlands: "Hautes Terres, Madagascar",
-  explore: "Explorer les cas pratiques",
-  problem: "Que peut-on conclure des pièces disponibles ?",
+  finding: { status: "Constat", next: "Suite proposée" },
+  signedBy: ["Établi par", "relu par"],
+  reassurance: "Aucun document confidentiel demandé au premier contact.",
+  // Chaque principe du premier écran mène à l’endroit où il se vérifie.
+  proofs: ["#livrable", "#methode", "#statuts", "#nous-verifier"],
+  problem: "Que peut-on conclure des pièces disponibles ?",
   method: "Notre méthode",
   trace: "Une conclusion doit pouvoir être retracée.",
   steps: [
     [
       "Définir le périmètre",
-      "Quelle organisation, quelle opération, quelle date et quelles pièces peuvent être examinées ?",
+      "Quelle organisation, quelle opération, quelle date et quelles pièces peuvent être examinées ?",
     ],
     [
       "Examiner et comparer",
@@ -75,9 +89,90 @@ export const home = {
   review:
     "La méthode prévoit deux lectures. Un analyste prépare les constats et une autre personne les relit avant restitution.",
   more: "Explorer notre méthode",
-  closing: "Quel dossier souhaitez‑vous examiner ?",
+  closing: "Quel dossier souhaitez‑vous examiner ?",
   next: "Décrivez votre besoin, le volume approximatif et votre échéance. Gardez vos pièces confidentielles jusqu’à la confirmation du périmètre.",
   cta: "Décrire mon besoin",
+  direct: "Ou écrivez-nous :",
+};
+/** Vue réelle de la capitale. L’attribution est exigée par la licence. */
+export const skyline = {
+  src: "/photos/antananarivo-lac-anosy.webp",
+  alt: "Antananarivo en fin de journée : le lac Anosy et, sur la colline éclairée, le palais du Rova.",
+  place: "Lac Anosy, Antananarivo",
+  by: "Photo",
+  author: "Chad Teer",
+  date: "27 mai 2008",
+  source:
+    "https://commons.wikimedia.org/wiki/File:Antananarivo01_(Chad_Teer).jpg",
+  licence: "CC BY 2.0",
+  licenceHref: "https://creativecommons.org/licenses/by/2.0/deed.fr",
+  edits: "recadrée et assombrie",
+};
+/** Ligne de dossier annotée (base/04 S4). Les valeurs viennent du dossier exemple. */
+export const anatomy = {
+  title: "Une preuve Antoka se lit, ligne par ligne.",
+  lead: "Un « oui » ou un « non » ne suffit pas. Pour chaque information, nous indiquons ce que nous avons constaté, comment, d’après quelle pièce, à quelle date, et qui l’a validé.",
+  document: "Dossier de preuve",
+  note: "Exemple fictif. Les références de règles sont illustratives.",
+  open: "Ouvrir ce constat",
+  link: "Lire le dossier exemple complet",
+  marks: [
+    ["L’attribut", "Ce que l’on cherche à établir."],
+    ["Le statut", "Un statut, pas une note."],
+    ["Le motif", "Pourquoi ce statut, choisi dans une liste fermée."],
+    [
+      "La pièce et la source",
+      "Le document consulté et l’endroit où il a été obtenu. Vous pouvez le citer.",
+    ],
+    [
+      "La date et la règle",
+      "Quand la vérification a été faite, et selon quelle règle de notre méthode.",
+    ],
+    [
+      "L’analyste et le réviseur",
+      "Une personne établit la preuve, une autre la valide. L’IA peut aider à lire, jamais à décider.",
+    ],
+  ],
+} as const;
+/** Ce qu’un acheteur prudent vérifie sur nous avant de confier un dossier. */
+export const scrutiny = {
+  title: "Commencez par nous vérifier.",
+  lead: "Vendre de la preuve oblige à une exigence particulière : être soi-même vérifiable.",
+  // À mettre à jour à chaque relecture des réponses ci-dessous.
+  reviewed: "2026-12-27",
+  asOf: "Réponses relues le",
+  items: [
+    {
+      question: "Où en est la société ?",
+      // La réponse suit le drapeau `claims.companyRegistered`.
+      answer: null,
+      link: {
+        label: "Voir la feuille de route",
+        href: "/a-propos#feuille-de-route",
+      },
+    },
+    {
+      question: "Sur quoi vous juger ?",
+      answer:
+        "Antoka est une jeune entreprise et ne prétend pas le contraire. Un dossier exemple complet est ouvert à la lecture, sans inscription.",
+      link: {
+        label: "Voir un dossier exemple",
+        href: "/evidence-operator/dossier-exemple",
+      },
+    },
+    {
+      question: "Que n’êtes-vous pas ?",
+      answer:
+        "Ni un registre officiel, ni une autorité, ni une note de confiance. Nous sommes un prestataire de preuve, au service de vos décisions.",
+      link: { label: "Lire nos principes", href: "/confiance" },
+    },
+    {
+      question: "Que deviennent mes pièces ?",
+      answer:
+        "Seules les personnes affectées à votre mission y accèdent. Vous ne les transmettez qu’après accord, par le canal convenu.",
+      link: { label: "Données et sécurité", href: "/confiance#donnees" },
+    },
+  ],
 };
 export const report = {
   label: "Exemple fictif",
@@ -118,7 +213,7 @@ export const simulations = {
   B: {
     title: portfolioExample.title,
     source: "Statuts · Gérant A · 12 janvier 2026",
-    question: "Quelle pièce comparer aux statuts ?",
+    question: "Quelle pièce comparer aux statuts ?",
     options: [
       [
         "Procès-verbal",
@@ -137,7 +232,7 @@ export const simulations = {
   C: {
     title: report.title,
     source: "Mandat, art. 4 · Plafond de 5 000 000 MGA",
-    question: "Quel montant figure sur le contrat ?",
+    question: "Quel montant figure sur le contrat ?",
     options: [
       [
         "7 000 000 MGA",
@@ -156,7 +251,7 @@ export const simulations = {
   S: {
     title: historyExample.title,
     source: "Registre du centre · Correction du nom le 14 janvier",
-    question: "Quelle copie consultez-vous le 15 janvier ?",
+    question: "Quelle copie consultez-vous le 15 janvier ?",
     options: [
       [
         "Du 12 janvier",

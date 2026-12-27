@@ -6,6 +6,8 @@
 
 Ce document remplace la section 4 de [09_REFONTE_ANTOKA.md](09_REFONTE_ANTOKA.md). Le positionnement, les parcours, la mesure et les règles de contenu de ce document restent valables.
 
+Images, film, mouvement et ordre de l’accueil : voir [11_STRATEGIE_ACCUEIL_CONFIANCE.md](11_STRATEGIE_ACCUEIL_CONFIANCE.md), qui complète ce document depuis le 27 décembre 2026.
+
 ## 1. Ce que l’analyse de la marque a montré
 
 | Constat sur le commit `d16be4b` | Effet pour le visiteur | Décision |

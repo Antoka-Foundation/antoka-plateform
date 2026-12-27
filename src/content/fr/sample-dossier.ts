@@ -60,7 +60,7 @@ export const sampleDossier = {
       id: "existence-juridique",
       index: 1,
       label: "Existence juridique",
-      question: "L'entreprise a-t-elle été légalement constituée ?",
+      question: "L'entreprise a-t-elle été légalement constituée ?",
       attributes: [
         {
           id: "constitution",
@@ -107,7 +107,7 @@ export const sampleDossier = {
       id: "existence-active",
       index: 2,
       label: "Existence active",
-      question: "Est-elle en activité aujourd'hui ?",
+      question: "Est-elle en activité aujourd'hui ?",
       attributes: [
         {
           id: "activite-declaree",
@@ -142,7 +142,7 @@ export const sampleDossier = {
       index: 3,
       label: "Identité",
       question:
-        "Dénomination, forme, siège, identifiants : sont-ils cohérents ?",
+        "Dénomination, forme, siège, identifiants : sont-ils cohérents ?",
       attributes: [
         {
           id: "denomination",
@@ -189,7 +189,7 @@ export const sampleDossier = {
       id: "representants",
       index: 4,
       label: "Représentants",
-      question: "Qui peut légalement agir en son nom ?",
+      question: "Qui peut légalement agir en son nom ?",
       attributes: [
         {
           id: "representant-legal",
@@ -236,7 +236,7 @@ export const sampleDossier = {
       id: "pouvoirs",
       index: 5,
       label: "Pouvoirs",
-      question: "Que peuvent-ils engager, et dans quelles limites ?",
+      question: "Que peuvent-ils engager, et dans quelles limites ?",
       attributes: [
         {
           id: "etendue-pouvoirs",
@@ -270,7 +270,7 @@ export const sampleDossier = {
       id: "beneficiaires-effectifs",
       index: 6,
       label: "Bénéficiaires effectifs",
-      question: "Qui la possède ou la contrôle en dernier ressort ?",
+      question: "Qui la possède ou la contrôle en dernier ressort ?",
       attributes: [
         {
           id: "detention-directe",
@@ -318,7 +318,7 @@ export const sampleDossier = {
       index: 7,
       label: "Criblage",
       question:
-        "L'entité ou ses dirigeants figurent-ils sur des listes de sanctions ?",
+        "L'entité ou ses dirigeants figurent-ils sur des listes de sanctions ?",
       attributes: [
         {
           id: "sanctions",
@@ -365,7 +365,7 @@ export const sampleDossier = {
       id: "incoherences",
       index: 8,
       label: "Incohérences",
-      question: "Les sources se contredisent-elles quelque part ?",
+      question: "Les sources se contredisent-elles quelque part ?",
       attributes: [
         {
           id: "incoherence-gerant",

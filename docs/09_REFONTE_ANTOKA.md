@@ -94,6 +94,8 @@ Limiter le canal aux valeurs `linkedin`, `email`, `partenaire` et `site`. Une so
 | `Example selected` | Changement de cas B, C ou S | B affiché au chargement ne déclenche aucun choix. |
 | `Example compared` | Changement de pièce, montant ou copie dans un cas | Les allers-retours sont comptés. Une comparaison ne vaut pas une intention d’achat. |
 | `CTA clicked` | Destination d’un lien commercial et zone du clic | Le lien vers l’ancre des exemples est une navigation interne. |
+| `Sample opened` | Ouverture du dossier exemple et zone du clic | Une ouverture montre l’intérêt pour la preuve, pas une demande. |
+| `Film played` | Lecture du film de la méthode | Compte le lancement, pas le visionnage complet. |
 | `Offer viewed` | Vue d’une offre ou famille | Pour un trafic direct, l’accueil peut être absent du parcours. |
 | `Form started` → `Request confirmed` | Début et confirmation applicative du formulaire | Vérifier la réception côté boîte mail et dédupliquer par référence dans le suivi interne. |
 
