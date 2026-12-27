@@ -57,7 +57,7 @@ export default function AboutPage() {
           <Team large />
         </section>
       </div>
-      <section className={s.split}>
+      <section className={s.split} id="feuille-de-route">
         <div className={s.sticky}>
           <h2>{roadmapTitle}</h2>
           <p>

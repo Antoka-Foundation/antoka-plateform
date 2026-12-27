@@ -7,7 +7,7 @@ export const evidenceMeta = {
   title:
     "Antoka Evidence Operator — Dossier de preuve sur les entreprises malgaches",
   description:
-    "Existence, représentants, bénéficiaires effectifs, criblage : un dossier où chaque information a un statut et une source, revu par un second regard.",
+    "Existence, représentants, bénéficiaires effectifs, criblage : un dossier où chaque information a un statut et une source, revu par un second regard.",
 };
 
 export const eHero = {
@@ -30,7 +30,7 @@ export const eProblem = {
   items: [
     {
       title: "L'information est éclatée.",
-      body: "Registres, guichets, administrations, documents remis par l'entité elle-même : chaque morceau vit ailleurs, sous un format différent.",
+      body: "Registres, guichets, administrations, documents remis par l'entité elle-même : chaque morceau vit ailleurs, sous un format différent.",
     },
     {
       title: "Les bases étrangères voient mal Madagascar.",
@@ -53,44 +53,44 @@ export const eFamilies = {
     {
       n: "01",
       title: "Existence juridique",
-      question: "L'entreprise a-t-elle été légalement constituée ?",
+      question: "L'entreprise a-t-elle été légalement constituée ?",
     },
     {
       n: "02",
       title: "Existence active",
-      question: "Est-elle en activité aujourd'hui ?",
+      question: "Est-elle en activité aujourd'hui ?",
     },
     {
       n: "03",
       title: "Identité",
       question:
-        "Dénomination, forme, siège, identifiants : sont-ils cohérents ?",
+        "Dénomination, forme, siège, identifiants : sont-ils cohérents ?",
     },
     {
       n: "04",
       title: "Représentants",
-      question: "Qui peut légalement agir en son nom ?",
+      question: "Qui peut légalement agir en son nom ?",
     },
     {
       n: "05",
       title: "Pouvoirs",
-      question: "Que peuvent-ils engager, et dans quelles limites ?",
+      question: "Que peuvent-ils engager, et dans quelles limites ?",
     },
     {
       n: "06",
       title: "Bénéficiaires effectifs",
-      question: "Qui la possède ou la contrôle en dernier ressort ?",
+      question: "Qui la possède ou la contrôle en dernier ressort ?",
     },
     {
       n: "07",
       title: "Criblage",
       question:
-        "L'entité ou ses dirigeants figurent-ils sur des listes de sanctions ?",
+        "L'entité ou ses dirigeants figurent-ils sur des listes de sanctions ?",
     },
     {
       n: "08",
       title: "Incohérences",
-      question: "Les sources se contredisent-elles quelque part ?",
+      question: "Les sources se contredisent-elles quelque part ?",
     },
   ],
   total:
@@ -122,11 +122,11 @@ export const eMethod = {
       body: "Un document clair, avec ses annexes, que vous pouvez joindre à vos travaux et expliquer à quiconque vous le demande.",
     },
   ],
-  ai: "Des outils (dont l'IA) accélèrent la lecture. L'IA propose ; un analyste vérifie ; un réviseur valide. Aucune information n'entre sur la seule décision d'une machine.",
+  ai: "Des outils (dont l'IA) accélèrent la lecture. L'IA propose ; un analyste vérifie ; un réviseur valide. Aucune information n'entre sur la seule décision d'une machine.",
 };
 
 export const eCompare = {
-  title: "Pourquoi pas simplement une base de données ?",
+  title: "Pourquoi pas simplement une base de données ?",
   columns: [
     "Recherche interne",
     "Base de registre brute",
@@ -164,7 +164,7 @@ export const eOffers = {
       name: "Dossier simple",
       for: "Une entité à structure claire, un besoin de confirmation rapide",
       content:
-        "Familles essentielles : existence, identité, représentants, criblage",
+        "Familles essentielles : existence, identité, représentants, criblage",
       price: "À partir de 60 000 MGA HT",
     },
     {
@@ -186,7 +186,7 @@ export const eOffers = {
     "Tarif communiqué sur demande — conditions pilotes disponibles",
   banner:
     "Offre cabinets — Des conditions dédiées aux cabinets d'audit qui vérifient les tiers de plusieurs clients.",
-  soon: "Bientôt : vigilance continue — Nous surveillons les entités déjà vérifiées et vous alertons en cas de changement.",
+  soon: "Bientôt : vigilance continue — Nous surveillons les entités déjà vérifiées et vous alertons en cas de changement.",
   cta: {
     label: "Demander un dossier pilote",
     href: "/contact?intent=pilote-evidence",
@@ -202,11 +202,11 @@ export const eLimits = {
     },
     {
       title: "Certaines pièces prennent du temps.",
-      body: "Un extrait de registre commandé au greffe peut ajouter plusieurs jours. Sans lui, certaines familles restent « Partiel », et le dossier l'indique.",
+      body: "Un extrait de registre commandé au greffe peut ajouter plusieurs jours. Sans lui, certaines familles restent « Partiel », et le dossier l'indique.",
     },
     {
       title: "Nous ne remplaçons pas vos obligations.",
-      body: "Si vous êtes assujetti à la lutte contre le blanchiment, Antoka vous aide à documenter vos diligences ; la responsabilité de la décision reste la vôtre.",
+      body: "Si vous êtes assujetti à la lutte contre le blanchiment, Antoka vous aide à documenter vos diligences ; la responsabilité de la décision reste la vôtre.",
     },
   ],
 };
@@ -220,7 +220,7 @@ export const eConfidentiality = {
     },
     {
       title: "Coffre chiffré et journal inaltérable",
-      body: "Les pièces sont conservées chiffrées ; chaque action est inscrite dans un journal en ajout seul, qui ne peut pas être réécrit.",
+      body: "Les pièces sont conservées chiffrées ; chaque action est inscrite dans un journal en ajout seul, qui ne peut pas être réécrit.",
     },
     {
       title: "Accès au strict nécessaire",
@@ -237,35 +237,35 @@ export const eConfidentiality = {
 export const eFaq = {
   items: [
     {
-      q: "Combien de temps pour un dossier ?",
-      a: "Cela dépend de la formule et des pièces. Un délai indicatif est donné avant de commencer ; un greffe peut ajouter quelques jours.",
+      q: "Combien de temps pour un dossier ?",
+      a: "Cela dépend de la formule et des pièces. Un délai indicatif est donné avant de commencer ; un greffe peut ajouter quelques jours.",
     },
     {
-      q: "Que se passe-t-il si une information est introuvable ?",
-      a: "Elle reçoit le statut « Non vérifiable », avec le motif. Un dossier honnête vaut mieux qu'un dossier complet en apparence.",
+      q: "Que se passe-t-il si une information est introuvable ?",
+      a: "Elle reçoit le statut « Non vérifiable », avec le motif. Un dossier honnête vaut mieux qu'un dossier complet en apparence.",
     },
     {
-      q: "Et les personnes physiques ?",
+      q: "Et les personnes physiques ?",
       a: "Evidence porte sur les personnes morales. Dirigeants et bénéficiaires sont identifiés dans leur rôle, selon la loi 2014-038.",
     },
     {
-      q: "Puis-je utiliser le dossier dans mes papiers de travail d'audit ?",
-      a: "Oui, c'est l'usage prévu : chaque information est sourcée et datée pour être citée.",
+      q: "Puis-je utiliser le dossier dans mes papiers de travail d'audit ?",
+      a: "Oui, c'est l'usage prévu : chaque information est sourcée et datée pour être citée.",
     },
     {
-      q: "Travaillez-vous pour des clients hors de Madagascar ?",
+      q: "Travaillez-vous pour des clients hors de Madagascar ?",
       a: "Oui, pour vérifier des entreprises malgaches. Un parcours en anglais est prévu.",
     },
     {
-      q: "Utilisez-vous de vraies données dans vos démonstrations ?",
-      a: "Non. Toutes nos démonstrations utilisent des entités fictives (« EXEMPLE SARL »).",
+      q: "Utilisez-vous de vraies données dans vos démonstrations ?",
+      a: "Non. Toutes nos démonstrations utilisent des entités fictives (« EXEMPLE SARL »).",
     },
   ],
 };
 
 export const eCta = {
-  title: "Une contrepartie à vérifier ?",
-  text: "Décrivez-nous votre besoin : nous vous proposons un dossier pilote et un délai.",
+  title: "Une contrepartie à vérifier ?",
+  text: "Décrivez-nous votre besoin : nous vous proposons un dossier pilote et un délai.",
   primary: {
     label: "Demander un dossier pilote",
     href: "/contact?intent=pilote-evidence",

@@ -19,14 +19,14 @@ export const mentionsLegales: LegalDoc = {
     {
       heading: "Éditeur",
       paragraphs: [
-        "Antoka — en cours de constitution. Responsable de la publication : Andry Tsiresy Andriambonihaja Tomefy Ny Soa.",
-        "Contact : contact@antoka.mg. Localisation : Antananarivo, Madagascar.",
+        "Antoka — en cours de constitution. Responsable de la publication : Andry Tsiresy Andriambonihaja Tomefy Ny Soa.",
+        "Contact : contact@antoka.mg. Localisation : Antananarivo, Madagascar.",
       ],
     },
     {
       heading: "Hébergement",
       paragraphs: [
-        "Le site est hébergé par Vercel Inc. ; le code source est géré sur GitHub.",
+        "Le site est hébergé par Vercel Inc. ; le code source est géré sur GitHub.",
       ],
     },
     {
@@ -60,7 +60,7 @@ export const confidentialite: LegalDoc = {
     {
       heading: "Durée de conservation",
       paragraphs: [
-        "Proposition : 24 mois après le dernier contact (à confirmer lors de la validation juridique).",
+        "Proposition : 24 mois après le dernier contact (à confirmer lors de la validation juridique).",
       ],
     },
     {
@@ -72,7 +72,7 @@ export const confidentialite: LegalDoc = {
     {
       heading: "Vos droits",
       paragraphs: [
-        "Conformément à la loi 2014-038, vous pouvez demander l'accès, la rectification ou la suppression de vos données : contact@antoka.mg.",
+        "Conformément à la loi 2014-038, vous pouvez demander l'accès, la rectification ou la suppression de vos données : contact@antoka.mg.",
       ],
     },
   ],
@@ -97,13 +97,13 @@ export const cgu: LegalDoc = {
     {
       heading: "Responsabilité",
       paragraphs: [
-        "Les informations du site sont fournies à titre indicatif. Certaines pages sont marquées « version provisoire ».",
+        "Les informations du site sont fournies à titre indicatif. Certaines pages sont marquées « version provisoire ».",
       ],
     },
     {
       heading: "Droit applicable",
       paragraphs: [
-        "Droit malgache. Juridiction compétente : Antananarivo (à confirmer).",
+        "Droit malgache. Juridiction compétente : Antananarivo (à confirmer).",
       ],
     },
   ],

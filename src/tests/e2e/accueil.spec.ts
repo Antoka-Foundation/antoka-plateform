@@ -5,9 +5,14 @@ test("deux orientations dès le premier écran et exemple fictif", async ({
 }) => {
   await page.goto("/");
   await expect(page.locator("header a[href='/contact']")).toBeVisible();
-  await expect(
-    page.getByText("Exemple fictif", { exact: true }).filter({ visible: true }),
-  ).toBeVisible();
+  for (const zone of ["[data-placement=hero]", "#livrable", "#produits"])
+    await expect(
+      page
+        .locator(zone)
+        .getByText(/Exemple fictif/)
+        .filter({ visible: true })
+        .first(),
+    ).toBeVisible();
   for (const label of [/Je dois vérifier/, /Je dois gérer/])
     await expect(page.getByRole("link", { name: label })).toBeInViewport({
       ratio: 1,
@@ -26,6 +31,78 @@ test("accès au contact et à Signe", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: /Décrire mon besoin/ }).click();
   await expect(page.locator("form")).toBeVisible();
+});
+
+test("chaque renvoi de l’accueil aboutit à une section existante", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("[data-placement=hero] a[href^='#']")).toHaveCount(
+    4,
+  );
+  const links = await page
+    .locator("main a[href*='#']")
+    .evaluateAll((all) => [
+      ...new Set(all.map((a) => a.getAttribute("href") as string)),
+    ]);
+  expect(links.length).toBeGreaterThanOrEqual(6);
+  for (const href of links) {
+    const [path, id] = href.split("#");
+    if (path) await page.goto(path);
+    await expect(page.locator(`[id="${id}"]`), href).toHaveCount(1);
+    if (path) await page.goto("/");
+  }
+});
+
+test("le constat du premier écran s’ouvre dans le dossier exemple", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Ouvrir ce constat" }).click();
+  await expect(page).toHaveURL(/dossier-exemple\?attr=gerant/);
+  await expect(
+    page.getByRole("heading", { name: "Gérant", exact: true }),
+  ).toBeVisible();
+});
+
+test("la photo de la capitale est réelle et créditée", async ({ page }) => {
+  await page.goto("/");
+  const photo = page.locator("figure:has(img[src*='antananarivo'])");
+  await expect(photo.getByRole("img")).toHaveAttribute("alt", /Anosy/);
+  await expect(photo.locator("a[rel~='license']")).toHaveText("CC BY 2.0");
+});
+
+test("les photos sont prêtes avant la visite", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page.locator("img[src*='/_next/image']")).toHaveCount(0);
+  // Convertisseur coupé : il pouvait bloquer une image pour tous (Next 16.2).
+  const url = "/_next/image?url=%2Ffounders%2FCTO.png&w=640&q=75";
+  expect((await request.get(url)).status()).toBe(404);
+  const src = await page
+    .locator("img[src*='antananarivo']")
+    .getAttribute("src");
+  const photo = await request.get(src!);
+  expect(photo.headers()["cache-control"]).toContain("immutable");
+});
+
+test("le film ne se télécharge qu’à la lecture et se lit au clavier", async ({
+  page,
+}) => {
+  const files: string[] = [];
+  page.on("request", (r) => {
+    if (/\.(webm|mp4)$/.test(r.url())) files.push(r.url());
+  });
+  await page.goto("/");
+  const video = page.locator("#methode video");
+  await video.scrollIntoViewIfNeeded();
+  const play = page.getByRole("button", { name: /De la pièce au constat/ });
+  await expect(play).toBeVisible();
+  expect(files).toEqual([]);
+  await play.press("Enter");
+  await expect(video).toBeFocused();
+  await expect
+    .poll(() => video.evaluate((v) => (v as HTMLVideoElement).currentTime))
+    .toBeGreaterThan(0);
 });
 
 test("les flèches du clavier changent la fiche et sa destination", async ({
@@ -80,7 +157,7 @@ test.describe("Exemples sans envoi de pièces", () => {
 
 test("portrait du fondateur sur la page équipe", async ({ page }) => {
   await page.goto("/a-propos");
-  const photo = page.locator('img[src*="tomefy.webp"]');
+  const photo = page.locator('img[src*="tomefy"]');
   await photo.scrollIntoViewIfNeeded();
   await expect
     .poll(() => photo.evaluate((el) => (el as HTMLImageElement).naturalWidth))

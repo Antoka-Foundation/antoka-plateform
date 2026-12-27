@@ -1,0 +1,61 @@
+/* Registre de ce qui peut être contrôlé sur Antoka : question, réponse, preuve. */
+.scrutiny .asOf {
+  margin-top: 0.9rem;
+  font: 450 0.82rem/1.5 var(--font-mono);
+  color: var(--color-ink-600);
+}
+.register {
+  margin-top: clamp(1.75rem, 4vw, 3.25rem);
+  border-block: 1px solid var(--color-ink-900);
+}
+.register > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4.2fr) minmax(0, 8.4fr);
+  gap: 0.35rem clamp(1.5rem, 4vw, 4rem);
+  align-items: baseline;
+  padding-block: 1.35rem;
+}
+.register > div + div {
+  border-top: 1px solid var(--rule);
+}
+.register dt {
+  font: 430 clamp(1.25rem, 1.9vw, 1.6rem) / 1.25 var(--font-display);
+  letter-spacing: -0.012em;
+}
+.register dd {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 2.5fr);
+  gap: inherit;
+  align-items: baseline;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.register a {
+  font-weight: 540;
+  color: var(--accent);
+}
+.register a svg {
+  display: inline-block;
+  margin-left: 0.5rem;
+  vertical-align: -0.18em;
+}
+.register a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+@media (max-width: 860px) {
+  .register > div {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.1rem 1.15rem;
+  }
+  .register dd {
+    display: block;
+  }
+  .register a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: -0.6rem;
+  }
+}

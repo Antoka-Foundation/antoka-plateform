@@ -39,6 +39,7 @@ Tout l'ancien contenu (positionnement, textes, composants) est **remplacé**. Se
 | `docs/03_PLAN_ACTION_SPRINTS.md` | Découpage en sprints, livrables, critères d'acceptation |
 | `docs/04_SKILLS_OUTILS.md` | Mapping skills / outils MCP / librairies par phase |
 | `docs/10_BRANDING_UX_UI.md` | **Direction visuelle en vigueur** : « Le fil de la preuve » (couleurs, typographie, mouvement). Prime sur les descriptions de style antérieures |
+| `docs/11_STRATEGIE_ACCUEIL_CONFIANCE.md` | **Accueil en vigueur** : analyse sourcée, images, film, mouvement, ordre des sections, mesures et suites. Complète le 10 |
 
 ## 3. Règles non négociables (rappel)
 
@@ -61,7 +62,7 @@ Tout l'ancien contenu (positionnement, textes, composants) est **remplacé**. Se
 ## 5. État du dépôt (après Sprint 0)
 
 - **Branche courante** : `refonte/v2`. L'ancien contenu (ancien produit KYC) a été **supprimé** (récupérable sur `main`).
-- **Stack installée** : Next 16.2.12, React 19.2.4, Tailwind 4, `@base-ui/react`, `motion` 15, `next-intl`, `geist`, `zod` ; tests `vitest` + `@playwright/test` + `@axe-core/playwright`.
+- **Stack installée** : Next 16.2.12, React 19.2.4, Tailwind 4, `@base-ui/react`, `motion` 15, `next-intl`, `zod` (polices servies depuis `src/fonts`) ; tests `vitest` + `@playwright/test` + `@axe-core/playwright`.
 - **Node** : v22.24.0 via nvm. Pour l'utiliser dans un shell : `source /tmp/opencode/node-env.sh` (ou rouvrir le terminal, `nvm` est dans `~/.bashrc`).
 - **Structure** : `src/{app,components,content,config,lib,styles,tests}` (spec 09). Tous les textes viendront de `src/content/{locale}/*`.
 - **Fondations posées** : `src/styles/tokens.css` (palette + typo + mouvement), polices Source Serif 4 (titres) et Geist, `PageBanner`, `Provenance`, `RichTitle`, `StatusPill`, `StatusList`, `claims.ts`. Les statuts viennent uniquement de `src/content/fr/statuses.ts`. Sceaux et scène 3D retirés le 26.12.2026.
@@ -76,4 +77,5 @@ Tout l'ancien contenu (positionnement, textes, composants) est **remplacé**. Se
 - **L9 fait** : JSON-LD (Organization/WebSite, Service, SoftwareApplication, FAQPage) ; image OG (`next/og`) ; `security.txt` ; analytique sans cookie (scaffold Plausible via env) ; CSP **compatible SSG** (une CSP stricte à nonce exigerait du rendu dynamique — décision ouverte).
 - **Passe de design premium (accueil)** : `HeroVisual` client (parallaxe scroll + inclinaison pointeur aux ressorts, **sceau 2.5D doré flottant** + halo), fonds guillochés animés (`GuillocheBg`), halo `.ant-aura`, surfaces `.ant-glass`, barre de progression de lecture, révélations au scroll **CSS scroll-driven** (`animation-timeline: view()`, zéro JS, repli visible sans support/JS, désactivées si `prefers-reduced-motion`), brillance/enfoncement des boutons, hover lift + sheen sur les cartes produit, panneau d'onglets animé.
 - **Design v2 (validé CEO, 10.12.2026)** : typographie **Bricolage Grotesque + Sora + IBM Plex Mono** (échelle resserrée, H1 ≤ 52 px) ; **sceau 2.5D** `AntokaSeal` (WebGL retiré de l'accueil) ; `Section` unifié `py-10/16` ; révélations non masquantes ; compactage mobile. Résultats : desktop accueil **7,5 écrans / 0 section > 1 écran** ; mobile **10,8** (voir `docs/05_PLAN_AMELIORATION_UX_UI.md`).
+- **Accueil « confiance » (27.12.2026)** : remplace les deux descriptions d’accueil ci-dessus. Extrait de dossier lisible et photo réelle créditée au premier écran, ligne annotée (`Dossier`), film muet à la demande (`Film`), registre « Commencez par nous vérifier » (`Scrutiny`). Voir `docs/11`. **Photos** : passer par `components/ui/Photo`, puis `node scripts/images.mjs` ; la conversion à la demande de Next est coupée (elle pouvait bloquer une image pour tous les visiteurs). **Film** : `node scripts/film/render.mjs` après tout changement de `src/content/fr/film.ts`.
 - **⚠️ Reste (MEP + décisions, pas de code de refonte)** : **libellé de la 9ᵉ famille** (bloque la 9ᵉ tuile + count) ; `securite@antoka.mg` (D8) ; offre fondateurs -30 % (non activée) ; CSP nonce (option) ; locales `mg`/`en` ; env Resend/analytics ; DNS/301/Search Console ; merge PR → `main` ; tests lecteur d'écran ; relecture juridique.

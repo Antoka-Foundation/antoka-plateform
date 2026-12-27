@@ -8,8 +8,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 const gold = "#DCBA7F";
 export default async function OpengraphImage() {
-  const [logo, serif] = await Promise.all([
+  const [logo, weave, serif] = await Promise.all([
     readFile("public/brand/antoka-lockup-horizontal.png", "base64"),
+    readFile("public/brand/tressage.svg", "base64"),
     readFile("src/fonts/source-serif-og.woff"),
   ]);
   return new ImageResponse(
@@ -25,6 +26,23 @@ export default async function OpengraphImage() {
       }}
     >
       <img
+        alt=""
+        src={`data:image/svg+xml;base64,${weave}`}
+        width={784}
+        height={630}
+        style={{ position: "absolute", top: 0, left: 690 }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          ...size,
+          backgroundImage:
+            "linear-gradient(90deg, #0B1627 58%, rgba(11, 22, 39, 0) 88%)",
+        }}
+      />
+      <img
         alt="Antoka"
         src={`data:image/png;base64,${logo}`}
         width={350}
@@ -36,7 +54,7 @@ export default async function OpengraphImage() {
           fontSize: 104,
           lineHeight: 1.04,
           letterSpacing: -2.4,
-          maxWidth: 940,
+          maxWidth: 820,
         }}
       >
         {company.tagline}

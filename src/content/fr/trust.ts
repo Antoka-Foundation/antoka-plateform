@@ -3,7 +3,7 @@
 export const trustMeta = {
   title: "Confiance — Ce que nous promettons, et ce que nous refusons | Antoka",
   description:
-    "Les règles que nous appliquons à nos deux produits : sources, quatre yeux, statuts, vérifiabilité, décision au client.",
+    "Les règles que nous appliquons à nos deux produits : sources, quatre yeux, statuts, vérifiabilité, décision au client.",
 };
 
 export const trustHero = {
@@ -11,7 +11,7 @@ export const trustHero = {
   crumb: "Nos principes",
   statuses: "Les quatre statuts d’un constat",
   title: "Comment Antoka établit un constat",
-  lead: "Vendre de la preuve oblige à une exigence particulière : être soi-même vérifiable. Voici les règles que nous appliquons à nos deux produits, et la manière dont nous protégeons ce que vous nous confiez.",
+  lead: "Vendre de la preuve oblige à une exigence particulière : être soi-même vérifiable. Voici les règles que nous appliquons à nos deux produits, et la manière dont nous protégeons ce que vous nous confiez.",
 };
 
 export const engagements = {
@@ -19,15 +19,15 @@ export const engagements = {
   items: [
     {
       title: "Chaque information a une source.",
-      body: "Pièce, source et date pour chaque ligne. À « comment le savez-vous ? », la réponse est écrite.",
+      body: "Pièce, source et date pour chaque ligne. À « comment le savez-vous ? », la réponse est écrite.",
     },
     {
       title: "Une personne prouve, une autre valide.",
-      body: "Un analyste établit, un réviseur contrôle. L'IA accélère la lecture ; elle ne décide jamais.",
+      body: "Un analyste établit, un réviseur contrôle. L'IA accélère la lecture ; elle ne décide jamais.",
     },
     {
       title: "Des statuts, jamais de score.",
-      body: "Quatre statuts explicites et un motif : ce qui est établi, ce qui manque, ce qui se contredit.",
+      body: "Quatre statuts explicites et un motif : ce qui est établi, ce qui manque, ce qui se contredit.",
     },
     {
       title: "Vérifiable sans nous croire.",
@@ -35,7 +35,7 @@ export const engagements = {
     },
     {
       title: "La décision vous appartient.",
-      body: "Nous fournissons la preuve ; le jugement reste le vôtre.",
+      body: "Nous fournissons la preuve ; le jugement reste le vôtre.",
     },
   ],
 };
@@ -45,7 +45,7 @@ export const notIs = {
   items: [
     {
       title: "Pas un registre officiel.",
-      body: "Nous consultons des sources officielles ; nous n'en sommes pas une.",
+      body: "Nous consultons des sources officielles ; nous n'en sommes pas une.",
     },
     {
       title: "Pas une autorité.",
@@ -79,7 +79,7 @@ export const dataProtection = {
     },
     {
       title: "Coffre chiffré, journal inaltérable.",
-      body: "Les pièces sont conservées chiffrées ; chaque accès et chaque action sont inscrits dans un journal qui ne peut pas être réécrit.",
+      body: "Les pièces sont conservées chiffrées ; chaque accès et chaque action sont inscrits dans un journal qui ne peut pas être réécrit.",
     },
     {
       title: "Accès limité.",
@@ -87,7 +87,7 @@ export const dataProtection = {
     },
     {
       title: "Vos droits.",
-      body: "Vous pouvez demander l'accès, la rectification ou la suppression de vos données personnelles : écrivez à l'adresse indiquée dans notre politique de confidentialité.",
+      body: "Vous pouvez demander l'accès, la rectification ou la suppression de vos données personnelles : écrivez à l'adresse indiquée dans notre politique de confidentialité.",
     },
   ],
 };
@@ -114,5 +114,5 @@ export const security = {
   title: "Sécurité",
   body: "Cryptographie centralisée dans une bibliothèque unique et auditée en interne, aucun secret dans le code, chiffrement des échanges, sauvegardes, journalisation.",
   contact:
-    "Vous avez repéré une faille ? Écrivez à l'adresse de sécurité indiquée dans nos mentions légales. Nous vous répondrons et vous remercierons.",
+    "Vous avez repéré une faille ? Écrivez à l'adresse de sécurité indiquée dans nos mentions légales. Nous vous répondrons et vous remercierons.",
 };

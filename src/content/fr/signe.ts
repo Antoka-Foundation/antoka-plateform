@@ -45,7 +45,7 @@ export const gProblem = {
     },
     {
       title: "Les faux circulent.",
-      body: "Faux diplômes, fausses attestations : celui qui les reçoit n'a souvent aucun moyen simple de vérifier.",
+      body: "Faux diplômes, fausses attestations : celui qui les reçoit n'a souvent aucun moyen simple de vérifier.",
     },
   ],
 };
@@ -58,7 +58,7 @@ export const gTriptych = {
       key: "signer",
       title: "Signer",
       promise: "Faites signer n'importe qui, depuis son téléphone.",
-      body: "Vous envoyez le document ; le signataire le lit, l'accepte et confirme son accord. Antoka constitue le dossier de preuve de la signature.",
+      body: "Vous envoyez le document ; le signataire le lit, l'accepte et confirme son accord. Antoka constitue le dossier de preuve de la signature.",
       points: [
         "Fonctionne sur un téléphone d'entrée de gamme",
         "En français et en malgache",
@@ -69,7 +69,7 @@ export const gTriptych = {
       key: "sceller",
       title: "Sceller",
       promise: "Prouvez qu'un document existait, et qu'il n'a pas changé.",
-      body: "Déposez un PDF : Antoka le scelle et vous remet un reçu d'existence et d'intégrité. Si une virgule change ensuite, la vérification le montre.",
+      body: "Déposez un PDF : Antoka le scelle et vous remet un reçu d'existence et d'intégrité. Si une virgule change ensuite, la vérification le montre.",
       points: [
         "Idéal pour procès-verbaux, rapports, devis, factures",
         "Le document scellé reste un PDF ordinaire, lisible partout",
@@ -79,7 +79,7 @@ export const gTriptych = {
       key: "verifier",
       title: "Vérifier",
       promise: "Émettez des documents que tout le monde peut contrôler.",
-      body: "Diplômes, attestations : chaque document porte un QR code. Celui qui le reçoit voit s'il est authentique, sans compte.",
+      body: "Diplômes, attestations : chaque document porte un QR code. Celui qui le reçoit voit s'il est authentique, sans compte.",
       points: [
         "Pour les établissements d'enseignement et les organismes qui délivrent des attestations",
         "Révocation possible en cas d'erreur",
@@ -117,7 +117,7 @@ export const gSteps = {
 export const gLegal = {
   eyebrow: "CADRE LÉGAL",
   title: "Pensé pour le droit *malgache*.",
-  body: "La loi 2014-025 reconnaît la signature électronique et n'impose pas de certificat. Antoka Signe est conçu à partir de ce cadre : lien signataire-signature, contrôle, intégrité, dossier de preuve conservé.",
+  body: "La loi 2014-025 reconnaît la signature électronique et n'impose pas de certificat. Antoka Signe est conçu à partir de ce cadre : lien signataire-signature, contrôle, intégrité, dossier de preuve conservé.",
   disclaimer:
     "Ces informations sont générales et ne constituent pas un avis juridique. Pour un usage particulier, consultez votre conseil.",
   perspective:
@@ -155,7 +155,7 @@ export const gWhy = {
 };
 
 export const gUseCases = {
-  title: "Quels documents faire *signer* ?",
+  title: "Quels documents faire *signer* ?",
   items: [
     {
       title: "Cabinets",
@@ -221,7 +221,7 @@ export const gPricing = {
 export const signeTarifs = {
   title: "Tarifs Antoka Signe",
   intro:
-    "Montants en ariary (MGA). Les tarifs publics sont présentés à titre indicatif ; les membres de l'accès anticipé bénéficient de conditions pilotes.",
+    "Montants en ariary (MGA). Les tarifs publics sont présentés à titre indicatif ; les membres de l'accès anticipé bénéficient de conditions pilotes.",
   rows: [
     {
       name: "Découverte",
@@ -273,27 +273,27 @@ export const signeTarifs = {
 export const gFaq = {
   items: [
     {
-      q: "Mes signataires doivent-ils créer un compte ?",
+      q: "Mes signataires doivent-ils créer un compte ?",
       a: "Le parcours prévu permet de lire et de confirmer le document depuis un lien, sans créer de compte.",
     },
     {
-      q: "Faut-il un smartphone récent ?",
+      q: "Faut-il un smartphone récent ?",
       a: "Non. Antoka Signe est pensé pour les téléphones d'entrée de gamme et les connexions lentes.",
     },
     {
-      q: "Valeur juridique ?",
+      q: "Valeur juridique ?",
       a: "La loi 2014-025 reconnaît la signature électronique sans imposer de certificat. Pour un usage sensible, consultez votre conseil.",
     },
     {
-      q: "Que se passe-t-il si quelqu'un modifie un document après signature ?",
-      a: "La vérification le détecte : le document n'est plus intègre et la page de vérification l'indique.",
+      q: "Que se passe-t-il si quelqu'un modifie un document après signature ?",
+      a: "La vérification le détecte : le document n'est plus intègre et la page de vérification l'indique.",
     },
     {
-      q: "Comment payer ?",
+      q: "Comment payer ?",
       a: "En ariary, par Mobile Money. D'autres moyens de paiement pourront être proposés aux organisations.",
     },
     {
-      q: "Quand pourrai-je l'utiliser ?",
+      q: "Quand pourrai-je l'utiliser ?",
       a: "La bêta s'ouvre progressivement aux membres de l'accès anticipé. Inscrivez-vous pour être prévenu.",
     },
   ],
@@ -301,12 +301,12 @@ export const gFaq = {
 
 export const gCta = {
   title: "Votre prochain contrat, signé *sans imprimante*.",
-  text: "Rejoignez l'accès anticipé : nous vous prévenons dès l'ouverture et vous aidons à démarrer.",
+  text: "Rejoignez l'accès anticipé : nous vous prévenons dès l'ouverture et vous aidons à démarrer.",
   primary: {
     label: "Demander un accès anticipé",
     href: "/contact?intent=acces-signe",
   },
-  secondary: { label: "Vous êtes un établissement ?", href: "/signe/verifier" },
+  secondary: { label: "Vous êtes un établissement ?", href: "/signe/verifier" },
 };
 
 /* ── /signe/verifier — établissements ─────────────────────────────── */

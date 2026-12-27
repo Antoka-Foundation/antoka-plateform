@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  ArrowDown,
   FolderSearch,
   FileSignature,
   GraduationCap,
@@ -10,11 +10,21 @@ import {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
-import { home as c, homeMeta, simulations, report } from "@/content/fr/home";
+import {
+  anatomy,
+  home as c,
+  homeMeta,
+  simulations,
+  report,
+} from "@/content/fr/home";
 import { offers, paths } from "@/content/fr/offers";
 import { engagements } from "@/content/fr/trust";
-import { Method, Team } from "@/components/landing/Editorial";
+import { site } from "@/config/site";
+import { StatusList } from "@/components/ui/StatusList";
+import { Dossier } from "@/components/landing/Dossier";
+import { Mission, Skyline, Team } from "@/components/landing/Editorial";
 import { Provenance } from "@/components/landing/Provenance";
+import { Scrutiny } from "@/components/landing/Scrutiny";
 import s from "@/components/landing/editorial.module.css";
 const meta = buildMetadata({ ...homeMeta, path: "/" });
 export const metadata = {
@@ -52,19 +62,46 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
-            <a href="#produits" className={s.explore}>
-              <ArrowDown aria-hidden />
-              {c.explore}
-            </a>
+            <p className={s.reassurance}>{c.reassurance}</p>
           </div>
           <Provenance />
         </div>
+        <Skyline eager />
         <ul className={s.principles} aria-label={engagements.title}>
-          {principles.map(({ title }) => (
-            <li key={title}>{title}</li>
+          {principles.map(({ title }, i) => (
+            <li key={title}>
+              <a href={c.proofs[i]}>
+                {title}
+                <ArrowDown aria-hidden size={18} />
+              </a>
+            </li>
           ))}
         </ul>
       </section>
+      <div className={s.mist}>
+        <section className={s.wrap} id="livrable" data-placement="dossier">
+          <div className={s.statusHead}>
+            <h2>{anatomy.title}</h2>
+            <p>{anatomy.lead}</p>
+          </div>
+          <Dossier />
+          <div className={s.dossierFoot}>
+            <p>{anatomy.note}</p>
+            <Link
+              className={s.button}
+              href="/evidence-operator/dossier-exemple"
+              prefetch={false}
+            >
+              {anatomy.link}
+              <ArrowRight aria-hidden />
+            </Link>
+          </div>
+          <div id="statuts" className={s.legend}>
+            <h3>{c.statuses}</h3>
+            <StatusList />
+          </div>
+        </section>
+      </div>
       <section className={s.wrap} id="produits" data-placement="offers">
         <div className={s.caseHeading}>
           <h2>{c.problem}</h2>
@@ -111,18 +148,27 @@ export default function HomePage() {
           </div>
         </fieldset>
       </section>
-      <Method />
-      <section className={`${s.wrap} ${s.closing}`} data-placement="closing">
-        <div>
-          <h2>{c.closing}</h2>
-          <p className={s.lead}>{c.next}</p>
-          <Link className={s.button} href="/contact">
-            {c.cta}
-            <ArrowRight aria-hidden />
-          </Link>
-        </div>
-        <Team />
-      </section>
+      <Mission />
+      <Scrutiny />
+      <div className={s.night}>
+        <section className={`${s.wrap} ${s.closing}`} data-placement="closing">
+          <div>
+            <h2>{c.closing}</h2>
+            <p className={s.lead}>{c.next}</p>
+            <Link className={s.button} href="/contact">
+              {c.cta}
+              <ArrowRight aria-hidden />
+            </Link>
+            <p>
+              {c.direct}{" "}
+              <a className={s.mail} href={`mailto:${site.contactEmail}`}>
+                {site.contactEmail}
+              </a>
+            </p>
+          </div>
+          <Team />
+        </section>
+      </div>
     </div>
   );
 }
